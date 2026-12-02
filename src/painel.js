@@ -13,6 +13,20 @@ const CLASSE_MODULO_ATIVO = "menu-principal__item--ativo";
 const SELETOR_ITENS_MODULO = "#menu-principal .menu-principal__item";
 
 /**
+ * Leva o indicador deslizante até o botão do módulo selecionado (posição e tamanho dele).
+ * @returns {void}
+ */
+function moverIndicador() {
+  const indicador = document.getElementById("indicador-modulo");
+  const ativo = document.querySelector(`.${CLASSE_MODULO_ATIVO}`);
+  if (!indicador || !ativo) return;
+  indicador.style.width = `${ativo.offsetWidth}px`;
+  indicador.style.height = `${ativo.offsetHeight}px`;
+  indicador.style.transform = `translate(${ativo.offsetLeft}px, ${ativo.offsetTop}px)`;
+  indicador.classList.add("menu-principal__indicador--visivel");
+}
+
+/**
  * Mostra a área da tela de cadastro ou a área de tela em construção.
  * @param {boolean} ehCadastro true para a tela de cadastro.
  * @returns {void}
@@ -61,8 +75,11 @@ function criarBotaoTela(tela) {
  */
 async function abrirModulo(modulo) {
   document.querySelectorAll(SELETOR_ITENS_MODULO).forEach((botao) => {
-    botao.classList.toggle(CLASSE_MODULO_ATIVO, botao.dataset.modulo === modulo);
+    const ativo = botao.dataset.modulo === modulo;
+    botao.classList.toggle(CLASSE_MODULO_ATIVO, ativo);
+    botao.toggleAttribute("aria-current", ativo);
   });
+  moverIndicador();
   const telas = MENU_MODULOS[modulo] ?? [];
   const botoes = telas.map(criarBotaoTela);
   document.getElementById("menu-cadastros").replaceChildren(...botoes);
@@ -92,6 +109,7 @@ async function iniciar() {
   document.querySelectorAll(SELETOR_ITENS_MODULO).forEach((botao) => {
     botao.addEventListener("click", () => abrirModulo(botao.dataset.modulo));
   });
+  new ResizeObserver(moverIndicador).observe(document.getElementById("menu-principal"));
   await abrirModulo(MODULO_INICIAL);
 }
 
