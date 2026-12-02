@@ -1,0 +1,146 @@
+/* =====================================================================
+   Nora AI - CSS comum a todas as páginas.
+   Carregado DEPOIS do CSS da página, para valer por cima dele.
+   1) Cada página cabe em uma tela, sem barra de rolagem à direita
+      (o js/caber-na-tela.js reduz o conteúdo quando ele passa da altura).
+   2) Todo checkbox é uma chave ON/OFF (regra css-checkbox-on-off,
+      mesmo padrão do aulasenai: OFF vermelho, ON verde).
+   ===================================================================== */
+
+/* ---------- 1) Uma tela por página (só no computador; no celular a página rola) ---------- */
+@media (min-width: 901px) {
+    html,
+    body {
+        height: 100%;
+        overflow: hidden;
+    }
+
+    .app {
+        height: 100vh;
+        overflow: hidden;
+    }
+
+    /* Menu lateral mais compacto: os 11 links cabem na altura da tela */
+    .sidebar {
+        flex: none;
+        height: 100vh;
+        min-height: 0;
+        padding: 20px 16px;
+        overflow-y: auto;
+        scrollbar-width: none;
+    }
+
+    .sidebar .logo h1 {
+        font-size: 28px;
+    }
+
+    .sidebar .logo p {
+        margin-bottom: 14px;
+    }
+
+    .sidebar nav {
+        gap: 4px;
+    }
+
+    .sidebar nav a {
+        padding: 9px 12px;
+    }
+
+    .conteudo {
+        height: 100vh;
+        overflow-y: auto;
+        padding: 24px 30px;
+        scrollbar-width: none;
+    }
+
+    /* Segurança: se algo ainda passar da altura, rola sem mostrar a barra */
+    .sidebar::-webkit-scrollbar,
+    .conteudo::-webkit-scrollbar,
+    body::-webkit-scrollbar {
+        display: none;
+    }
+}
+
+/* ---------- 2) Checkbox como chave ON/OFF ---------- */
+input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    position: relative;
+    flex: none;
+    box-sizing: border-box;
+    width: 3rem;
+    height: 1.5rem;
+    margin: 0;
+    padding: 0;
+    background: #c53030;
+    border: 1px solid #c53030;
+    border-radius: 999px;
+    cursor: pointer;
+    vertical-align: middle;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+input[type="checkbox"]::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0.2rem;
+    width: 1.05rem;
+    height: 1.05rem;
+    background: #ffffff;
+    border-radius: 50%;
+    transform: translateY(-50%);
+    transition: left 0.2s;
+}
+
+input[type="checkbox"]::after {
+    content: "OFF";
+    position: absolute;
+    top: 50%;
+    right: 0.4rem;
+    transform: translateY(-50%);
+    color: #ffffff;
+    font-size: 0.55rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    line-height: 1;
+}
+
+input[type="checkbox"]:checked {
+    background: #2f855a;
+    border-color: #2f855a;
+}
+
+input[type="checkbox"]:checked::before {
+    left: calc(100% - 1.25rem);
+}
+
+input[type="checkbox"]:checked::after {
+    content: "ON";
+    right: auto;
+    left: 0.45rem;
+}
+
+input[type="checkbox"]:focus-visible {
+    outline: 2px solid #6d4aff;
+    outline-offset: 2px;
+}
+
+input[type="checkbox"]:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+/* Rótulo ao lado da chave (dias da semana na Agenda) */
+label:has(> input[type="checkbox"]) {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    input[type="checkbox"],
+    input[type="checkbox"]::before {
+        transition: none;
+    }
+}
