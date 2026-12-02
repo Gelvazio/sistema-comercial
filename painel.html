@@ -8,6 +8,21 @@
   <body class="pagina-painel">
     <header class="cabecalho">
       <h1>Sistema Comercial</h1>
+      <nav class="menu-principal" id="menu-principal" aria-label="Módulos">
+        <button type="button" class="menu-principal__item menu-principal__item--ativo" data-modulo="cadastros">CADASTROS</button>
+        <span class="menu-principal__separador" aria-hidden="true">|</span>
+        <button type="button" class="menu-principal__item" data-modulo="faturamento">FATURAMENTO</button>
+        <span class="menu-principal__separador" aria-hidden="true">|</span>
+        <button type="button" class="menu-principal__item" data-modulo="compras">COMPRAS</button>
+        <span class="menu-principal__separador" aria-hidden="true">|</span>
+        <button type="button" class="menu-principal__item" data-modulo="rh">RH</button>
+        <span class="menu-principal__separador" aria-hidden="true">|</span>
+        <button type="button" class="menu-principal__item" data-modulo="financeiro">FINANCEIRO</button>
+        <span class="menu-principal__separador" aria-hidden="true">|</span>
+        <button type="button" class="menu-principal__item" data-modulo="relatorios">RELATÓRIOS</button>
+        <span class="menu-principal__separador" aria-hidden="true">|</span>
+        <button type="button" class="menu-principal__item" data-modulo="config">CONFIG</button>
+      </nav>
       <div class="cabecalho__usuario">
         <span id="usuario-logado"></span>
         <span id="aviso-professor" class="selo-professor" hidden>Modo professor</span>
@@ -21,6 +36,10 @@
       <button type="button" class="menu__item" data-cadastro="usuario">Usuários</button>
     </nav>
     <main id="area-cadastro" class="area-cadastro"></main>
+    <section id="area-modulo" class="area-cadastro" hidden>
+      <h2 id="titulo-modulo"></h2>
+      <p>Módulo em construção.</p>
+    </section>
     <script type="module" src="/src/painel.js"></script>
   </body>
 </html>

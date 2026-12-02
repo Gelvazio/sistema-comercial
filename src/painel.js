@@ -1,4 +1,4 @@
-// Painel: mostra o usuário, o menu de cadastros e a tela do cadastro escolhido.
+// Painel: mostra o usuário, o menu principal (módulos), o menu de cadastros e a tela do cadastro escolhido.
 import { iniciarSeletorTema } from "./tema.js";
 import "./estilos/temas.css";
 import "./estilos/app.css";
@@ -9,6 +9,26 @@ import { telaCadastro } from "./telas/telaCadastro.js";
 const CADASTRO_INICIAL = "produto";
 const CLASSE_ATIVO = "menu__item--ativo";
 const SELETOR_ITENS_MENU = "#menu-cadastros .menu__item";
+const MODULO_CADASTROS = "cadastros";
+const CLASSE_MODULO_ATIVO = "menu-principal__item--ativo";
+const SELETOR_ITENS_MODULO = "#menu-principal .menu-principal__item";
+
+/**
+ * Marca no menu principal o módulo escolhido. "cadastros" mostra o menu e a tela de cadastro;
+ * os demais módulos mostram o aviso de módulo em construção.
+ * @param {HTMLButtonElement} botaoModulo Botão do módulo clicado.
+ * @returns {void}
+ */
+function abrirModulo(botaoModulo) {
+  document.querySelectorAll(SELETOR_ITENS_MODULO).forEach((botao) => {
+    botao.classList.toggle(CLASSE_MODULO_ATIVO, botao === botaoModulo);
+  });
+  const ehCadastros = botaoModulo.dataset.modulo === MODULO_CADASTROS;
+  document.getElementById("menu-cadastros").hidden = !ehCadastros;
+  document.getElementById("area-cadastro").hidden = !ehCadastros;
+  document.getElementById("area-modulo").hidden = ehCadastros;
+  document.getElementById("titulo-modulo").textContent = botaoModulo.textContent;
+}
 
 /**
  * Marca no menu o cadastro aberto e abre a tela dele.
@@ -42,6 +62,9 @@ async function iniciar() {
   const usuario = await exigirLogin();
   if (!usuario) return;
   preencherCabecalho(usuario);
+  document.querySelectorAll(SELETOR_ITENS_MODULO).forEach((botao) => {
+    botao.addEventListener("click", () => abrirModulo(botao));
+  });
   document.querySelectorAll(SELETOR_ITENS_MENU).forEach((botao) => {
     botao.addEventListener("click", () => abrirCadastro(botao.dataset.cadastro));
   });

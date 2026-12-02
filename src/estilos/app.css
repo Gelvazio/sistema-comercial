@@ -199,7 +199,7 @@ h3 {
   align-items: center;
   justify-content: space-between;
   gap: var(--espaco);
-  padding: var(--espaco) 72px var(--espaco) var(--espaco);
+  padding: var(--espaco);
   color: var(--cor-sobre-primaria);
   background: var(--cor-primaria);
   border-bottom: 4px solid var(--cor-secundaria);
@@ -208,6 +208,48 @@ h3 {
 .cabecalho h1 {
   margin: 0;
   font-size: 1.4rem;
+}
+
+/* Menu principal (módulos) */
+.menu-principal {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.menu-principal__item {
+  padding: 4px 8px;
+  font: inherit;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--cor-sobre-primaria);
+  background: transparent;
+  border: 2px solid transparent;
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+/* Fundo levemente mais claro ou mais escuro: mistura a cor do texto do cabeçalho */
+.menu-principal__item:hover {
+  background: color-mix(in srgb, var(--cor-sobre-primaria) 10%, transparent);
+}
+
+.menu-principal__item--ativo,
+.menu-principal__item--ativo:hover {
+  background: color-mix(in srgb, var(--cor-sobre-primaria) 20%, transparent);
+  border-color: color-mix(in srgb, var(--cor-sobre-primaria) 60%, transparent);
+}
+
+.menu-principal__separador {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.menu[hidden],
+.area-cadastro[hidden] {
+  display: none;
 }
 
 .cabecalho__usuario {
