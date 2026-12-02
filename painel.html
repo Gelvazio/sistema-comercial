@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="senai">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sistema Comercial</title>
+  </head>
+  <body class="pagina-painel">
+    <div id="seletor-tema" class="seletor-tema"></div>
+    <header class="cabecalho">
+      <h1>Sistema Comercial</h1>
+      <div class="cabecalho__usuario">
+        <span id="usuario-logado"></span>
+        <span id="aviso-professor" class="selo-professor" hidden>Modo professor</span>
+        <button type="button" id="botao-sair" class="botao">Sair</button>
+      </div>
+    </header>
+    <nav class="menu" id="menu-cadastros" aria-label="Cadastros">
+      <button type="button" class="menu__item" data-cadastro="produto">Produto</button>
+      <button type="button" class="menu__item" data-cadastro="cliente">Cliente</button>
+      <button type="button" class="menu__item" data-cadastro="usuario">Usuários</button>
+    </nav>
+    <main id="area-cadastro" class="area-cadastro"></main>
+    <script type="module" src="/src/painel.js"></script>
+  </body>
+</html>

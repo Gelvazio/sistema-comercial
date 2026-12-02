@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="senai">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sistema Comercial - Entrar</title>
+  </head>
+  <body class="pagina-login">
+    <div id="seletor-tema" class="seletor-tema"></div>
+    <main class="login">
+      <section class="cartao">
+        <h1>Sistema Comercial</h1>
+        <p class="texto-apoio">Entre com o usuário criado no Supabase (Authentication).</p>
+        <form id="form-login" class="formulario" novalidate>
+          <label class="campo">
+            <span>E-mail</span>
+            <input type="email" id="email" autocomplete="username" required />
+          </label>
+          <label class="campo">
+            <span>Senha</span>
+            <input type="password" id="senha" autocomplete="current-password" required />
+          </label>
+          <button type="submit" id="botao-entrar" class="botao botao--primario">Entrar</button>
+          <p id="mensagem-erro" class="mensagem mensagem--erro" role="alert" hidden></p>
+        </form>
+      </section>
+    </main>
+    <script type="module" src="/src/login.js"></script>
+  </body>
+</html>

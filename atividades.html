@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistema Comercial — Atividades | Banco de Dados</title>
+  <link rel="stylesheet" href="atividades.css">
+</head>
+<body>
+  <main class="pagina">
+    <header>
+      <h1 class="pagina__titulo">Sistema Comercial — Atividades</h1>
+      <p class="pagina__subtitulo">Banco de Dados · Técnico em Informática para Internet</p>
+      <button type="button" class="botao-pdf" id="botao-exportar-pdf">📄 Exportar em PDF</button>
+    </header>
+
+    <article class="cartao">
+      <h2>Atividade 1 — Criar a tabela <code>cliente</code></h2>
+      <p><strong>Capacidade:</strong> aplicar comandos DDL na criação de tabelas, definindo
+        tipos de dados e restrições coerentes com o dado guardado.</p>
+
+      <h3>Contexto</h3>
+      <p>
+        Você, como aluno consultor, foi chamado para montar o banco de dados de um sistema
+        comercial. O sistema já guarda os <strong>produtos</strong>; agora precisa guardar os
+        <strong>clientes</strong>. Os dados chegam de fichas preenchidas à mão, com nomes,
+        telefones em formatos diferentes e salários com centavos. Se os tipos das colunas
+        forem escolhidos errado, o banco aceita dado inválido ou perde informação.
+      </p>
+
+      <h3>Comando</h3>
+      <ol>
+        <li>Escreva o comando <code>CREATE TABLE cliente</code> com as colunas
+          <code>codigo</code>, <code>nome</code>, <code>idade</code>, <code>telefone</code>,
+          <code>estado</code>, <code>cidade</code> e <code>salario</code>.</li>
+        <li>Escolha o <strong>tipo</strong> e as <strong>regras</strong> (restrições) certas de
+          cada coluna, usando as tabelas de apoio abaixo.</li>
+        <li>Escreva um comentário (<code>-- ...</code>) ao lado de cada coluna justificando o
+          tipo escolhido.</li>
+        <li>Execute o script, cadastre 3 clientes com <code>INSERT</code> e liste-os com
+          <code>SELECT * FROM cliente;</code>.</li>
+      </ol>
+
+      <h3>Resultado esperado</h3>
+      <ul>
+        <li>O script <code>CREATE TABLE cliente</code> executado sem erro.</li>
+        <li>3 clientes cadastrados com <code>INSERT</code> e listados com
+          <code>SELECT * FROM cliente;</code></li>
+        <li>Ao lado de cada coluna, um comentário (<code>-- ...</code>) explicando por que
+          escolheu aquele tipo.</li>
+      </ul>
+
+      <p>Os critérios de avaliação da Atividade 1 estão no cartão
+        <strong>Critérios de avaliação da Atividade 1</strong>, depois do material de
+        apoio.</p>
+    </article>
+
+    <article class="cartao">
+      <h2>Como colocar o tipo em cada coluna</h2>
+      <p>Cada coluna segue sempre a mesma ordem:</p>
+      <pre class="codigo"><code>nome_da_coluna  TIPO  REGRAS</code></pre>
+      <p>Veja na tabela <code>produto</code>, que já existe no sistema:</p>
+      <pre class="codigo"><code>CREATE TABLE produto(
+--nome TIPO  PRIMARY KEY | NOT NULL  UNIQUE  DEFAULT  CHECK REFERENCES
+	codigo integer generated always as identity primary key,
+	descricao varchar(200) NOT NULL,
+	preco decimal(10,2) not null default 0
+);</code></pre>
+      <ul>
+        <li>As colunas ficam entre <code>( )</code> e são separadas por <strong>vírgula</strong>.</li>
+        <li>A <strong>última coluna não leva vírgula</strong>; o comando termina com
+          <code>);</code>.</li>
+      </ul>
+
+      <h3>Os tipos mais usados</h3>
+      <table class="tabela">
+        <thead>
+          <tr><th>Tipo</th><th>Guarda</th><th>Quando usar</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>INTEGER</code></td>
+            <td>Número inteiro (sem vírgula)</td>
+            <td>Códigos, quantidades, idades: tudo que se conta</td>
+          </tr>
+          <tr>
+            <td><code>varchar(n)</code></td>
+            <td>Texto de tamanho variável, até <em>n</em> letras</td>
+            <td>Nomes, cidades, e-mails. O <em>n</em> é o tamanho máximo</td>
+          </tr>
+          <tr>
+            <td><code>char(n)</code></td>
+            <td>Texto de tamanho fixo, sempre <em>n</em> letras</td>
+            <td>Dados que têm sempre o mesmo tamanho, como siglas</td>
+          </tr>
+          <tr>
+            <td><code>decimal(p,s)</code></td>
+            <td>Número com casas decimais exatas</td>
+            <td><strong>Dinheiro.</strong> <code>decimal(10,2)</code> = até 10 dígitos, 2
+              depois da vírgula</td>
+          </tr>
+          <tr>
+            <td><code>date</code></td>
+            <td>Data (<code>'2026-12-02'</code>)</td>
+            <td>Nascimento, cadastro, venda</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>As regras (restrições)</h3>
+      <table class="tabela">
+        <thead>
+          <tr><th>Regra</th><th>O que faz</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>PRIMARY KEY</code></td><td>Identifica cada linha; não repete e não fica vazia</td></tr>
+          <tr><td><code>generated always as identity</code></td><td>O banco gera o número sozinho: 1, 2, 3… (no SQLite: <code>AUTOINCREMENT</code>)</td></tr>
+          <tr><td><code>NOT NULL</code></td><td>Campo obrigatório: não aceita ficar vazio</td></tr>
+          <tr><td><code>UNIQUE</code></td><td>Não aceita valor repetido em duas linhas</td></tr>
+          <tr><td><code>DEFAULT valor</code></td><td>Valor usado quando o <code>INSERT</code> não informa a coluna</td></tr>
+          <tr><td><code>CHECK (condição)</code></td><td>Só aceita valores que passam na condição. Ex.: <code>CHECK (preco &gt;= 0)</code></td></tr>
+          <tr><td><code>REFERENCES tabela(coluna)</code></td><td>Liga a coluna a outra tabela (chave estrangeira)</td></tr>
+        </tbody>
+      </table>
+    </article>
+
+    <article class="cartao cartao--alerta">
+      <h2>Perguntas para decidir o tipo</h2>
+      <ol>
+        <li><strong>Vou fazer conta com esse dado?</strong> Se não, provavelmente é texto,
+          mesmo que só tenha números (pense no telefone: tem <code>( )</code>, <code>-</code>,
+          <code>+55</code> e às vezes zero no começo).</li>
+        <li><strong>Tem casas decimais?</strong> Inteiro → <code>INTEGER</code>. Dinheiro →
+          <code>decimal</code>, nunca <code>float</code> (o <code>float</code> arredonda os
+          centavos).</li>
+        <li><strong>O tamanho é sempre igual?</strong> Sim → <code>char(n)</code>. Não →
+          <code>varchar(n)</code>.</li>
+        <li><strong>Pode ficar em branco?</strong> Não → <code>NOT NULL</code>.</li>
+        <li><strong>Existe valor impossível?</strong> (idade negativa, salário negativo) →
+          <code>CHECK</code>.</li>
+      </ol>
+    </article>
+
+    <article class="cartao">
+      <h2>Critérios de avaliação da Atividade 1</h2>
+      <table class="tabela">
+        <thead>
+          <tr><th>Critério</th><th>Atende / Não atende</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>A tabela <code>cliente</code> foi criada sem erro, com as 7 colunas</td><td></td></tr>
+          <tr><td><code>codigo</code> é chave primária gerada pelo banco</td><td></td></tr>
+          <tr><td>Cada coluna tem um tipo coerente com o dado que guarda</td><td></td></tr>
+          <tr><td>Campos obrigatórios têm <code>NOT NULL</code> e valores impossíveis têm <code>CHECK</code></td><td></td></tr>
+          <tr><td>3 clientes inseridos e listados com <code>SELECT</code></td><td></td></tr>
+          <tr><td>Cada coluna tem um comentário justificando o tipo escolhido</td><td></td></tr>
+        </tbody>
+      </table>
+    </article>
+
+    <article class="cartao">
+      <h2>Atividade 2 — Criar a tabela <code>usuario</code> do sistema</h2>
+      <p><strong>Capacidade:</strong> aplicar comandos DDL com identidade, restrições
+        <code>UNIQUE</code> e <code>CHECK</code> e valores padrão na criação de uma tabela.</p>
+
+      <h3>Contexto</h3>
+      <p>
+        Você, como aluno consultor, foi chamado para organizar o cadastro de quem trabalha no
+        sistema comercial. O sistema precisa guardar o <strong>nome</strong>, o
+        <strong>e-mail</strong> e o <strong>perfil</strong> (administrador ou vendedor) de cada
+        pessoa. Se o e-mail puder repetir ou o perfil aceitar qualquer texto, o cadastro perde a
+        confiança.
+      </p>
+      <p>
+        Atenção à diferença: o <strong>login</strong> é feito pelo Supabase Auth (tabela
+        <code>auth.users</code>), que já está pronto e é cuidado pelo Supabase. A tabela
+        <code>usuario</code> é o <strong>cadastro do sistema comercial</strong> (vendedores e
+        administradores), criada por nós, e funciona como o cadastro de produto e de cliente.
+      </p>
+
+      <h3>Comando</h3>
+      <ol>
+        <li>Escreva o comando <code>CREATE TABLE usuario</code> com as colunas
+          <code>codigo</code>, <code>nome</code>, <code>email</code>, <code>perfil</code> e
+          <code>criado_em</code>, escolhendo o <strong>tipo</strong> e as
+          <strong>regras</strong> de cada uma.</li>
+        <li>Faça do <code>codigo</code> a chave primária, gerada pelo banco.</li>
+        <li>Torne <code>nome</code> e <code>email</code> obrigatórios e impeça que o
+          <code>email</code> se repita entre usuários.</li>
+        <li>Faça o <code>perfil</code> aceitar só dois valores (<code>admin</code> e
+          <code>vendedor</code>) e assumir <code>vendedor</code> quando não for informado.</li>
+        <li>Faça o <code>criado_em</code> guardar a data e a hora do cadastro, preenchido
+          sozinho.</li>
+        <li>Cadastre 3 usuários com <code>INSERT</code> (um deles <code>admin</code>) e liste
+          com <code>SELECT * FROM usuario;</code>.</li>
+      </ol>
+
+      <h3>Resultado esperado</h3>
+      <ul>
+        <li>O script <code>CREATE TABLE usuario</code> executado sem erro no SQL Editor do
+          Supabase.</li>
+        <li>Ao lado de cada coluna, um comentário (<code>-- ...</code>) justificando o tipo e as
+          regras escolhidas.</li>
+        <li>3 usuários cadastrados com <code>INSERT</code> e listados com
+          <code>SELECT</code>.</li>
+        <li>Um <code>INSERT</code> com e-mail repetido ou com perfil inválido recusado pelo
+          banco.</li>
+      </ul>
+
+      <h3>Critérios de avaliação</h3>
+      <table class="tabela">
+        <thead>
+          <tr><th>Critério</th><th>Atende / Não atende</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>A tabela <code>usuario</code> foi criada sem erro, com as 5 colunas</td><td></td></tr>
+          <tr><td><code>codigo</code> é chave primária gerada pelo banco (identity)</td><td></td></tr>
+          <tr><td><code>nome</code> e <code>email</code> são obrigatórios, e <code>email</code>
+            é <code>UNIQUE</code></td><td></td></tr>
+          <tr><td><code>perfil</code> tem valor padrão e <code>CHECK</code> com os dois perfis</td><td></td></tr>
+          <tr><td><code>criado_em</code> é <code>timestamptz</code> com valor padrão</td><td></td></tr>
+          <tr><td>3 usuários inseridos e listados com <code>SELECT</code></td><td></td></tr>
+          <tr><td>Cada coluna tem um comentário justificando a escolha</td><td></td></tr>
+        </tbody>
+      </table>
+
+      <h3>Material de apoio: tipos e regras novos</h3>
+      <table class="tabela">
+        <thead>
+          <tr><th>Recurso</th><th>O que é</th><th>Para que serve aqui</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>generated always as identity</code></td>
+            <td>O banco gera o número da coluna sozinho: 1, 2, 3…</td>
+            <td>O <code>codigo</code> do usuário nasce no banco, sem ninguém informar</td>
+          </tr>
+          <tr>
+            <td><code>varchar(n)</code></td>
+            <td>Texto de tamanho variável, até <em>n</em> letras</td>
+            <td>Guardar o <code>nome</code> e o <code>email</code> com um tamanho máximo</td>
+          </tr>
+          <tr>
+            <td><code>UNIQUE</code></td>
+            <td>Não aceita valor repetido em duas linhas</td>
+            <td>O <code>email</code> não repete entre usuários</td>
+          </tr>
+          <tr>
+            <td><code>CHECK (coluna IN (...))</code></td>
+            <td>Aceita só os valores da lista</td>
+            <td>Limitar o <code>perfil</code> aos perfis que o sistema conhece</td>
+          </tr>
+          <tr>
+            <td><code>DEFAULT valor</code></td>
+            <td>Valor usado quando o <code>INSERT</code> não informa a coluna</td>
+            <td>O <code>perfil</code> assume o de menor poder e o <code>criado_em</code> assume
+              <code>now()</code></td>
+          </tr>
+          <tr>
+            <td><code>timestamptz</code></td>
+            <td>Data e hora <strong>com fuso horário</strong></td>
+            <td>Registrar o momento exato do cadastro; <code>now()</code> devolve o instante
+              atual</td>
+          </tr>
+        </tbody>
+      </table>
+    </article>
+
+    <article class="cartao">
+      <h2>Atividade 3 — CRUD do sistema comercial por SQL</h2>
+      <p><strong>Capacidade:</strong> aplicar comandos DML (<code>INSERT</code>,
+        <code>SELECT</code>, <code>UPDATE</code> e <code>DELETE</code>) para manipular dados,
+        protegendo o SQL contra injeção.</p>
+
+      <h3>Contexto</h3>
+      <p>
+        Você, como aluno consultor, recebeu um sistema comercial que já tem a tela de
+        <strong>login</strong> e as telas de <strong>Produto</strong>, <strong>Cliente</strong> e
+        <strong>Usuário</strong> prontas. O que falta é a parte do banco de dados: nenhum botão
+        funciona até que o <strong>SQL</strong> de cada operação seja escrito. Sem esse SQL, o
+        cliente não consegue cadastrar, consultar, corrigir nem remover nada.
+      </p>
+
+      <h3>Comando</h3>
+      <p>
+        Escreva o SQL das <strong>12 funções</strong> abaixo. Cada função devolve o
+        <strong>texto</strong> de um comando SQL; quem o executa no banco é a tela do sistema.
+      </p>
+      <table class="tabela">
+        <thead>
+          <tr><th>Arquivo</th><th>Função</th><th>Comando SQL</th></tr>
+        </thead>
+        <tbody>
+          <tr><td rowspan="4"><code>src/cadastros/produto.js</code></td>
+            <td><code>inserirProduto(dados)</code></td><td><code>INSERT</code></td></tr>
+          <tr><td><code>listarProduto()</code></td><td><code>SELECT</code></td></tr>
+          <tr><td><code>atualizarProduto(dados)</code></td><td><code>UPDATE</code></td></tr>
+          <tr><td><code>excluirProduto(codigo)</code></td><td><code>DELETE</code></td></tr>
+          <tr><td rowspan="4"><code>src/cadastros/cliente.js</code></td>
+            <td><code>inserirCliente(dados)</code></td><td><code>INSERT</code></td></tr>
+          <tr><td><code>listarCliente()</code></td><td><code>SELECT</code></td></tr>
+          <tr><td><code>atualizarCliente(dados)</code></td><td><code>UPDATE</code></td></tr>
+          <tr><td><code>excluirCliente(codigo)</code></td><td><code>DELETE</code></td></tr>
+          <tr><td rowspan="4"><code>src/cadastros/usuario.js</code></td>
+            <td><code>inserirUsuario(dados)</code></td><td><code>INSERT</code></td></tr>
+          <tr><td><code>listarUsuario()</code></td><td><code>SELECT</code></td></tr>
+          <tr><td><code>atualizarUsuario(dados)</code></td><td><code>UPDATE</code></td></tr>
+          <tr><td><code>excluirUsuario(codigo)</code></td><td><code>DELETE</code></td></tr>
+        </tbody>
+      </table>
+      <p>
+        Os dados chegam no objeto <code>dados</code>: produto
+        (<code>codigo, descricao, preco</code>), cliente
+        (<code>codigo, nome, idade, telefone, estado, cidade, salario</code>) e usuário
+        (<code>codigo, nome, email, perfil</code>). A listagem devolve as colunas na ordem da tabela
+        e ordenada pela chave.
+      </p>
+      <ol>
+        <li>Escreva o <code>INSERT</code>, o <code>SELECT</code>, o <code>UPDATE</code> e o
+          <code>DELETE</code> de cada cadastro, nas funções da tabela acima.</li>
+        <li>Passe todo valor vindo da tela por <code>textoSql</code> ou
+          <code>numeroSql</code>.</li>
+        <li>Use <code>WHERE</code> no <code>UPDATE</code> e no <code>DELETE</code> para atingir
+          só a linha escolhida.</li>
+        <li>Rode o sistema e teste incluir, listar, alterar e excluir em cada cadastro.</li>
+      </ol>
+
+      <h3>Resultado esperado</h3>
+      <ul>
+        <li>Os 3 cadastros funcionando na tela: incluir, listar, alterar e excluir.</li>
+        <li>O SQL de cada função escrito por você, sem copiar de outra pessoa.</li>
+      </ul>
+
+      <h3>Material de apoio: como rodar o sistema</h3>
+      <ol>
+        <li>Na pasta <code>sistema-comercial</code>, instale as dependências:
+          <code>npm install</code>.</li>
+        <li>Copie <code>.env.example</code> para <code>.env</code> e preencha a
+          <strong>URL</strong> e a <strong>chave anon</strong> do seu projeto Supabase
+          (<em>Project Settings &gt; API</em>). Nunca coloque o <code>.env</code> no Git.</li>
+        <li>Em <em>Authentication &gt; Users</em>, crie o seu usuário de <strong>login</strong>
+          (e-mail e senha), só para entrar no sistema, e desligue o cadastro aberto de novos
+          usuários.</li>
+        <li>No SQL Editor, rode <code>db/01-produto.sql</code> e
+          <code>db/02-executa-sql-autenticado.sql</code>; depois crie as tabelas
+          <code>cliente</code> (Atividade 1) e <code>usuario</code> (Atividade 2).</li>
+        <li>Suba o sistema com <code>npm run dev</code>, entre com o usuário criado e teste cada
+          cadastro.</li>
+      </ol>
+
+      <h3>Por que usar <code>textoSql</code> e <code>numeroSql</code></h3>
+      <p>
+        O SQL é montado juntando texto com os valores digitados na tela. Se o valor entrar cru,
+        alguém pode digitar aspas e comandos no campo e alterar o SQL: isso é
+        <strong>SQL injection</strong>. Um nome como <code>D'Ávila</code> também quebraria o
+        comando por causa da aspa.
+      </p>
+      <ul>
+        <li><code>textoSql(valor)</code> coloca o texto entre aspas, duplica as aspas simples e
+          devolve <code>null</code> quando o campo está vazio.</li>
+        <li><code>numeroSql(valor)</code> garante que o valor é número (ou <code>null</code>).</li>
+        <li>Todo valor vindo da tela passa por uma dessas duas funções, nunca direto.</li>
+      </ul>
+
+      <h3>Tempo sugerido</h3>
+      <p>
+        Esta é a atividade prática da aula: <strong>10 min</strong> de explicação do professor e
+        <strong>1 h 50 min</strong> para fazer e entregar, individualmente ou em equipe, com a
+        ajuda do professor e dos colegas.
+      </p>
+    </article>
+
+    <article class="cartao">
+      <h2>Critérios de avaliação da Atividade 3</h2>
+      <table class="tabela">
+        <thead>
+          <tr><th>Cadastro</th><th>Critério</th><th>Atende / Não atende</th></tr>
+        </thead>
+        <tbody>
+          <tr><td rowspan="5">Produto</td>
+            <td>Inclui um produto e ele aparece na listagem</td><td></td></tr>
+          <tr><td>A listagem vem ordenada pelo <code>codigo</code></td><td></td></tr>
+          <tr><td>Altera descrição e preço de um produto existente, só o escolhido</td><td></td></tr>
+          <tr><td>Exclui só o produto escolhido (o <code>DELETE</code> tem
+            <code>WHERE</code>)</td><td></td></tr>
+          <tr><td>Os valores usam <code>textoSql</code> e <code>numeroSql</code></td><td></td></tr>
+          <tr><td rowspan="5">Cliente</td>
+            <td>Inclui um cliente com os 6 campos informados e ele aparece na listagem</td><td></td></tr>
+          <tr><td>A listagem vem ordenada pelo <code>codigo</code></td><td></td></tr>
+          <tr><td>Altera os campos de um cliente existente, só o escolhido</td><td></td></tr>
+          <tr><td>Exclui só o cliente escolhido (o <code>DELETE</code> tem
+            <code>WHERE</code>)</td><td></td></tr>
+          <tr><td>Os valores usam <code>textoSql</code> e <code>numeroSql</code></td><td></td></tr>
+          <tr><td rowspan="5">Usuário</td>
+            <td>Inclui um usuário (nome, e-mail e perfil) e ele aparece na listagem</td><td></td></tr>
+          <tr><td>A listagem vem ordenada pelo <code>codigo</code></td><td></td></tr>
+          <tr><td>Altera nome, e-mail e perfil de um usuário existente, só o escolhido</td><td></td></tr>
+          <tr><td>Exclui só o usuário escolhido (o <code>DELETE</code> tem
+            <code>WHERE</code>)</td><td></td></tr>
+          <tr><td>Os valores usam <code>textoSql</code> e <code>numeroSql</code></td><td></td></tr>
+          <tr><td>Geral</td>
+            <td>O <code>.env</code> não foi enviado ao Git e o sistema roda com
+              <code>npm run dev</code></td><td></td></tr>
+        </tbody>
+      </table>
+    </article>
+  </main>
+  <script type="module" src="atividades.js"></script>
+</body>
+</html>

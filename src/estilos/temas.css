@@ -1,0 +1,135 @@
+/* Temas de cor (iguais aos do projeto Aulas SENAI). O tema vem de <html data-tema="...">.
+   Variáveis: fundo, superfície (cartões), texto, primária, secundária, borda, erro, sucesso. */
+
+:root,
+[data-tema="senai"] {
+  --cor-fundo: #f2f5f9;
+  --cor-superficie: #ffffff;
+  --cor-texto: #1b2733;
+  --cor-primaria: #004b8d;
+  --cor-secundaria: #f58220;
+  --cor-borda: #c9d3df;
+  --cor-erro: #c62828;
+  --cor-sucesso: #2e7d32;
+  --cor-sobre-primaria: #ffffff;
+}
+
+[data-tema="escuro"] {
+  --cor-fundo: #14161a;
+  --cor-superficie: #1f2329;
+  --cor-texto: #e6e9ee;
+  --cor-primaria: #4da3ff;
+  --cor-secundaria: #8aa4c2;
+  --cor-borda: #353b45;
+  --cor-erro: #ff6b6b;
+  --cor-sucesso: #5fd38a;
+  --cor-sobre-primaria: #0b1522;
+}
+
+[data-tema="roxo"] {
+  --cor-fundo: #1c1330;
+  --cor-superficie: #281b45;
+  --cor-texto: #efe9fb;
+  --cor-primaria: #a56bff;
+  --cor-secundaria: #d9b8ff;
+  --cor-borda: #433066;
+  --cor-erro: #ff7a90;
+  --cor-sucesso: #6fe0a2;
+  --cor-sobre-primaria: #1c1330;
+}
+
+[data-tema="tech"] {
+  --cor-fundo: #0a1210;
+  --cor-superficie: #111c19;
+  --cor-texto: #d6fbe9;
+  --cor-primaria: #00e5a0;
+  --cor-secundaria: #00b4d8;
+  --cor-borda: #1f3a33;
+  --cor-erro: #ff5c7a;
+  --cor-sucesso: #00e5a0;
+  --cor-sobre-primaria: #04130e;
+}
+
+[data-tema="youtube"] {
+  --cor-fundo: #0f0f0f;
+  --cor-superficie: #212121;
+  --cor-texto: #f1f1f1;
+  --cor-primaria: #ff0000;
+  --cor-secundaria: #aaaaaa;
+  --cor-borda: #3f3f3f;
+  --cor-erro: #ff6666;
+  --cor-sucesso: #3ea66b;
+  --cor-sobre-primaria: #ffffff;
+}
+
+[data-tema="futurista"] {
+  --cor-fundo: #050b1f;
+  --cor-superficie: #0d1736;
+  --cor-texto: #dbe8ff;
+  --cor-primaria: #00d4ff;
+  --cor-secundaria: #ff2bd6;
+  --cor-borda: #1d2f66;
+  --cor-erro: #ff4d6d;
+  --cor-sucesso: #3dffa8;
+  --cor-sobre-primaria: #03101f;
+}
+
+[data-tema="profissional"] {
+  --cor-fundo: #eceff1;
+  --cor-superficie: #ffffff;
+  --cor-texto: #263238;
+  --cor-primaria: #37474f;
+  --cor-secundaria: #78909c;
+  --cor-borda: #cfd8dc;
+  --cor-erro: #b71c1c;
+  --cor-sucesso: #2e7d32;
+  --cor-sobre-primaria: #ffffff;
+}
+
+[data-tema="rosa"] {
+  --cor-fundo: #fff0f5;
+  --cor-superficie: #ffffff;
+  --cor-texto: #4a1d33;
+  --cor-primaria: #e0447c;
+  --cor-secundaria: #ff9ec1;
+  --cor-borda: #f4c2d6;
+  --cor-erro: #c62828;
+  --cor-sucesso: #2e7d32;
+  --cor-sobre-primaria: #ffffff;
+}
+
+[data-tema="lilas"] {
+  --cor-fundo: #f5f0ff;
+  --cor-superficie: #ffffff;
+  --cor-texto: #2f2147;
+  --cor-primaria: #8e6bd1;
+  --cor-secundaria: #c9b3f0;
+  --cor-borda: #dccff5;
+  --cor-erro: #c62828;
+  --cor-sucesso: #2e7d32;
+  --cor-sobre-primaria: #ffffff;
+}
+
+[data-tema="violeta"] {
+  --cor-fundo: #ede7f6;
+  --cor-superficie: #ffffff;
+  --cor-texto: #251448;
+  --cor-primaria: #5e35b1;
+  --cor-secundaria: #9575cd;
+  --cor-borda: #d1c4e9;
+  --cor-erro: #c62828;
+  --cor-sucesso: #2e7d32;
+  --cor-sobre-primaria: #ffffff;
+}
+
+[data-tema="laranja"] {
+  --cor-fundo: #fff4e8;
+  --cor-superficie: #ffffff;
+  --cor-texto: #3b2412;
+  --cor-primaria: #ef6c00;
+  --cor-secundaria: #ffb74d;
+  --cor-borda: #f5d3ae;
+  --cor-erro: #c62828;
+  --cor-sucesso: #2e7d32;
+  --cor-sobre-primaria: #ffffff;
+}

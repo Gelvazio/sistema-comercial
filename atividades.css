@@ -1,0 +1,191 @@
+/* Página de atividades do sistema-comercial (Banco de Dados). */
+:root {
+  --cor-fundo: #f4f6fa;
+  --cor-cartao: #ffffff;
+  --cor-texto: #1f2937;
+  --cor-destaque: #004b8d;
+  --cor-borda: #d6dce5;
+  --cor-codigo: #0f172a;
+  --cor-codigo-texto: #e2e8f0;
+  --cor-alerta: #fff4e5;
+  --cor-impressao: #000000;
+  --raio: 10px;
+  --espaco: 1rem;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+  line-height: 1.55;
+}
+
+.pagina {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: calc(var(--espaco) * 2) var(--espaco);
+}
+
+.pagina__titulo {
+  color: var(--cor-destaque);
+  margin-bottom: 0.25rem;
+}
+
+.pagina__subtitulo {
+  margin-top: 0;
+  opacity: 0.8;
+}
+
+.cartao {
+  background: var(--cor-cartao);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  padding: calc(var(--espaco) * 1.5);
+  margin-bottom: calc(var(--espaco) * 1.5);
+}
+
+.cartao h2 {
+  color: var(--cor-destaque);
+  margin-top: 0;
+}
+
+.cartao--alerta {
+  background: var(--cor-alerta);
+}
+
+.tabela {
+  width: 100%;
+  border-collapse: collapse;
+  margin: var(--espaco) 0;
+}
+
+.tabela th,
+.tabela td {
+  border: 1px solid var(--cor-borda);
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.tabela th {
+  background: var(--cor-destaque);
+  color: #ffffff;
+}
+
+code {
+  font-family: Consolas, "Courier New", monospace;
+}
+
+.codigo {
+  background: var(--cor-codigo);
+  color: var(--cor-codigo-texto);
+  border-radius: var(--raio);
+  padding: var(--espaco);
+  overflow-x: auto;
+}
+
+.botao-pdf {
+  padding: 0.6rem 1.2rem;
+  border: none;
+  border-radius: var(--raio);
+  background: var(--cor-destaque);
+  color: #ffffff;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.botao-pdf:hover {
+  filter: brightness(1.15);
+}
+
+/* Cabeçalho padrão SENAI: só aparece na impressão (PDF) */
+.cabecalho-senai {
+  display: none;
+}
+
+/* PDF: sem botão, sem fundo cinza, código legível e cartões sem quebra no meio */
+@media print {
+  .cabecalho-senai {
+    display: table;
+    width: 100%;
+    margin-bottom: var(--espaco);
+    border-collapse: collapse;
+    font-family: Arial, sans-serif;
+    font-size: 11pt;
+    color: var(--cor-impressao);
+  }
+
+  .cabecalho-senai td {
+    border: 1px solid var(--cor-impressao);
+    padding: 4px 6px;
+    vertical-align: middle;
+  }
+
+  .cabecalho-senai__logo {
+    width: 25%;
+    text-align: center;
+  }
+
+  .cabecalho-senai__imagem {
+    width: 140px;
+    max-width: 100%;
+  }
+
+  .cabecalho-senai__instituicao {
+    margin: 6px 0 0;
+    font-weight: bold;
+  }
+
+  .cabecalho-senai__estado {
+    margin: 0;
+    font-weight: normal;
+  }
+
+  .cabecalho-senai__titulo {
+    text-align: center;
+    font-weight: bold;
+  }
+
+  .cabecalho-senai__desempenho {
+    width: 15%;
+    text-align: center;
+    font-weight: bold;
+  }
+
+  .cabecalho-senai__alta {
+    height: 14mm;
+  }
+
+  .pagina > header {
+    display: none;
+  }
+
+  @page {
+    size: A4;
+    margin: 15mm;
+  }
+
+  body {
+    background: #ffffff;
+  }
+
+  .botao-pdf {
+    display: none;
+  }
+
+  .pagina {
+    max-width: none;
+    padding: 0;
+  }
+
+  .cartao {
+    break-inside: avoid;
+  }
+
+  .codigo,
+  .tabela th {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
