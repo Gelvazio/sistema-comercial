@@ -19,5 +19,3 @@ graphify-out/
 .agents/skills/*
 !.agents/skills/msep/
 
-# Outro app (Nora AI) que não faz parte do Sistema Comercial
-nora-ai/

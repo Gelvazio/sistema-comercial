@@ -1,0 +1,363 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Poppins",sans-serif;
+}
+
+body{
+    background:#F5F3FF;
+}
+
+.app{
+    display:flex;
+}
+
+/* MENU */
+
+.sidebar{
+    width:240px;
+    min-height:100vh;
+    background:linear-gradient(180deg,#6D4AFF,#8B5CF6);
+    color:white;
+    padding:30px 20px;
+}
+
+.logo h1{
+    font-size:34px;
+}
+
+.logo p{
+    opacity:.8;
+    margin-bottom:35px;
+}
+
+.sidebar nav{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+
+.sidebar nav a{
+    text-decoration:none;
+    color:white;
+    padding:14px 16px;
+    border-radius:14px;
+    transition:.3s;
+}
+
+.sidebar nav a:hover,
+.sidebar nav .ativo{
+    background:rgba(255,255,255,.15);
+}
+
+/* CONTEÚDO */
+
+.conteudo{
+    flex:1;
+    padding:35px;
+}
+
+.topo{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:25px;
+}
+
+.topo h2{
+    color:#5B21B6;
+}
+
+.topo p{
+    color:#777;
+}
+
+.online{
+    background:#DCFCE7;
+    color:#16A34A;
+    padding:12px 18px;
+    border-radius:20px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-weight:600;
+}
+
+.bolinha{
+    width:10px;
+    height:10px;
+    background:#16A34A;
+    border-radius:50%;
+}
+
+/* CARD IDOSO */
+
+.idoso-card{
+    background:linear-gradient(135deg,#6D4AFF,#A855F7);
+    color:white;
+    border-radius:24px;
+    padding:25px;
+    display:flex;
+    align-items:center;
+    gap:20px;
+    margin-bottom:30px;
+}
+
+.avatar{
+    width:85px;
+    height:85px;
+    border-radius:50%;
+    background:white;
+    color:#6D4AFF;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:42px;
+}
+
+.info h3{
+    font-size:24px;
+}
+
+/* STATUS */
+
+.status-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+    margin-bottom:35px;
+}
+
+.status-card{
+    background:white;
+    padding:20px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 10px 20px rgba(0,0,0,.08);
+}
+
+.status-card span{
+    font-size:30px;
+}
+
+.status-card p{
+    margin:10px 0;
+    color:#777;
+}
+
+.status-card h2{
+    color:#6D4AFF;
+}
+
+/* HISTÓRICO */
+
+.historico{
+    background:white;
+    padding:25px;
+    border-radius:22px;
+    box-shadow:0 10px 20px rgba(0,0,0,.08);
+    margin-bottom:30px;
+}
+
+.historico h3{
+    color:#6D4AFF;
+    margin-bottom:20px;
+}
+
+.evento{
+    display:flex;
+    gap:15px;
+    align-items:flex-start;
+    padding:15px;
+    border-radius:15px;
+    margin-bottom:12px;
+}
+
+.sucesso{
+    background:#DCFCE7;
+}
+
+.alerta{
+    background:#FEF3C7;
+}
+
+.pendente{
+    background:#FEE2E2;
+}
+
+/* BOTÕES */
+
+.acoes{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+}
+
+.acoes button{
+    padding:18px;
+    border:none;
+    border-radius:18px;
+    color:white;
+    font-size:17px;
+    font-weight:600;
+    cursor:pointer;
+}
+
+.ligar{
+    background:#16A34A;
+}
+
+.alertaBtn{
+    background:#F59E0B;
+}
+
+@media(max-width:900px){
+
+    .app{
+        flex-direction:column;
+    }
+
+    .sidebar{
+        width:100%;
+        min-height:auto;
+    }
+
+    .status-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .acoes{
+        grid-template-columns:1fr;
+    }
+
+    .topo{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:15px;
+    }
+
+}
+/* ===== MONITORAMENTO NORA ===== */
+
+.monitoramentoNora{
+    margin-top:25px;
+}
+
+.statusCaixa{
+    background:linear-gradient(135deg,#6D4AFF,#8B5CF6);
+    color:white;
+    padding:25px;
+    border-radius:22px;
+    display:flex;
+    align-items:center;
+    gap:18px;
+    margin-bottom:25px;
+}
+
+.bolinhaOnline{
+    width:18px;
+    height:18px;
+    background:#22C55E;
+    border-radius:50%;
+    box-shadow:0 0 10px #22C55E;
+}
+
+.cardsMonitoramento{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+    margin-bottom:25px;
+}
+
+.cardMonitor{
+    background:white;
+    padding:22px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 8px 18px rgba(0,0,0,.08);
+}
+
+.cardMonitor span{
+    font-size:34px;
+}
+
+.cardMonitor h3{
+    margin:10px 0;
+    color:#666;
+    font-size:16px;
+}
+
+.cardMonitor h1{
+    color:#6D4AFF;
+    font-size:36px;
+}
+
+.adesao{
+    background:white;
+    padding:25px;
+    border-radius:22px;
+    box-shadow:0 8px 18px rgba(0,0,0,.08);
+}
+
+.barra{
+    width:100%;
+    height:18px;
+    background:#E9E5FF;
+    border-radius:20px;
+    overflow:hidden;
+    margin:20px 0;
+}
+
+.barraPreenchida{
+    width:0%;
+    height:100%;
+    background:linear-gradient(90deg,#22C55E,#6D4AFF);
+    transition:.5s;
+}
+
+@media(max-width:900px){
+    .cardsMonitoramento{
+        grid-template-columns:1fr;
+    }
+}
+/* ===== MONITORAMENTO DE HOJE ===== */
+
+.tituloHistorico{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+.tituloHistorico small{
+    color:#6D4AFF;
+    font-weight:600;
+}
+
+.evento{
+    display:flex;
+    align-items:flex-start;
+    gap:15px;
+    background:#FFFFFF;
+    padding:18px;
+    border-radius:18px;
+    margin-bottom:15px;
+    box-shadow:0 8px 18px rgba(0,0,0,.06);
+}
+
+.evento div:first-child{
+    font-size:26px;
+}
+
+.sucesso{
+    border-left:6px solid #22C55E;
+}
+
+.alerta{
+    border-left:6px solid #F59E0B;
+}
+
+.pendente{
+    border-left:6px solid #6D4AFF;
+}

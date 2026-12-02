@@ -1,0 +1,168 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Poppins",sans-serif;
+}
+
+body{
+    background:#F4F2FF;
+}
+
+.app{
+    display:flex;
+}
+
+/* MENU */
+
+.sidebar{
+    width:250px;
+    min-height:100vh;
+    background:linear-gradient(180deg,#6D4AFF,#8B5CF6);
+    color:white;
+    padding:30px 20px;
+}
+
+.sidebar h1{
+    margin-bottom:40px;
+}
+
+.sidebar nav{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+
+.sidebar a{
+    text-decoration:none;
+    color:white;
+    padding:14px;
+    border-radius:12px;
+}
+
+.sidebar .ativo,
+.sidebar a:hover{
+    background:rgba(255,255,255,.15);
+}
+.sidebar{
+    user-select: none;
+}
+
+.sidebar *{
+    cursor: pointer;
+}
+
+/* CONTEÚDO */
+
+.conteudo{
+    flex:1;
+    padding:35px;
+}
+
+header h2{
+    color:#5B21B6;
+}
+
+header p{
+    color:#666;
+    margin-bottom:25px;
+}
+
+/* CAPACIDADE */
+
+.capacidade{
+    background:white;
+    padding:25px;
+    border-radius:20px;
+    margin-bottom:30px;
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+}
+
+.capacidade h3{
+    color:#6D4AFF;
+    margin-bottom:15px;
+}
+
+.barra{
+    width:100%;
+    height:18px;
+    background:#E9E4FF;
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.preenchimento{
+    height:100%;
+    width:0%;
+    background:linear-gradient(90deg,#6D4AFF,#A855F7);
+    transition:.3s;
+}
+
+.capacidade p{
+    margin-top:10px;
+    color:#555;
+    font-weight:600;
+}
+
+/* COMPARTIMENTOS */
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:25px;
+}
+
+.comp{
+    padding:25px;
+    border-radius:22px;
+    text-align:center;
+}
+
+.comp h1{
+    font-size:55px;
+    color:#6D4AFF;
+}
+
+.comp p{
+    color:#555;
+    margin-bottom:18px;
+}
+
+.botoes{
+    display:flex;
+    justify-content:center;
+    gap:12px;
+}
+
+.botoes button{
+    width:50px;
+    height:50px;
+    border:none;
+    border-radius:50%;
+    background:#6D4AFF;
+    color:white;
+    font-size:26px;
+    cursor:pointer;
+}
+
+.manha{background:#FFF5D6;}
+.meio{background:#FFFAD2;}
+.noite{background:#E8EEFF;}
+.extra{background:#F3E8FF;}
+
+@media(max-width:900px){
+
+    .app{
+        flex-direction:column;
+    }
+
+    .sidebar{
+        width:100%;
+        min-height:auto;
+    }
+
+    .grid{
+        grid-template-columns:1fr;
+    }
+
+}

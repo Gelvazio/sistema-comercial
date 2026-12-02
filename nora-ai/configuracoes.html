@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nora | Configurações</title>
+
+    <link rel="stylesheet" href="css/configuracoes.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- MENU LATERAL -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <h1>💜 Nora</h1>
+            <p>Assistente Virtual</p>
+        </div>
+
+        <nav>
+            <a href="index.html">🏠 <span>Início</span></a>
+            <a href="agenda.html">💊 <span>Medicamentos</span></a>
+            <a href="caixa.html">📦 <span>Compartimentos</span></a>
+            <a href="monitoramento.html">❤️ <span>Monitoramento</span></a>
+            <a href="nora.html">🤖 <span>Nora IA</span></a>
+            <a href="historico.html">📊 <span>Histórico</span></a>
+            <a href="cuidador.html">👨‍⚕️ <span>Central do Cuidador</span></a>
+            <a href="notificacoes.html">🔔 <span>Notificações</span></a>
+            <a href="perfil.html">👵 <span>Perfil do Idoso</span></a>
+            <a href="sos.html">🚨 <span>SOS Emergência</span></a>
+            <a class="ativo" href="configuracoes.html">⚙️ <span>Configurações</span></a>
+        </nav>
+
+    </aside>
+
+    <!-- CONTEÚDO -->
+    <main class="conteudo">
+
+        <div class="topo">
+            <h2>⚙️ Configurações da Nora</h2>
+            <p>Personalize a caixa inteligente e o aplicativo do cuidador.</p>
+        </div>
+
+        <!-- PERFIL -->
+        <section class="grupoConfig">
+
+            <h3>👨‍⚕️ Perfil do Cuidador</h3>
+
+            <label>Nome</label>
+            <input id="nomeCuidador" type="text" placeholder="Seu nome">
+
+            <label>Telefone</label>
+            <input id="telefoneCuidador" type="tel" placeholder="(47) 99999-9999">
+
+        </section>
+
+        <!-- NOTIFICAÇÕES -->
+        <section class="grupoConfig">
+
+            <h3>🔔 Notificações</h3>
+
+            <div class="linhaConfig">
+                <span>Lembretes de medicamentos</span>
+                <input type="checkbox" id="notifMedicamentos" checked>
+            </div>
+
+            <div class="linhaConfig">
+                <span>Alertas de compartimento vazio</span>
+                <input type="checkbox" id="notifCompartimentos" checked>
+            </div>
+
+        </section>
+
+        <!-- SOM -->
+        <section class="grupoConfig">
+
+            <h3>🔊 Som da Caixa Nora</h3>
+
+            <select id="volumeCaixa">
+                <option value="alto">Alto</option>
+                <option value="medio">Médio</option>
+                <option value="baixo">Baixo</option>
+                <option value="silencioso">Silencioso</option>
+            </select>
+
+        </section>
+
+        <!-- APARÊNCIA -->
+        <section class="grupoConfig">
+
+            <h3>🌙 Aparência</h3>
+
+            <div class="linhaConfig">
+                <span>Modo Noturno</span>
+                <input type="checkbox" id="modoNoturno">
+            </div>
+
+        </section>
+
+        <!-- CAIXA -->
+        <section class="grupoConfig">
+
+            <h3>📦 Caixa Inteligente</h3>
+
+            <div class="statusCaixa">
+                <p>Status da Caixa</p>
+                <strong>🟢 Conectada</strong>
+            </div>
+
+            <div class="statusCaixa">
+                <p>Código da Caixa</p>
+                <strong id="codigoCaixa">NORA-1234-ABCD</strong>
+            </div>
+
+        </section>
+
+        <!-- SEGURANÇA -->
+        <section class="grupoConfig">
+
+            <h3>🔐 Segurança</h3>
+
+            <label>Novo PIN da Caixa</label>
+            <input
+                id="pinCaixa"
+                type="password"
+                maxlength="4"
+                placeholder="Digite um PIN de 4 números"
+            >
+
+        </section>
+
+        <!-- BOTÕES -->
+        <div class="botoesSalvar">
+
+            <button id="salvarConfig">
+                💾 Salvar Configurações
+            </button>
+
+            <button id="desconectarCaixa" class="btnVermelho">
+                ❌ Desconectar Caixa
+            </button>
+
+        </div>
+
+    </main>
+
+</div>
+<!-- TOAST CONFIGURAÇÕES SALVAS -->
+<div id="toastNora" class="toastNora">
+    <span>💜</span>
+
+    <div>
+        <strong>Configurações salvas!</strong>
+        <p>As alterações foram aplicadas com sucesso.</p>
+    </div>
+</div>
+<!-- ================= MODAL DESCONECTAR ================= -->
+
+<div id="modalDesconectar" class="modalFundo">
+
+    <div class="modalCaixa">
+
+        <div class="iconeModal">📦</div>
+
+        <h2>Desconectar Caixa Nora?</h2>
+
+        <p>
+            A Caixa Nora será desconectada deste aplicativo.
+            Depois será necessário conectá-la novamente.
+        </p>
+
+        <div class="botoesModal">
+
+            <button id="cancelarDesconectar" class="cancelar">
+                Cancelar
+            </button>
+
+            <button id="confirmarDesconectar" class="confirmar">
+                Desconectar
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- JavaScript (SOMENTE UMA VEZ) -->
+<script src="js/configuracoes.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,155 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Poppins",sans-serif;
+}
+
+body{
+    background:#F5F3FF;
+}
+
+.app{
+    display:flex;
+}
+
+/* MENU */
+
+.sidebar{
+    width:240px;
+    min-height:100vh;
+    background:linear-gradient(180deg,#6D4AFF,#8B5CF6);
+    padding:30px 20px;
+    color:white;
+}
+
+.logo h1{font-size:34px;}
+.logo p{opacity:.8;margin-bottom:35px;}
+
+.sidebar nav{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+
+.sidebar nav a{
+    color:white;
+    text-decoration:none;
+    padding:14px;
+    border-radius:14px;
+}
+
+.sidebar nav .ativo,
+.sidebar nav a:hover{
+    background:rgba(255,255,255,.15);
+}
+
+/* CONTEÚDO */
+
+.conteudo{
+    flex:1;
+    padding:35px;
+}
+
+.topo h2{
+    color:#5B21B6;
+}
+
+/* PERFIL */
+
+.perfil-card{
+    margin:25px 0;
+    background:white;
+    border-radius:25px;
+    padding:30px;
+    display:flex;
+    align-items:center;
+    gap:25px;
+    box-shadow:0 10px 20px rgba(0,0,0,.08);
+}
+
+.avatar{
+    width:120px;
+    height:120px;
+    border-radius:50%;
+    background:#EEE6FF;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:60px;
+}
+
+.info-principal h1{
+    color:#5B21B6;
+}
+
+.status{
+    display:inline-block;
+    margin-top:10px;
+    background:#DCFCE7;
+    color:#166534;
+    padding:8px 15px;
+    border-radius:20px;
+    font-weight:600;
+}
+
+/* CARDS */
+
+.card{
+    background:white;
+    border-radius:22px;
+    padding:25px;
+    margin-bottom:25px;
+    box-shadow:0 10px 20px rgba(0,0,0,.08);
+}
+
+.card h3{
+    color:#6D4AFF;
+    margin-bottom:20px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+}
+
+label{
+    display:block;
+    margin-bottom:8px;
+    color:#555;
+    font-weight:600;
+}
+
+input, select, textarea{
+    width:100%;
+    padding:14px;
+    border-radius:12px;
+    border:2px solid #E5E5E5;
+    margin-bottom:15px;
+}
+
+input:focus,
+textarea:focus,
+select:focus{
+    border-color:#6D4AFF;
+    outline:none;
+}
+
+/* BOTÃO */
+
+.salvar{
+    width:100%;
+    padding:18px;
+    border:none;
+    border-radius:18px;
+    background:#6D4AFF;
+    color:white;
+    font-size:18px;
+    font-weight:600;
+    cursor:pointer;
+}
+
+.salvar:hover{
+    background:#5B21B6;
+}

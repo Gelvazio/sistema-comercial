@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nora | Notificações</title>
+
+    <link rel="stylesheet" href="css/notificacoes.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="app">
+
+    <!-- MENU LATERAL -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <h1>💜 Nora</h1>
+            <p>Assistente Virtual</p>
+        </div>
+
+       <nav>
+    <a href="index.html">🏠 <span>Início</span></a>
+    <a href="agenda.html">💊 <span>Medicamentos</span></a>
+    <a href="caixa.html">📦 <span>Compartimentos</span></a>
+    <a href="monitoramento.html">❤️ <span>Monitoramento</span></a>
+    <a href="nora.html">🤖 <span>Nora IA</span></a>
+    <a href="historico.html">📊 <span>Histórico</span></a>
+    <a href="cuidador.html">👨‍⚕️ <span>Central do Cuidador</span></a>
+    <a class="ativo" href="notificacoes.html">🔔 <span>Notificações</span></a>
+    <a href="perfil.html">👵 <span>Perfil do Idoso</span></a>
+    <a href="sos.html">🚨 <span>SOS Emergência</span></a>
+    <a href="configuracoes.html">⚙️ <span>Configurações</span></a>
+</nav>
+
+    </aside>
+
+    <!-- CONTEÚDO -->
+    <main class="conteudo">
+
+        <header class="topo">
+
+            <div>
+                <h2>🔔 Central de Notificações</h2>
+                <p>Todos os avisos da caixa Nora aparecem aqui.</p>
+            </div>
+
+            <button id="limpar" class="btn-limpar">
+                🗑️ Limpar Tudo
+            </button>
+
+        </header>
+
+        <!-- RESUMO -->
+
+        <section class="resumo">
+
+            <div class="mini-card">
+                <h2 id="totalNotificacoes">8</h2>
+                <p>Notificações Hoje</p>
+            </div>
+
+            <div class="mini-card urgente">
+                <h2>2</h2>
+                <p>Alertas Urgentes</p>
+            </div>
+
+            <div class="mini-card info">
+                <h2>6</h2>
+                <p>Informações</p>
+            </div>
+
+        </section>
+
+        <!-- LISTA DE NOTIFICAÇÕES -->
+
+        <section id="listaNotificacoes" class="lista-notificacoes"></section>
+
+    </main>
+
+</div>
+
+<script src="js/notificacoes.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nora | Agenda Inteligente</title>
+
+<link rel="stylesheet" href="css/agenda.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="app">
+
+<aside class="sidebar">
+
+<div class="logo">
+<h1>💜 Nora</h1>
+<p>Assistente Virtual</p>
+</div>
+
+<nav>
+    <a href="index.html">🏠 <span>Início</span></a>
+    <a class="ativo" href="agenda.html">💊 <span>Medicamentos</span></a>
+    <a href="caixa.html">📦 <span>Compartimentos</span></a>
+    <a href="monitoramento.html">❤️ <span>Monitoramento</span></a>
+    <a href="nora.html">🤖 <span>Nora IA</span></a>
+    <a href="historico.html">📊 <span>Histórico</span></a>
+    <a href="cuidador.html">👨‍⚕️ <span>Central do Cuidador</span></a>
+    <a href="notificacoes.html">🔔 <span>Notificações</span></a>
+    <a href="perfil.html">👵 <span>Perfil do Idoso</span></a>
+    <a href="sos.html">🚨 <span>SOS Emergência</span></a>
+    <a href="configuracoes.html">⚙️ <span>Configurações</span></a>
+</nav>
+
+</aside>
+
+<main class="conteudo">
+
+<header>
+<h2>💊 Agenda Inteligente</h2>
+<p>Cadastre os medicamentos da Dona Maria.</p>
+</header>
+
+<section class="formulario">
+
+<h3>Novo Medicamento</h3>
+
+<input id="nome" placeholder="Nome do medicamento">
+
+<div class="linha">
+
+<input id="dose" placeholder="Dose (Ex.: 1 comprimido)">
+
+<select id="compartimento">
+<option>🌞 Manhã</option>
+<option>☀️ Meio-dia</option>
+<option>🌙 Noite</option>
+<option>💜 Extra</option>
+</select>
+
+</div>
+
+<label>Frequência</label>
+
+<select id="frequencia">
+<option value="1">1 vez ao dia</option>
+<option value="2">12 em 12 horas</option>
+<option value="3">8 em 8 horas</option>
+<option value="4">6 em 6 horas</option>
+<option value="manual">Horários personalizados</option>
+</select>
+
+<label>Primeiro horário</label>
+
+<input id="horaInicial" type="time">
+
+<div id="horariosPersonalizados" style="display:none;">
+
+<label>Horários personalizados</label>
+
+<div id="listaHorarios">
+<input type="time" class="horarioExtra">
+</div>
+
+<button type="button" id="adicionarHorario">
++ Adicionar outro horário
+</button>
+
+</div>
+
+<label>Dias da Semana</label>
+
+<div class="dias">
+
+<label><input type="checkbox" value="Seg">Seg</label>
+<label><input type="checkbox" value="Ter">Ter</label>
+<label><input type="checkbox" value="Qua">Qua</label>
+<label><input type="checkbox" value="Qui">Qui</label>
+<label><input type="checkbox" value="Sex">Sex</label>
+<label><input type="checkbox" value="Sáb">Sáb</label>
+<label><input type="checkbox" value="Dom">Dom</label>
+
+</div>
+
+<label>Duração do tratamento (dias)</label>
+
+<input id="duracao" type="number" value="15">
+
+<button id="salvarMedicamento">
+➕ Adicionar Medicamento
+</button>
+
+</section>
+
+<section class="agenda">
+
+<div class="tituloAgenda">
+<h3>📅 Medicamentos Cadastrados</h3>
+
+<button id="apagarAgenda">🗑 Limpar Agenda</button>
+
+</div>
+
+<div id="listaMedicamentos"></div>
+
+</section>
+
+</main>
+
+</div>
+
+<script src="js/agenda.js"></script>
+
+</body>
+</html>

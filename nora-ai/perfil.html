@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nora | Perfil do Idoso</title>
+
+  <link rel="stylesheet" href="css/perfil.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="app">
+
+  <aside class="sidebar">
+
+    <div class="logo">
+      <h1>💜 Nora</h1>
+      <p>Assistente Virtual</p>
+    </div>
+
+    <nav>
+    <a href="index.html">🏠 <span>Início</span></a>
+    <a href="agenda.html">💊 <span>Medicamentos</span></a>
+    <a href="caixa.html">📦 <span>Compartimentos</span></a>
+    <a href="monitoramento.html">❤️ <span>Monitoramento</span></a>
+    <a href="nora.html">🤖 <span>Nora IA</span></a>
+    <a href="historico.html">📊 <span>Histórico</span></a>
+    <a href="cuidador.html">👨‍⚕️ <span>Central do Cuidador</span></a>
+    <a href="notificacoes.html">🔔 <span>Notificações</span></a>
+    <a class="ativo" href="perfil.html">👵 <span>Perfil do Idoso</span></a>
+    <a href="sos.html">🚨 <span>SOS Emergência</span></a>
+    <a href="configuracoes.html">⚙️ <span>Configurações</span></a>
+</nav>
+
+  </aside>
+
+  <main class="conteudo">
+
+    <header class="topo">
+      <div>
+        <h2>👵 Perfil do Idoso</h2>
+        <p>Informações médicas e contatos importantes.</p>
+      </div>
+    </header>
+
+    <!-- CARD PRINCIPAL -->
+    <section class="perfil-card">
+
+      <div class="avatar">
+        👵
+      </div>
+
+      <div class="info-principal">
+        <h1 id="nomePerfil">Dona Maria Silva</h1>
+        <p id="idadePerfil">82 anos</p>
+        <span class="status">🟢 Caixa Conectada</span>
+      </div>
+
+    </section>
+
+    <!-- DADOS MÉDICOS -->
+
+    <section class="card">
+
+      <h3>🩺 Dados Médicos</h3>
+
+      <div class="grid">
+
+        <div>
+          <label>Tipo Sanguíneo</label>
+          <select id="sangue">
+            <option>O+</option>
+            <option>O-</option>
+            <option>A+</option>
+            <option>A-</option>
+            <option>B+</option>
+            <option>B-</option>
+            <option>AB+</option>
+            <option>AB-</option>
+          </select>
+        </div>
+
+        <div>
+          <label>Peso (kg)</label>
+          <input id="peso" type="number" placeholder="70">
+        </div>
+
+        <div>
+          <label>Altura (cm)</label>
+          <input id="altura" type="number" placeholder="160">
+        </div>
+
+        <div>
+          <label>Plano de Saúde</label>
+          <input id="plano" type="text" placeholder="Unimed">
+        </div>
+
+      </div>
+
+      <label>Doenças / Condições</label>
+      <textarea id="doencas" rows="3" placeholder="Hipertensão, Diabetes..."></textarea>
+
+      <label>Alergias</label>
+      <textarea id="alergias" rows="3" placeholder="Dipirona, Penicilina..."></textarea>
+
+    </section>
+
+    <!-- CONTATOS -->
+
+    <section class="card">
+
+      <h3>📞 Contato de Emergência</h3>
+
+      <div class="grid">
+
+        <div>
+          <label>Nome do contato</label>
+          <input id="contatoNome" type="text" placeholder="Matheus Gabriel">
+        </div>
+
+        <div>
+          <label>Telefone</label>
+          <input id="contatoTelefone" type="tel" placeholder="(47) 99999-9999">
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- MÉDICO -->
+
+    <section class="card">
+
+      <h3>👨‍⚕️ Médico Responsável</h3>
+
+      <div class="grid">
+
+        <div>
+          <label>Nome</label>
+          <input id="medicoNome" type="text" placeholder="Dr. João Pereira">
+        </div>
+
+        <div>
+          <label>Telefone</label>
+          <input id="medicoTelefone" type="tel" placeholder="(47) 98888-8888">
+        </div>
+
+      </div>
+
+    </section>
+
+    <button id="salvarPerfil" class="salvar">
+      💾 Salvar Perfil
+    </button>
+
+  </main>
+
+</div>
+
+<script src="js/perfil.js"></script>
+
+</body>
+</html>

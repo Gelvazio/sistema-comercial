@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nora | Medicamentos</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/medicamentos.css">
+</head>
+<body>
+
+<div class="app">
+
+    <!-- MENU -->
+        
+
+    <aside class="sidebar">
+
+    <div class="logo">
+        <h1>💜 Nora</h1>
+        <p>Assistente Virtual</p>
+    </div>
+
+    <nav>
+        <a href="index.html">🏠 <span>Início</span></a>
+
+        <a class="ativo" href="agenda.html">
+            💊 <span>Medicamentos</span>
+        </a>
+
+        <a href="caixa.html">📦 Compartimentos</a>
+
+        <a href="monitoramento.html">❤️ <span>Monitoramento</span></a>
+        <a href="nora.html">🤖 Nora IA</a>
+        <a href="historico.html">📊 <span>Histórico</span></a>
+        <a href="cuidador.html">👨‍⚕️ Central do Cuidador</a>
+        <a href="notificacoes.html">🔔 Notificações</a>
+        <a href="perfil.html">👵 Perfil do Idoso</a>
+        <a href="sos.html">🚨 SOS Emergência</a>
+        <a href="configuracoes.html">⚙️ <span>Configurações</span></a>
+    </nav>
+
+</aside>
+
+
+
+    <!-- CONTEÚDO -->
+    <main class="conteudo">
+
+        <header>
+            <h2>💊 Cadastro de Medicamentos</h2>
+            <p>Cadastre os remédios da caixa Nora.</p>
+        </header>
+
+        <!-- FORMULÁRIO -->
+
+        <section class="formulario">
+
+            <h3>Novo Medicamento</h3>
+
+            <div class="campo">
+                <label>Nome do medicamento</label>
+                <input type="text" id="nome" placeholder="Ex.: Losartana">
+            </div>
+
+            <div class="linha">
+
+                <div class="campo">
+                    <label>Quantidade</label>
+                    <input type="number" id="quantidade" placeholder="1">
+                </div>
+
+                <div class="campo">
+                    <label>Horário</label>
+                    <input type="time" id="horario">
+                </div>
+
+            </div>
+
+            <div class="linha">
+
+                <div class="campo">
+                    <label>Compartimento</label>
+
+                    <select id="compartimento">
+                        <option>🌞 Manhã</option>
+                        <option>☀️ Tarde</option>
+                        <option>🌙 Noite</option>
+                        <option>💜 Extra</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label>Duração (dias)</label>
+
+                    <select id="dias">
+                        <option>1</option>
+                        <option>3</option>
+                        <option>5</option>
+                        <option>7</option>
+                        <option>10</option>
+                        <option selected>15</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <button id="salvar">
+                ➕ Salvar Medicamento
+            </button>
+
+        </section>
+
+        <!-- LISTA -->
+
+        <section class="lista">
+
+            <h3>Medicamentos Cadastrados</h3>
+
+            <div id="listaMedicamentos"></div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="js/medicamentos.js"></script>
+
+</body>
+</html>

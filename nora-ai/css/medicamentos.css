@@ -1,0 +1,188 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#F4F2FF;
+}
+
+.app{
+    display:flex;
+}
+
+/* MENU */
+
+.sidebar{
+    width:250px;
+    min-height:100vh;
+    background:linear-gradient(180deg,#6D4AFF,#8B5CF6);
+    color:white;
+    padding:30px 20px;
+}
+
+.sidebar h1{
+    margin-bottom:40px;
+}
+
+.sidebar nav{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+
+.sidebar a{
+    text-decoration:none;
+    color:white;
+    padding:14px;
+    border-radius:12px;
+}
+
+.sidebar .ativo,
+.sidebar a:hover{
+    background:rgba(255,255,255,.15);
+}
+.sidebar{
+    user-select: none;
+}
+
+.sidebar *{
+    cursor: pointer;
+}
+
+/* CONTEÚDO */
+
+.conteudo{
+    flex:1;
+    padding:35px;
+}
+
+header h2{
+    color:#5B21B6;
+}
+
+header p{
+    color:#666;
+    margin-bottom:25px;
+}
+
+/* FORM */
+
+.formulario{
+    background:white;
+    padding:25px;
+    border-radius:22px;
+    box-shadow:0 10px 20px rgba(0,0,0,.08);
+}
+
+.formulario h3{
+    color:#6D4AFF;
+    margin-bottom:20px;
+}
+
+.campo{
+    display:flex;
+    flex-direction:column;
+    margin-bottom:18px;
+    flex:1;
+}
+
+label{
+    margin-bottom:8px;
+    color:#555;
+    font-weight:600;
+}
+
+input,
+select{
+    padding:14px;
+    border-radius:12px;
+    border:2px solid #E5E5E5;
+    font-size:15px;
+}
+
+input:focus,
+select:focus{
+    outline:none;
+    border-color:#6D4AFF;
+}
+
+.linha{
+    display:flex;
+    gap:20px;
+}
+
+button{
+    width:100%;
+    padding:16px;
+    border:none;
+    border-radius:15px;
+    background:#6D4AFF;
+    color:white;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+}
+
+/* LISTA */
+
+.lista{
+    margin-top:30px;
+}
+
+.lista h3{
+    color:#5B21B6;
+    margin-bottom:20px;
+}
+
+.remedio{
+    background:white;
+    border-radius:18px;
+    padding:20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:15px;
+    box-shadow:0 8px 15px rgba(0,0,0,.06);
+}
+
+.info h4{
+    color:#6D4AFF;
+}
+
+.info p{
+    color:#666;
+    margin-top:5px;
+}
+
+.excluir{
+    background:#EF4444;
+    width:auto;
+    padding:10px 16px;
+    border-radius:10px;
+}
+
+@media(max-width:900px){
+
+    .app{
+        flex-direction:column;
+    }
+
+    .sidebar{
+        width:100%;
+        min-height:auto;
+    }
+
+    .linha{
+        flex-direction:column;
+    }
+
+    .remedio{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:15px;
+    }
+
+}

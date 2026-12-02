@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nora | Monitoramento</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/monitoramento.css">
+</head>
+<body>
+
+<div class="app">
+
+  <aside class="sidebar">
+
+    <div class="logo">
+        <h1>💜 Nora</h1>
+        <p>Assistente Virtual</p>
+    </div>
+
+      <nav>
+    <a href="index.html">🏠 <span>Início</span></a>
+    <a href="agenda.html">💊 <span>Medicamentos</span></a>
+    <a href="caixa.html">📦 <span>Compartimentos</span></a>
+    <a class="ativo" href="monitoramento.html">❤️ <span>Monitoramento</span></a>
+    <a href="nora.html">🤖 <span>Nora IA</span></a>
+    <a href="historico.html">📊 <span>Histórico</span></a>
+    <a href="cuidador.html">👨‍⚕️ <span>Central do Cuidador</span></a>
+    <a href="notificacoes.html">🔔 <span>Notificações</span></a>
+    <a href="perfil.html">👵 <span>Perfil do Idoso</span></a>
+    <a href="sos.html">🚨 <span>SOS Emergência</span></a>
+    <a href="configuracoes.html">⚙️ <span>Configurações</span></a>
+</nav>
+
+</aside>
+
+  <main class="conteudo">
+
+    <div class="topo">
+      <div>
+        <h2>Monitoramento em Tempo Real</h2>
+        <p>Caixa Nora da Dona Maria</p>
+      </div>
+
+      <div class="online">
+        <span class="bolinha"></span>
+        Caixa Online
+      </div>
+    </div>
+
+    <!-- CARD DO IDOSO -->
+    <section class="idoso-card">
+
+      <div class="avatar">
+        👵
+      </div>
+
+      <div class="info">
+        <h3>Dona Maria Silva</h3>
+        <p>82 anos • Última sincronização às <strong>09:02</strong></p>
+
+        <small id="codigoCaixa">NORA-1234-ABCD</small>
+      </div>
+
+    </section>
+
+    <!-- STATUS -->
+    <section class="status-grid">
+
+      <div class="status-card">
+        <span>🔋</span>
+        <p>Bateria da Caixa</p>
+        <h2 id="bateria">100%</h2>
+      </div>
+
+      <div class="status-card">
+        <span>📶</span>
+        <p>Wi-Fi</p>
+        <h2>Conectado</h2>
+      </div>
+
+      <div class="status-card">
+        <span>💊</span>
+        <p>Último Medicamento</p>
+        <h2 id="ultimoMedicamento">Nenhum</h2>
+      </div>
+
+      <div class="status-card">
+        <span>⏰</span>
+        <p>Próximo Horário</p>
+        <h2 id="proximoHorario">--:--</h2>
+      </div>
+
+    </section>
+
+    <!-- HISTÓRICO RÁPIDO -->
+
+    <!-- MONITORAMENTO DE HOJE -->
+
+<section class="historico">
+
+    <div class="tituloHistorico">
+        <h3>📋 Monitoramento de Hoje</h3>
+        <small id="resumoHoje">Carregando atividades...</small>
+    </div>
+
+    <div id="listaMonitoramento"></div>
+
+</section>
+
+    <!-- BOTÕES -->
+
+    <section class="acoes">
+
+      <button class="ligar" id="ligar">
+        📞 Ligar para Dona Maria
+      </button>
+
+      <button class="alertaBtn" id="alerta">
+        🔔 Enviar Lembrete Agora
+      </button>
+
+    </section>
+
+  </main>
+
+</div>
+
+<script src="js/monitoramento.js"></script>
+
+</body>
+</html>

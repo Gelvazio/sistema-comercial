@@ -1,0 +1,215 @@
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:"Poppins",sans-serif;
+}
+
+body{
+background:#F5F3FF;
+}
+
+.app{
+display:flex;
+}
+
+.sidebar{
+width:240px;
+background:linear-gradient(180deg,#6D4AFF,#8B5CF6);
+padding:30px 20px;
+color:white;
+min-height:100vh;
+}
+
+.logo h1{
+font-size:34px;
+}
+
+.logo p{
+opacity:.8;
+margin-bottom:35px;
+}
+
+.sidebar nav{
+display:flex;
+flex-direction:column;
+gap:12px;
+}
+
+.sidebar nav a{
+text-decoration:none;
+color:white;
+padding:14px;
+border-radius:14px;
+}
+
+.sidebar nav a:hover,
+.sidebar nav .ativo{
+background:rgba(255,255,255,.15);
+}
+
+.conteudo{
+flex:1;
+padding:35px;
+}
+
+header h2{
+color:#5B21B6;
+margin-bottom:8px;
+}
+
+.formulario,
+.agenda{
+background:white;
+padding:25px;
+border-radius:22px;
+box-shadow:0 8px 20px rgba(0,0,0,.08);
+margin-top:25px;
+}
+
+.formulario h3,
+.agenda h3{
+color:#6D4AFF;
+margin-bottom:20px;
+}
+
+input,
+select{
+width:100%;
+padding:14px;
+margin-bottom:15px;
+border-radius:12px;
+border:2px solid #E5E5E5;
+}
+
+input:focus,
+select:focus{
+outline:none;
+border-color:#6D4AFF;
+}
+
+.linha{
+display:grid;
+grid-template-columns:1fr 180px;
+gap:15px;
+}
+
+.dias{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:12px;
+margin-bottom:20px;
+}
+
+.dias label{
+background:#F3F0FF;
+padding:12px;
+border-radius:12px;
+cursor:pointer;
+}
+
+button{
+background:#6D4AFF;
+color:white;
+border:none;
+padding:16px;
+border-radius:14px;
+cursor:pointer;
+font-weight:600;
+}
+
+.tituloAgenda{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:20px;
+}
+
+#apagarAgenda{
+background:#EF4444;
+}
+
+.cardMedicamento{
+background:#F8F7FF;
+padding:18px;
+border-radius:18px;
+margin-bottom:15px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.cardMedicamento h4{
+color:#5B21B6;
+}
+
+.info{
+display:flex;
+flex-direction:column;
+gap:4px;
+}
+
+.tag{
+padding:8px 14px;
+border-radius:20px;
+color:white;
+font-size:13px;
+font-weight:600;
+}
+
+.manha{background:#F59E0B;}
+.meio{background:#22C55E;}
+.noite{background:#2563EB;}
+.extra{background:#A855F7;}
+
+/* FREQUÊNCIA */
+
+label{
+    display:block;
+    margin:15px 0 8px;
+    color:#5B21B6;
+    font-weight:600;
+}
+
+#frequencia,
+#horaInicial,
+#nome,
+#dose,
+#compartimento,
+#duracao{
+    width:100%;
+    padding:14px;
+    border-radius:14px;
+    border:2px solid #E5E5E5;
+    margin-bottom:15px;
+}
+
+#frequencia:focus,
+input:focus,
+select:focus{
+    outline:none;
+    border-color:#6D4AFF;
+}
+
+#horariosPersonalizados{
+    margin:15px 0;
+}
+
+.horarioExtra{
+    width:100%;
+    padding:12px;
+    border-radius:12px;
+    border:2px solid #DDD;
+    margin-bottom:10px;
+}
+
+#adicionarHorario{
+    background:#EDE9FE;
+    color:#6D4AFF;
+    border:none;
+    padding:12px 18px;
+    border-radius:12px;
+    cursor:pointer;
+    font-weight:600;
+    margin-bottom:20px;
+}

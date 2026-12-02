@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nora | Histórico</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/historico.css">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- MENU -->
+  <aside class="sidebar">
+
+    <div class="logo">
+      <h1>💜 Nora</h1>
+      <p>Assistente Virtual</p>
+    </div>
+
+    <nav>
+    <a href="index.html">🏠 <span>Início</span></a>
+    <a href="agenda.html">💊 <span>Medicamentos</span></a>
+    <a href="caixa.html">📦 <span>Compartimentos</span></a>
+    <a href="monitoramento.html">❤️ <span>Monitoramento</span></a>
+    <a href="nora.html">🤖 <span>Nora IA</span></a>
+    <a class="ativo" href="historico.html">📊 <span>Histórico</span></a>
+    <a href="cuidador.html">👨‍⚕️ <span>Central do Cuidador</span></a>
+    <a href="notificacoes.html">🔔 <span>Notificações</span></a>
+    <a href="perfil.html">👵 <span>Perfil do Idoso</span></a>
+    <a href="sos.html">🚨 <span>SOS Emergência</span></a>
+    <a href="configuracoes.html">⚙️ <span>Configurações</span></a>
+</nav>
+
+  </aside>
+
+  <!-- CONTEÚDO -->
+
+  <main class="conteudo">
+
+    <div class="topo">
+    <h2>📊 Histórico da Caixa Nora</h2>
+    <p>Todas as movimentações da caixa inteligente da Dona Maria.</p>
+</div>
+
+<!-- RESUMO -->
+<section class="resumoHistorico">
+
+    <div class="cardResumo">
+        <span>📋</span>
+        <h1 id="totalAcoes">0</h1>
+        <p>Total de ações</p>
+    </div>
+
+    <div class="cardResumo">
+        <span>💊</span>
+        <h1 id="retiradasHoje">0</h1>
+        <p>Medicamentos retirados hoje</p>
+    </div>
+
+    <div class="cardResumo">
+        <span>⚠️</span>
+        <h1 id="alertasHoje">0</h1>
+        <p>Alertas da caixa</p>
+    </div>
+
+</section>
+
+<!-- FILTRO -->
+<section class="filtroHistorico">
+
+    <label>Filtrar:</label>
+
+    <select id="filtro">
+        <option value="todos">Todos</option>
+        <option value="hoje">Hoje</option>
+        <option value="retirada">Retirada de Medicamentos</option>
+        <option value="alerta">Alertas</option>
+        <option value="abertura">Abertura de Compartimentos</option>
+    </select>
+
+    <button id="limparHistorico">
+        🗑 Limpar Histórico
+    </button>
+
+</section>
+
+<!-- LISTA -->
+<section class="linhaTempo">
+
+    <h3>📅 Linha do Tempo</h3>
+
+    <div id="listaHistorico"></div>
+
+</section>
+
+  </main>
+
+</div>
+
+<script src="js/historico.js"></script>
+
+</body>
+</html>

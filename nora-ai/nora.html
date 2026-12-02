@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nora IA</title>
+
+<link rel="stylesheet" href="css/nora.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- MENU -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <h1>💜 Nora</h1>
+            <p>Assistente Virtual</p>
+        </div>
+
+        <nav>
+    <a href="index.html">🏠 <span>Início</span></a>
+    <a href="agenda.html">💊 <span>Medicamentos</span></a>
+    <a href="caixa.html">📦 <span>Compartimentos</span></a>
+    <a href="monitoramento.html">❤️ <span>Monitoramento</span></a>
+    <a class="ativo" href="nora.html">🤖 <span>Nora IA</span></a>
+    <a href="historico.html">📊 <span>Histórico</span></a>
+    <a href="cuidador.html">👨‍⚕️ <span>Central do Cuidador</span></a>
+    <a href="notificacoes.html">🔔 <span>Notificações</span></a>
+    <a href="perfil.html">👵 <span>Perfil do Idoso</span></a>
+    <a href="sos.html">🚨 <span>SOS Emergência</span></a>
+    <a href="configuracoes.html">⚙️ <span>Configurações</span></a>
+</nav>
+
+    </aside>
+
+    <!-- CHAT -->
+    <main class="conteudo">
+
+        <header class="topo">
+
+            <div class="avatar">🤖</div>
+
+            <div>
+                <h2>Nora IA</h2>
+                <p>Assistente inteligente da Dona Maria.</p>
+            </div>
+
+        </header>
+
+        <!-- CONVERSA -->
+        <section id="chat" class="chat">
+
+            <div class="mensagem nora">
+                Olá! Sou a Nora. Como posso ajudar você hoje? 💜
+            </div>
+
+        </section>
+
+        <!-- SUGESTÕES -->
+        <section class="atalhos">
+
+            <button onclick="enviarPergunta('Qual o próximo remédio?')">
+                💊 Próximo remédio
+            </button>
+
+            <button onclick="enviarPergunta('Quantos comprimidos restam?')">
+                📦 Quantos comprimidos restam?
+            </button>
+
+            <button onclick="enviarPergunta('Como está Dona Maria?')">
+                ❤️ Como está Dona Maria?
+            </button>
+
+            <button onclick="enviarPergunta('Ligar para Dona Maria')">
+                📞 Ligar para Dona Maria
+            </button>
+
+        </section>
+
+        <!-- DIGITAR -->
+        <section class="digitar">
+
+            <input
+                id="pergunta"
+                type="text"
+                placeholder="Digite uma pergunta para a Nora..."
+            >
+
+            <button id="enviar">
+                Enviar
+            </button>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="js/nora.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nora | Compartimentos</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/compartimentos.css">
+</head>
+<body>
+
+<div class="app">
+
+  <aside class="sidebar">
+
+    <div class="logo">
+        <h1>💜 Nora</h1>
+        <p>Assistente Virtual</p>
+    </div>
+
+    <nav>
+        <a href="index.html">🏠 <span>Início</span></a>
+
+        <a href="agenda.html">💊 Medicamentos</a>
+
+          <a href="caixa.html">📦 Compartimentos</a>
+
+        <a href="monitoramento.html">❤️ <span>Monitoramento</span></a>
+        <a href="nora.html">🤖 Nora IA</a>
+        <a href="historico.html">📊 <span>Histórico</span></a>
+        <a href="cuidador.html">👨‍⚕️ Central do Cuidador</a>
+        <a href="notificacoes.html">🔔 Notificações</a>
+        <a href="perfil.html">👵 Perfil do Idoso</a>
+        <a href="sos.html">🚨 SOS Emergência</a>
+        <a href="configuracoes.html">⚙️ <span>Configurações</span></a>
+    </nav>
+
+</aside>
+
+  <main class="conteudo">
+
+    <header>
+      <h2>📦 Compartimentos da Caixa Nora</h2>
+      <p>Abasteça os compartimentos da caixa inteligente.</p>
+    </header>
+
+    <!-- CAPACIDADE -->
+    <section class="capacidade">
+      <h3>Capacidade da Caixa</h3>
+
+      <div class="barra">
+        <div class="preenchimento" id="barraCapacidade"></div>
+      </div>
+
+      <p id="textoCapacidade">95 de 120 comprimidos</p>
+    </section>
+
+    <!-- COMPARTIMENTOS -->
+    <section class="grid">
+
+      <div class="comp manha">
+        <h3>🌞 Manhã</h3>
+
+        <h1 id="manhaQtd">32</h1>
+
+        <p>Comprimidos</p>
+
+        <div class="botoes">
+          <button onclick="alterar('manha',1)">+</button>
+          <button onclick="alterar('manha',-1)">−</button>
+        </div>
+      </div>
+
+      <div class="comp meio">
+        <h3>☀️ Tarde</h3>
+
+        <h1 id="meioQtd">28</h1>
+
+        <p>Comprimidos</p>
+
+        <div class="botoes">
+          <button onclick="alterar('meio',1)">+</button>
+          <button onclick="alterar('meio',-1)">−</button>
+        </div>
+      </div>
+
+      <div class="comp noite">
+        <h3>🌙 Noite</h3>
+
+        <h1 id="noiteQtd">30</h1>
+
+        <p>Comprimidos</p>
+
+        <div class="botoes">
+          <button onclick="alterar('noite',1)">+</button>
+          <button onclick="alterar('noite',-1)">−</button>
+        </div>
+      </div>
+
+      <div class="comp extra">
+        <h3>💜 Extra</h3>
+
+        <h1 id="extraQtd">5</h1>
+
+        <p>Comprimidos</p>
+
+        <div class="botoes">
+          <button onclick="alterar('extra',1)">+</button>
+          <button onclick="alterar('extra',-1)">−</button>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+</div>
+
+<script src="js/compartimentos.js"></script>
+
+</body>
+</html>

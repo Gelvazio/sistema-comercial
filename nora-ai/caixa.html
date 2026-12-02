@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nora | Caixa Inteligente</title>
+
+  <link rel="stylesheet" href="css/caixa.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="app">
+
+  <!-- MENU -->
+  <aside class="sidebar">
+
+    <div class="logo">
+      <h1>💜 Nora</h1>
+      <p>Assistente Virtual</p>
+    </div>
+
+   <nav>
+    <a href="index.html">🏠 <span>Início</span></a>
+    <a href="agenda.html">💊 <span>Medicamentos</span></a>
+    <a class="ativo" href="caixa.html">📦 <span>Compartimentos</span></a>
+    <a href="monitoramento.html">❤️ <span>Monitoramento</span></a>
+    <a href="nora.html">🤖 <span>Nora IA</span></a>
+    <a href="historico.html">📊 <span>Histórico</span></a>
+    <a href="cuidador.html">👨‍⚕️ <span>Central do Cuidador</span></a>
+    <a href="notificacoes.html">🔔 <span>Notificações</span></a>
+    <a href="perfil.html">👵 <span>Perfil do Idoso</span></a>
+    <a href="sos.html">🚨 <span>SOS Emergência</span></a>
+    <a href="configuracoes.html">⚙️ <span>Configurações</span></a>
+</nav>
+
+  </aside>
+
+  <!-- CONTEÚDO -->
+  <main class="conteudo">
+
+    <header class="topo">
+
+      <div>
+        <h2>📦 Caixa Inteligente Nora</h2>
+        <p>Controle todos os compartimentos da caixa remotamente.</p>
+      </div>
+
+      <span class="status">🟢 Caixa Conectada</span>
+
+    </header>
+
+    <!-- CARD GERAL -->
+    <section class="caixaStatus">
+
+      <div class="statusItem">
+        <h3 id="totalCaixa">100</h3>
+        <p>Comprimidos na Caixa</p>
+      </div>
+
+      <div class="statusItem">
+        <h3 id="diasRestantes">15 Dias</h3>
+        <p>Autonomia Estimada</p>
+      </div>
+
+      <div class="statusItem">
+        <h3 id="compartimentoAtivo">🌞 Manhã</h3>
+        <p>Compartimento Ativo</p>
+      </div>
+
+    </section>
+
+    <!-- DESENHO DA CAIXA -->
+    <section class="caixa">
+
+      <!-- MANHÃ -->
+      <div class="compartimento manha" id="manhaCard">
+
+        <div class="led" id="ledManha"></div>
+
+        <h3>🌞 MANHÃ</h3>
+
+        <h1 id="manhaQtd">30</h1>
+
+        <p>comprimidos</p>
+
+        <button onclick="abrirCompartimento('manha')">🔓 Abrir</button>
+
+        <div class="acoes">
+          <button class="menos" onclick="retirarComprimido('manha')">➖</button>
+          <button class="mais" onclick="adicionarComprimido('manha')">➕</button>
+        </div>
+
+      </div>
+
+      <!-- MEIO DIA -->
+      <div class="compartimento meio" id="meioCard">
+
+        <div class="led" id="ledMeio"></div>
+
+        <h3>☀️ MEIO-DIA</h3>
+
+        <h1 id="meioQtd">30</h1>
+
+        <p>comprimidos</p>
+
+        <button onclick="abrirCompartimento('meio')">🔓 Abrir</button>
+
+        <div class="acoes">
+          <button class="menos" onclick="retirarComprimido('meio')">➖</button>
+          <button class="mais" onclick="adicionarComprimido('meio')">➕</button>
+        </div>
+
+      </div>
+
+      <!-- NOITE -->
+      <div class="compartimento noite" id="noiteCard">
+
+        <div class="led" id="ledNoite"></div>
+
+        <h3>🌙 NOITE</h3>
+
+        <h1 id="noiteQtd">30</h1>
+
+        <p>comprimidos</p>
+
+        <button onclick="abrirCompartimento('noite')">🔓 Abrir</button>
+
+        <div class="acoes">
+          <button class="menos" onclick="retirarComprimido('noite')">➖</button>
+          <button class="mais" onclick="adicionarComprimido('noite')">➕</button>
+        </div>
+
+      </div>
+
+      <!-- EXTRA -->
+      <div class="compartimento extra" id="extraCard">
+
+        <div class="led" id="ledExtra"></div>
+
+        <h3>💜 EXTRA</h3>
+
+        <h1 id="extraQtd">10</h1>
+
+        <p>comprimidos</p>
+
+        <button onclick="abrirCompartimento('extra')">🔓 Abrir</button>
+
+        <div class="acoes">
+          <button class="menos" onclick="retirarComprimido('extra')">➖</button>
+          <button class="mais" onclick="adicionarComprimido('extra')">➕</button>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- REGISTRO -->
+    <section class="registro">
+
+      <div class="tituloRegistro">
+        <h2>📜 Últimas Ações na Caixa</h2>
+      </div>
+
+      <div id="historicoCaixa"></div>
+
+    </section>
+
+  </main>
+
+</div>
+
+<script src="js/caixa.js"></script>
+
+</body>
+</html>

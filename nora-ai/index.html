@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nora | Dashboard</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+
+<body>
+
+<div class="app">
+
+<!-- MENU -->
+
+<aside class="sidebar">
+
+<div class="logo">
+<h1>💜 Nora</h1>
+<p>Assistente Virtual</p>
+</div>
+
+<nav>
+    <a class="ativo" href="index.html">🏠 <span>Início</span></a>
+    <a href="agenda.html">💊 <span>Medicamentos</span></a>
+    <a href="caixa.html">📦 <span>Compartimentos</span></a>
+    <a href="monitoramento.html">❤️ <span>Monitoramento</span></a>
+    <a href="nora.html">🤖 <span>Nora IA</span></a>
+    <a href="historico.html">📊 <span>Histórico</span></a>
+    <a href="cuidador.html">👨‍⚕️ <span>Central do Cuidador</span></a>
+    <a href="notificacoes.html">🔔 <span>Notificações</span></a>
+    <a href="perfil.html">👵 <span>Perfil do Idoso</span></a>
+    <a href="sos.html">🚨 <span>SOS Emergência</span></a>
+    <a href="configuracoes.html">⚙️ <span>Configurações</span></a>
+</nav>
+
+</aside>
+
+<!-- CONTEÚDO -->
+
+<main class="conteudo">
+
+<header class="header">
+
+<div>
+<h2 id="saudacao">Bom dia, Matheus 👋</h2>
+<p>Painel inteligente da caixa Nora.</p>
+</div>
+
+<div class="horaData">
+
+<h1 id="horaAtual">09:00</h1>
+<p id="dataAtual">Segunda-feira, 7 de Setembro</p>
+
+</div>
+
+</header>
+
+<!-- PERFIL -->
+
+<section class="perfil">
+
+<div class="avatar">👵</div>
+
+<div class="perfilInfo">
+
+<h2 id="nomeDashboard">Dona Maria Silva</h2>
+
+<p id="idadeDashboard">82 anos</p>
+
+<div class="statusLinha">
+
+<span class="online">🟢 Caixa Online</span>
+<span class="wifi">📶 Wi-Fi Conectado</span>
+
+</div>
+
+<small id="codigoCaixa">Código: NORA-1234-ABCD</small>
+
+</div>
+
+</section>
+
+<!-- STATUS -->
+
+<section class="cards">
+
+<div class="card bateria">
+<span>🔋</span>
+<h3 id="bateria">100%</h3>
+<p>Bateria</p>
+</div>
+
+<div class="card dias">
+<span>📦</span>
+<h3 id="diasCaixa">15 Dias</h3>
+<p>Autonomia</p>
+</div>
+
+<div class="card remedios">
+<span>💊</span>
+<h3 id="totalMedicamentos">0</h3>
+<p>Medicamentos</p>
+</div>
+
+<div class="card adesao">
+<span>❤️</span>
+<h3>90%</h3>
+<p>Adesão</p>
+</div>
+
+</section>
+
+<!-- PRÓXIMOS REMÉDIOS -->
+
+<section class="bloco">
+
+<div class="tituloBloco">
+<h2>💊 Próximos Medicamentos</h2>
+</div>
+
+<div id="listaProximos"></div>
+
+</section>
+
+<!-- COMPARTIMENTOS -->
+
+<section class="bloco">
+
+<div class="tituloBloco">
+<h2>📦 Compartimentos da Caixa</h2>
+</div>
+
+<div class="compartimentos">
+
+<div class="comp manha">
+<h3>🌞 Manhã</h3>
+<h1 id="qtdManha">30</h1>
+<p>comprimidos</p>
+</div>
+
+<div class="comp meio">
+<h3>☀️ Meio-dia</h3>
+<h1 id="qtdMeio">30</h1>
+<p>comprimidos</p>
+</div>
+
+<div class="comp noite">
+<h3>🌙 Noite</h3>
+<h1 id="qtdNoite">30</h1>
+<p>comprimidos</p>
+</div>
+
+<div class="comp extra">
+<h3>💜 Extra</h3>
+<h1 id="qtdExtra">10</h1>
+<p>comprimidos</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- CAPACIDADE -->
+
+<section class="bloco">
+
+<div class="tituloBloco">
+<h2>📈 Capacidade da Caixa Nora</h2>
+</div>
+
+<div class="barra">
+
+<div id="barraNivel" class="nivel"></div>
+
+</div>
+
+<p id="textoBarra">95 de 120 comprimidos armazenados.</p>
+
+</section>
+
+<!-- AÇÕES -->
+
+<section class="bloco">
+
+<div class="tituloBloco">
+<h2>⚡ Ações Rápidas</h2>
+</div>
+
+<div class="acoes">
+
+<button id="btnMedicamento">💊 Novo Medicamento</button>
+
+<button id="btnHorario">⏰ Configurar Nora</button>
+
+<button id="btnLigar">📞 Ligar para o Idoso</button>
+
+<button id="btnAlerta">🔔 Enviar Lembrete</button>
+
+</div>
+
+</section>
+
+<!-- NOTIFICAÇÕES -->
+
+<section class="bloco">
+
+<div class="tituloBloco">
+<h2>🔔 Últimas Notificações</h2>
+</div>
+
+<div id="ultimasNotificacoes"></div>
+
+</section>
+
+<footer>
+
+💜 Nora conectada • Todos os medicamentos sincronizados.
+
+</footer>
+
+</main>
+
+</div>
+
+<script src="js/dashboard.js"></script>
+<div id="popupNora" class="popupNora">
+    <div class="popupConteudo">
+        <div class="iconePopup">🔔</div>
+
+        <h3>Lembrete enviado!</h3>
+
+        <p>A Caixa Nora avisou a Dona Maria que é hora do medicamento.</p>
+
+        <button onclick="fecharPopup()">OK</button>
+    </div>
+</div>
+</body>
+</html>

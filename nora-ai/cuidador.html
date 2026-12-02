@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nora | Central do Cuidador</title>
+
+    <link rel="stylesheet" href="css/cuidador.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- MENU LATERAL -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <h1>💜 Nora</h1>
+            <p>Assistente Virtual</p>
+        </div>
+
+        <nav>
+    <a href="index.html">🏠 <span>Início</span></a>
+    <a href="agenda.html">💊 <span>Medicamentos</span></a>
+    <a href="caixa.html">📦 <span>Compartimentos</span></a>
+    <a href="monitoramento.html">❤️ <span>Monitoramento</span></a>
+    <a href="nora.html">🤖 <span>Nora IA</span></a>
+    <a href="historico.html">📊 <span>Histórico</span></a>
+    <a class="ativo" href="cuidador.html">👨‍⚕️ <span>Central do Cuidador</span></a>
+    <a href="notificacoes.html">🔔 <span>Notificações</span></a>
+    <a href="perfil.html">👵 <span>Perfil do Idoso</span></a>
+    <a href="sos.html">🚨 <span>SOS Emergência</span></a>
+    <a href="configuracoes.html">⚙️ <span>Configurações</span></a>
+</nav>
+
+    </aside>
+
+    <!-- CONTEÚDO -->
+    <main class="conteudo">
+
+        <!-- TOPO -->
+        <div class="topo">
+
+            <div>
+                <h2>👨‍⚕️ Central do Cuidador</h2>
+                <p>Acompanhe e gerencie a caixa inteligente da Dona Maria.</p>
+            </div>
+
+            <div class="online">
+                <span class="bolinha"></span>
+                Caixa Online
+            </div>
+
+        </div>
+
+        <!-- PERFIL -->
+        <section class="perfilCuidador">
+
+            <div class="avatarGrande">👵</div>
+
+            <div class="dados">
+                <h2 id="nomeIdoso">Dona Maria Silva</h2>
+                <p id="idadeIdoso">82 anos • Caixa conectada</p>
+                <small id="codigoCaixa">NORA-1234-ABCD</small>
+            </div>
+
+        </section>
+
+        <!-- RESUMO -->
+        <section class="cardsCuidador">
+
+            <div class="cardCuidador">
+                <span>💊</span>
+                <h3>Medicamentos</h3>
+                <h1 id="totalMedicamentos">0</h1>
+                <small>Cadastrados</small>
+            </div>
+
+            <div class="cardCuidador">
+                <span>⏰</span>
+                <h3>Próximo Horário</h3>
+                <h1 id="proximoHorario">--:--</h1>
+                <small>Lembrete programado</small>
+            </div>
+
+            <div class="cardCuidador">
+                <span>📦</span>
+                <h3>Comprimidos Restantes</h3>
+                <h1 id="comprimidosRestantes">100</h1>
+                <small>Na caixa Nora</small>
+            </div>
+
+            <div class="cardCuidador">
+                <span>📅</span>
+                <h3>Dias Restantes</h3>
+                <h1 id="diasRestantes">15</h1>
+                <small>Autonomia estimada</small>
+            </div>
+
+        </section>
+
+        <!-- AÇÕES RÁPIDAS -->
+        <section class="acoesCuidador">
+
+            <button id="ligarIdoso">📞 Ligar para Dona Maria</button>
+
+            <button id="enviarAlerta">🔔 Enviar Lembrete</button>
+
+            <button id="abrirAgenda">💊 Gerenciar Medicamentos</button>
+
+            <button id="abrirCaixa">📦 Abrir Compartimentos</button>
+
+        </section>
+
+        <!-- COMPARTIMENTOS -->
+        <section class="compartimentos">
+
+            <h2>📦 Status dos Compartimentos</h2>
+
+            <div class="gridCompartimentos">
+
+                <div class="compCard">
+                    <span>🌞</span>
+                    <h3>Manhã</h3>
+                    <p id="manhaQtd">0 comprimidos</p>
+                </div>
+
+                <div class="compCard">
+                    <span>☀️</span>
+                    <h3>Meio-dia</h3>
+                    <p id="meioQtd">0 comprimidos</p>
+                </div>
+
+                <div class="compCard">
+                    <span>🌙</span>
+                    <h3>Noite</h3>
+                    <p id="noiteQtd">0 comprimidos</p>
+                </div>
+
+                <div class="compCard">
+                    <span>💜</span>
+                    <h3>Extra</h3>
+                    <p id="extraQtd">0 comprimidos</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ÚLTIMAS ATIVIDADES -->
+        <section class="atividadesRecentes">
+
+            <div class="tituloLinha">
+                <h2>📋 Últimas Atividades da Caixa</h2>
+                <a href="historico.html">Ver histórico completo</a>
+            </div>
+
+            <div id="ultimasAtividades"></div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="js/cuidador.js"></script>
+<div id="popupNora" class="popupNora">
+    <div class="popupConteudo">
+        <div class="iconePopup">🔔</div>
+
+        <h3>Lembrete enviado!</h3>
+
+        <p>A Caixa Nora avisou a Dona Maria que é hora do medicamento.</p>
+
+        <button onclick="fecharPopup()">OK</button>
+    </div>
+</div>
+</body>
+</html>

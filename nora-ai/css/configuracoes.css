@@ -1,0 +1,467 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Poppins",sans-serif;
+}
+
+body{
+    background:#F4F2FF;
+}
+
+.app{
+    display:flex;
+}
+
+/* MENU */
+
+.sidebar{
+    width:240px;
+    min-height:100vh;
+    background:linear-gradient(180deg,#6D4AFF,#8B5CF6);
+    color:white;
+    padding:30px 20px;
+}
+
+.logo h1{
+    font-size:34px;
+}
+
+.logo p{
+    opacity:.8;
+    margin-bottom:35px;
+}
+
+.sidebar nav{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+
+.sidebar nav a{
+    text-decoration:none;
+    color:white;
+    padding:14px 16px;
+    border-radius:14px;
+}
+
+.sidebar nav a:hover,
+.sidebar nav .ativo{
+    background:rgba(255,255,255,.15);
+}
+
+/* CONTEÚDO */
+
+.conteudo{
+    flex:1;
+    padding:35px;
+}
+
+header h2{
+    color:#5B21B6;
+}
+
+header p{
+    color:#666;
+    margin-bottom:25px;
+}
+
+/* CARDS */
+
+.card{
+    background:white;
+    padding:25px;
+    border-radius:22px;
+    margin-bottom:25px;
+    box-shadow:0 8px 18px rgba(0,0,0,.08);
+}
+
+.card h3{
+    color:#6D4AFF;
+    margin-bottom:20px;
+}
+
+.perfil{
+    display:flex;
+    gap:20px;
+    align-items:center;
+}
+
+.avatar{
+    width:90px;
+    height:90px;
+    border-radius:50%;
+    background:#EEE6FF;
+    color:#6D4AFF;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:42px;
+}
+
+.dados{
+    flex:1;
+}
+
+/* INPUTS */
+
+label{
+    display:block;
+    margin:12px 0 6px;
+    font-weight:600;
+    color:#555;
+}
+
+input{
+    width:100%;
+    padding:14px;
+    border-radius:12px;
+    border:2px solid #E5E5E5;
+}
+
+input:focus{
+    outline:none;
+    border-color:#6D4AFF;
+}
+
+.horarios{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+}
+
+/* TOGGLES */
+
+.toggle{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:12px 0;
+    border-bottom:1px solid #EEE;
+}
+
+.toggle input{
+    width:24px;
+    height:24px;
+}
+
+/* BOTÃO */
+
+#salvar{
+    width:100%;
+    padding:18px;
+    border:none;
+    border-radius:18px;
+    background:#6D4AFF;
+    color:white;
+    font-size:18px;
+    font-weight:600;
+    cursor:pointer;
+}
+
+#salvar:hover{
+    background:#5B21B6;
+}
+
+@media(max-width:900px){
+
+    .app{
+        flex-direction:column;
+    }
+
+    .sidebar{
+        width:100%;
+        min-height:auto;
+    }
+
+    .perfil{
+        flex-direction:column;
+    }
+
+    .horarios{
+        grid-template-columns:1fr;
+    }
+
+}
+.grupoConfig{
+    background:white;
+    padding:22px;
+    margin-bottom:20px;
+    border-radius:20px;
+    box-shadow:0 8px 18px rgba(0,0,0,.08);
+}
+
+.grupoConfig h3{
+    color:#6D4AFF;
+    margin-bottom:20px;
+}
+
+.grupoConfig label{
+    display:block;
+    margin:15px 0 8px;
+    font-weight:600;
+}
+
+.grupoConfig input,
+.grupoConfig select{
+    width:100%;
+    padding:14px;
+    border:2px solid #ECECEC;
+    border-radius:12px;
+    font-family:Poppins;
+}
+
+.linhaConfig{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 0;
+    border-bottom:1px solid #EEE;
+}
+
+.linhaConfig:last-child{
+    border-bottom:none;
+}
+
+.statusCaixa{
+    display:flex;
+    justify-content:space-between;
+    padding:14px 0;
+}
+
+.botoesSalvar{
+    display:flex;
+    gap:15px;
+    margin-top:25px;
+}
+
+.botoesSalvar button{
+    flex:1;
+    padding:16px;
+    border:none;
+    border-radius:14px;
+    cursor:pointer;
+    font-weight:600;
+    color:white;
+    background:#6D4AFF;
+}
+
+.btnVermelho{
+    background:#EF4444 !important;
+}
+/* ==========================
+MODAL DESCONECTAR NORA
+========================== */
+
+.modalFundo{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.45);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+    backdrop-filter:blur(5px);
+}
+
+.modalFundo.ativo{
+    display:flex;
+}
+
+.modalCaixa{
+    width:380px;
+    background:white;
+    border-radius:28px;
+    padding:30px;
+    text-align:center;
+    animation:modalEntrar .35s ease;
+    box-shadow:0 20px 40px rgba(0,0,0,.25);
+}
+
+.iconeModal{
+    width:90px;
+    height:90px;
+    margin:auto;
+    border-radius:50%;
+    background:#F1EBFF;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:45px;
+}
+
+.modalCaixa h2{
+    color:#6D4AFF;
+    margin:20px 0 10px;
+}
+
+.modalCaixa p{
+    color:#666;
+    line-height:1.6;
+    margin-bottom:25px;
+}
+
+.botoesModal{
+    display:flex;
+    gap:15px;
+}
+
+.botoesModal button{
+    flex:1;
+    padding:14px;
+    border:none;
+    border-radius:14px;
+    cursor:pointer;
+    font-family:Poppins;
+    font-weight:600;
+    transition:.25s;
+}
+
+.cancelar{
+    background:#EEEEEE;
+    color:#444;
+}
+
+.cancelar:hover{
+    background:#DDDDDD;
+}
+
+.confirmar{
+    background:#E53935;
+    color:white;
+}
+
+.confirmar:hover{
+    background:#C62828;
+}
+
+@keyframes modalEntrar{
+
+    from{
+        transform:translateY(20px) scale(.9);
+        opacity:0;
+    }
+
+    to{
+        transform:translateY(0) scale(1);
+        opacity:1;
+    }
+
+}
+/* ===== MODAL NORA ===== */
+
+.modalFundo{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,.45);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+}
+
+.modalFundo.ativo{
+    display:flex;
+}
+
+.modalCaixa{
+    background:#fff;
+    width:380px;
+    max-width:90%;
+    padding:30px;
+    border-radius:25px;
+    text-align:center;
+    box-shadow:0 15px 40px rgba(0,0,0,.25);
+}
+
+.iconeModal{
+    width:80px;
+    height:80px;
+    margin:auto;
+    border-radius:50%;
+    background:#EFE7FF;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:40px;
+}
+
+.modalCaixa h2{
+    color:#6D4AFF;
+    margin:20px 0 10px;
+}
+
+.modalCaixa p{
+    color:#666;
+    margin-bottom:25px;
+}
+
+.botoesModal{
+    display:flex;
+    gap:12px;
+}
+
+.cancelar,
+.confirmar{
+    flex:1;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+    font-family:Poppins,sans-serif;
+    font-weight:600;
+}
+
+.cancelar{
+    background:#E5E7EB;
+}
+
+.confirmar{
+    background:#E53935;
+    color:#fff;
+}
+/* ==========================
+TOAST NORA
+========================== */
+
+.toastNora{
+    position:fixed;
+    top:25px;
+    right:25px;
+    background:#6D4AFF;
+    color:white;
+    padding:16px 20px;
+    border-radius:18px;
+    display:flex;
+    align-items:center;
+    gap:14px;
+    min-width:280px;
+    box-shadow:0 12px 30px rgba(109,74,255,.35);
+    transform:translateX(380px);
+    opacity:0;
+    transition:.4s ease;
+    z-index:10000;
+}
+
+.toastNora.ativo{
+    transform:translateX(0);
+    opacity:1;
+}
+
+.toastNora span{
+    font-size:28px;
+}
+
+.toastNora strong{
+    display:block;
+    font-size:15px;
+}
+
+.toastNora p{
+    margin:2px 0 0;
+    font-size:13px;
+    color:#EDE9FF;
+}
