@@ -10,7 +10,8 @@ import { MENU_MODULOS, MODULO_INICIAL } from "./telas/menuModulos.js";
 
 const CLASSE_ATIVO = "menu__item--ativo";
 const CLASSE_MODULO_ATIVO = "menu-principal__item--ativo";
-const SELETOR_ITENS_MODULO = "#menu-principal .menu-principal__item";
+// Só os botões de módulo; o link NORA AI abre outro app numa aba nova.
+const SELETOR_ITENS_MODULO = "#menu-principal [data-modulo]";
 
 /**
  * Leva o indicador deslizante até o botão do módulo selecionado (posição e tamanho dele).

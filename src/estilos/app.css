@@ -271,6 +271,10 @@ h3 {
 }
 
 /* Fundo levemente mais claro ou mais escuro: mistura a cor do texto do cabeçalho */
+.menu-principal__item--link {
+  text-decoration: none;
+}
+
 .menu-principal__item:hover {
   opacity: 1;
   background: color-mix(in srgb, var(--cor-sobre-primaria) 8%, transparent);
