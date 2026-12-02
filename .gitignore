@@ -7,3 +7,17 @@ dist
 src/cadastros/*Professor.js
 # Gabaritos SQL do professor: só no disco, nunca no Git (repositório público)
 db/*GABARITO*
+
+# Variáveis de ambiente com qualquer nome (.envDevelopment etc.); só o exemplo vai para o Git
+.env*
+!.env.example
+
+# graphify: grafo local, fora do Git (regras/graphify.md)
+graphify-out/
+
+# Skills globais copiadas pelo sincronizar do rules-ai: só a msep é do projeto
+.agents/skills/*
+!.agents/skills/msep/
+
+# Outro app (Nora AI) que não faz parte do Sistema Comercial
+nora-ai/
