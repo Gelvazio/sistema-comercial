@@ -29,3 +29,4 @@ Projeto fora do quadro do banco (`criar_tarefa_mae` → `projeto_nao_encontrado`
 | COMBOS-CADASTROS-TAREFA-LOCAL.7 | Notas da Avaliação de Fornecedor com nome na tela | LEVE | Claude Code (Opus 5.5) · low | ✅ | — | — |
 | CHAVE-AUTOMATICA-TAREFA-LOCAL.1 | Chave primária sempre gerada pelo banco e bloqueada na tela | PESADO | Claude Code (Sonnet) · xhigh | ✅ | — | — |
 | GRAPHIFY-AGENTS-TAREFA-LOCAL.1 | AGENTS.md manda ler e atualizar o graphify no início e a cada 5 pedidos | LEVE | Claude Code (Sonnet) · low | ✅ | — | — |
+| GRAPHIFY-AGENTS-TAREFA-LOCAL.2 | Ler o graphify a cada interação; agente Haiku atualiza ao fim de cada tarefa | LEVE | Claude Code (Haiku) · low | ✅ | — | .1 |
