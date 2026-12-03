@@ -8,7 +8,7 @@ import { textoSql } from "../../base.js";
  * executa_sql_autenticado e preenche a tabela com as linhas devolvidas. Escreva o SELECT no
  * lugar do TODO e troque o `return "";` pelo seu comando.
  *
- * Tabela usada: pedido_venda (db/07-documentos-GABARITO.sql).
+ * Tabelas usadas: pedido_venda (db/07-documentos-GABARITO.sql) e usuario (o vendedor).
  *
  * Cada coluna do SELECT precisa ter o MESMO NOME (alias com AS) da coluna da tela:
  *   vendedor, vendas, ticket_medio, total_vendido, percentual
@@ -24,8 +24,10 @@ import { textoSql } from "../../base.js";
 export function relatorioVendasVendedor(filtros) {
   // TODO: escreva o SELECT agrupado por vendedor.
   // Dicas:
-  // - GROUP BY vendedor; count(*) = vendas, avg(total) = ticket médio, sum(total) = total.
-  // - Vendedor vazio: coalesce(vendedor, 'Sem vendedor') (no SELECT e no GROUP BY).
+  // - pedido_venda guarda id_vendedor: faça LEFT JOIN com usuario (usuario.codigo =
+  //   pedido_venda.id_vendedor) e agrupe por usuario.nome (alias vendedor).
+  // - count(*) = vendas, avg(total) = ticket médio, sum(total) = total.
+  // - Vendedor vazio: coalesce(usuario.nome, 'Sem vendedor') (no SELECT e no GROUP BY).
   // - % do total: 100 * sum(total) / sum(sum(total)) over () — use nullif(..., 0) para não
   //   dividir por zero e round(..., 1) para uma casa.
   // - Período com between e ::date (textoSql(filtros.data_inicio), textoSql(filtros.data_fim)).

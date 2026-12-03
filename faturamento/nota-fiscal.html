@@ -17,7 +17,7 @@
             <label class="campo"><span>Número</span><input type="number" name="numero" readonly placeholder="gerado pelo banco" /></label>
             <label class="campo"><span>Série</span><input type="number" name="serie" value="1" min="1" /></label>
             <label class="campo"><span>Data de emissão</span><input type="date" name="data_emissao" required /></label>
-            <label class="campo"><span>Pedido de venda nº</span><input type="number" name="id_pedido_venda" min="1" /></label>
+            <label class="campo"><span>Pedido de venda nº</span><select name="id_pedido_venda" data-tabela="pedido_venda"><option value="">Selecione…</option></select></label>
             <label class="campo"><span>Cliente (destinatário)</span><select name="id_cliente" data-tabela="cliente" required><option value="">Selecione…</option></select></label>
             <label class="campo"><span>CPF/CNPJ</span><input type="text" name="documento" required placeholder="só números" inputmode="numeric" maxlength="14" pattern="[0-9]{11}|[0-9]{14}" title="11 números (CPF) ou 14 números (CNPJ)" /></label>
             <label class="campo campo--largo"><span>Natureza da operação</span><select name="natureza"><option>Venda de mercadoria</option><option>Devolução de mercadoria</option><option>Remessa</option></select></label>

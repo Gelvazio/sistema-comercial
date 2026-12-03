@@ -1,4 +1,4 @@
-import { textoSql } from "../../base.js";
+import { textoSql, numeroSql } from "../../base.js";
 
 /**
  * RELATÓRIO DE VENDAS (versão do aluno).
@@ -21,7 +21,7 @@ import { textoSql } from "../../base.js";
 
 /**
  * Monta o SELECT das vendas do período (uma linha por pedido de venda).
- * @param {{data_inicio: string, data_fim: string, cliente: string, vendedor: string}} filtros
+ * @param {{data_inicio: string, data_fim: string, cliente: string, id_vendedor: string}} filtros
  *   Valores dos campos de filtro da tela.
  * @returns {string} Texto do comando SQL.
  */
@@ -30,8 +30,12 @@ export function relatorioVendas(filtros) {
   // Dicas:
   // - JOIN de pedido_venda com cliente (pedido_venda.id_cliente = cliente.codigo).
   // - Período: data_venda between ${textoSql(filtros.data_inicio)}::date and ... ::date.
-  // - Cliente e vendedor são opcionais: só acrescente o "and ... ilike ..." quando o campo
-  //   estiver preenchido (textoSql devolve null para campo vazio).
+  // - O vendedor vem de usuario: LEFT JOIN usuario (usuario.codigo = pedido_venda.id_vendedor)
+  //   e mostre usuario.nome com o alias vendedor.
+  // - Cliente e vendedor são opcionais: só acrescente a condição quando o campo estiver
+  //   preenchido. Cliente: "and ... ilike ..." (textoSql devolve null para campo vazio).
+  //   Vendedor: filtros.id_vendedor é o código do combobox ("and ... id_vendedor = ...",
+  //   numeroSql devolve null para "Todos"; importe numeroSql de base.js).
   // - ORDER BY pela data e pelo número do pedido.
   // - Modelo de template (tabela fictícia "exemplo"):
   //   `select e.nome as cliente from exemplo e where e.data >= ${textoSql(filtros.data_inicio)}::date`

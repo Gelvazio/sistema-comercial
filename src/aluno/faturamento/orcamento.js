@@ -8,8 +8,8 @@ import { textoSql, numeroSql } from "../../base.js";
  * vez. Escreva o SQL de cada função no lugar do TODO e troque o `return "";` pelo seu comando.
  *
  * A tela espera estas duas tabelas (você as cria no banco, com estes nomes e colunas):
- *  - orcamento (cabeçalho): id, data, validade, id_cliente, vendedor, situacao, observacao,
- *    desconto e total.
+ *  - orcamento (cabeçalho): id, data, validade, id_cliente, id_vendedor (integer, FK de
+ *    usuario.codigo), situacao, observacao, desconto e total.
  *  - item_orcamento (itens): id, id_orcamento, id_produto, quantidade e preco.
  * As colunas id são geradas pelo banco (identity). As colunas que começam com id_ (id_orcamento,
  * id_cliente e id_produto) são chaves estrangeiras: guardam a chave de um registro de outra
@@ -27,18 +27,18 @@ import { textoSql, numeroSql } from "../../base.js";
 
 /**
  * Monta o comando que insere o cabeçalho do orçamento.
- * @param {object} dados Cabeçalho digitado na tela: data, validade, id_cliente, vendedor,
+ * @param {object} dados Cabeçalho digitado na tela: data, validade, id_cliente, id_vendedor,
  *   situacao, observacao, desconto e total (o total já vem calculado pela tela).
  * @returns {string} Texto do comando SQL de inserção.
  */
 export function inserirOrcamento(dados) {
   // TODO: escreva o INSERT da tabela orcamento com as colunas data, validade, id_cliente,
-  // vendedor, situacao, observacao, desconto e total.
+  // id_vendedor, situacao, observacao, desconto e total.
   // Dicas:
   // - NÃO coloque a coluna id: ela é gerada pelo banco (identity).
   // - Use o auxiliar certo para cada valor:
-  //   texto → textoSql(...): data, validade, vendedor, situacao e observacao
-  //   número → numeroSql(...): id_cliente, desconto e total
+  //   texto → textoSql(...): data, validade, situacao e observacao
+  //   número → numeroSql(...): id_cliente, id_vendedor (código do usuário), desconto e total
   // - desconto: a coluna é NOT NULL com padrão 0, mas campo vazio vira null em numeroSql. Use
   //   numeroSql(...) ?? 0 para trocar o null por 0.
   // - Campo de data chega como texto 'aaaa-mm-dd'; o banco converte para date.
@@ -53,7 +53,7 @@ export function inserirOrcamento(dados) {
  * @returns {string} Texto do comando SQL de consulta.
  */
 export function listarOrcamento() {
-  // TODO: escreva o SELECT das colunas id, data, validade, id_cliente, vendedor, situacao,
+  // TODO: escreva o SELECT das colunas id, data, validade, id_cliente, id_vendedor, situacao,
   // observacao, desconto e total da tabela orcamento.
   // Dicas:
   // - A tela usa o NOME das colunas: não troque por apelido (alias).
@@ -75,7 +75,7 @@ export function ultimoNumeroOrcamento() {
 
 /**
  * Monta o comando que altera o cabeçalho do orçamento.
- * @param {object} dados Cabeçalho digitado na tela: id, data, validade, id_cliente, vendedor,
+ * @param {object} dados Cabeçalho digitado na tela: id, data, validade, id_cliente, id_vendedor,
  *   situacao, observacao, desconto e total.
  * @returns {string} Texto do comando SQL de alteração.
  */
@@ -85,8 +85,8 @@ export function atualizarOrcamento(dados) {
   // - Não esqueça do WHERE pela chave id: sem ele, todos os registros mudam.
   // - O id vem em dados.id → numeroSql(dados.id).
   // - Use o auxiliar certo para cada valor:
-  //   texto → textoSql(...): data, validade, vendedor, situacao e observacao
-  //   número → numeroSql(...): id_cliente, desconto e total
+  //   texto → textoSql(...): data, validade, situacao e observacao
+  //   número → numeroSql(...): id_cliente, id_vendedor (código do usuário), desconto e total
   // - desconto: a coluna é NOT NULL com padrão 0, mas campo vazio vira null em numeroSql. Use
   //   numeroSql(...) ?? 0 para trocar o null por 0.
   // - Modelo de template (tabela fictícia "exemplo"):

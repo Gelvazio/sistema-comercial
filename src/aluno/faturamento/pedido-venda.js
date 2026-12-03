@@ -8,8 +8,8 @@ import { textoSql, numeroSql } from "../../base.js";
  * vez. Escreva o SQL de cada função no lugar do TODO e troque o `return "";` pelo seu comando.
  *
  * A tela espera estas duas tabelas (você as cria no banco, com estes nomes e colunas):
- *  - pedido_venda (cabeçalho): id, data_venda, id_cliente, vendedor, forma_pagamento, observacao,
- *    desconto e total.
+ *  - pedido_venda (cabeçalho): id, data_venda, id_cliente, id_vendedor (integer, FK de
+ *    usuario.codigo), forma_pagamento, observacao, desconto e total.
  *  - item_pedido_venda (itens): id, id_pedido_venda, id_produto, quantidade e preco.
  * As colunas id são geradas pelo banco (identity). As colunas que começam com id_
  * (id_pedido_venda, id_cliente e id_produto) são chaves estrangeiras: guardam a chave de um
@@ -27,18 +27,18 @@ import { textoSql, numeroSql } from "../../base.js";
 
 /**
  * Monta o comando que insere o cabeçalho do pedido de venda.
- * @param {object} dados Cabeçalho digitado na tela: data_venda, id_cliente, vendedor,
+ * @param {object} dados Cabeçalho digitado na tela: data_venda, id_cliente, id_vendedor,
  *   forma_pagamento, observacao, desconto e total (o total já vem calculado pela tela).
  * @returns {string} Texto do comando SQL de inserção.
  */
 export function inserirPedidoVenda(dados) {
   // TODO: escreva o INSERT da tabela pedido_venda com as colunas data_venda, id_cliente,
-  // vendedor, forma_pagamento, observacao, desconto e total.
+  // id_vendedor, forma_pagamento, observacao, desconto e total.
   // Dicas:
   // - NÃO coloque a coluna id: ela é gerada pelo banco (identity).
   // - Use o auxiliar certo para cada valor:
-  //   texto → textoSql(...): data_venda, vendedor, forma_pagamento e observacao
-  //   número → numeroSql(...): id_cliente, desconto e total
+  //   texto → textoSql(...): data_venda, forma_pagamento e observacao
+  //   número → numeroSql(...): id_cliente, id_vendedor (código do usuário), desconto e total
   // - desconto: a coluna é NOT NULL com padrão 0, mas campo vazio vira null em numeroSql. Use
   //   numeroSql(...) ?? 0 para trocar o null por 0.
   // - Campo de data chega como texto 'aaaa-mm-dd'; o banco converte para date.
@@ -53,7 +53,7 @@ export function inserirPedidoVenda(dados) {
  * @returns {string} Texto do comando SQL de consulta.
  */
 export function listarPedidoVenda() {
-  // TODO: escreva o SELECT das colunas id, data_venda, id_cliente, vendedor, forma_pagamento,
+  // TODO: escreva o SELECT das colunas id, data_venda, id_cliente, id_vendedor, forma_pagamento,
   // observacao, desconto e total da tabela pedido_venda.
   // Dicas:
   // - A tela usa o NOME das colunas: não troque por apelido (alias).
@@ -75,7 +75,7 @@ export function ultimoNumeroPedidoVenda() {
 
 /**
  * Monta o comando que altera o cabeçalho do pedido de venda.
- * @param {object} dados Cabeçalho digitado na tela: id, data_venda, id_cliente, vendedor,
+ * @param {object} dados Cabeçalho digitado na tela: id, data_venda, id_cliente, id_vendedor,
  *   forma_pagamento, observacao, desconto e total.
  * @returns {string} Texto do comando SQL de alteração.
  */
@@ -85,8 +85,8 @@ export function atualizarPedidoVenda(dados) {
   // - Não esqueça do WHERE pela chave id: sem ele, todos os registros mudam.
   // - O id vem em dados.id → numeroSql(dados.id).
   // - Use o auxiliar certo para cada valor:
-  //   texto → textoSql(...): data_venda, vendedor, forma_pagamento e observacao
-  //   número → numeroSql(...): id_cliente, desconto e total
+  //   texto → textoSql(...): data_venda, forma_pagamento e observacao
+  //   número → numeroSql(...): id_cliente, id_vendedor (código do usuário), desconto e total
   // - desconto: a coluna é NOT NULL com padrão 0, mas campo vazio vira null em numeroSql. Use
   //   numeroSql(...) ?? 0 para trocar o null por 0.
   // - Modelo de template (tabela fictícia "exemplo"):
