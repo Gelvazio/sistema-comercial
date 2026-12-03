@@ -65,7 +65,7 @@ body {
 .pagina > header .pagina__titulo {
   flex: 1 1 100%;
   margin: 0;
-  font-size: 1.5rem;
+  font-size: 1.2rem;
   line-height: 1.2;
 }
 
@@ -212,12 +212,24 @@ body {
 
 .acordeao__titulo h2 {
   margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.3;
+}
+
+/* Accordion fechado mais baixo: menos respiro em cima e embaixo */
+.cartao.acordeao {
+  padding: 0.6rem calc(var(--espaco) * 1.25);
+  margin-bottom: 0.6rem;
+}
+
+.cartao.acordeao[open] {
+  padding-bottom: calc(var(--espaco) * 1.25);
 }
 
 .acordeao__titulo::after {
   content: "▸";
   color: var(--cor-destaque);
-  font-size: 1.4rem;
+  font-size: 1rem;
   transition: transform 0.2s;
 }
 
