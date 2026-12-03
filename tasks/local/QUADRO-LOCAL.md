@@ -34,3 +34,4 @@ Projeto fora do quadro do banco (`criar_tarefa_mae` → `projeto_nao_encontrado`
 | LOGISTICA-BASE-TAREFA-LOCAL.2 | SQL de Depósito, Endereço, Unidade de Medida e Conversão (aluno e professor) | MEDIO | Claude Code (Sonnet) · medium | 🔄 | agente Sonnet | — |
 | LOGISTICA-BASE-TAREFA-LOCAL.3 | SQL de Transportadora e Veículo; ficha técnica e parâmetros de estoque no Produto | MEDIO | Claude Code (Sonnet) · medium | 🔄 | agente Sonnet | — |
 | LOGISTICA-BASE-TAREFA-LOCAL.4 | Banco: db/12-logistica, database.sql e migração | PESADO | Claude Code (Sonnet) · xhigh | 🔄 | agente Sonnet | — |
+| AGENTE-POR-PEDIDO-TAREFA-LOCAL.1 | AGENTS.md: 1 agente novo a cada pedido do usuário | LEVE | Claude Code (Haiku) · low | ✅ | — | — |
