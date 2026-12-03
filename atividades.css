@@ -235,26 +235,54 @@ body {
   background: var(--cor-destaque);
 }
 
-/* Botão Atualizar: insere a atividade na tabela; só habilitado se o ID não está no banco */
+/* Botão Atualizar: insere a atividade na tabela.
+   Fora do banco (habilitado): fundo amarelo fraco piscando.
+   Já no banco (--no-banco): fundo verde claro e desabilitado.
+   Sem login ou sem tabela: desabilitado e apagado. */
 .status-atividade__atualizar {
   padding: 3px 12px;
   font: inherit;
   font-size: 0.85rem;
   font-weight: 600;
-  color: #ffffff;
-  background: var(--cor-destaque);
-  border: 1px solid var(--cor-destaque);
+  color: #5c4a00;
+  background: #fff6c2;
+  border: 1px solid #e0c95a;
   border-radius: var(--raio);
   cursor: pointer;
 }
 
+.status-atividade__atualizar:not(:disabled) {
+  animation: atualizar-piscando 1.2s ease-in-out infinite;
+}
+
 .status-atividade__atualizar:hover:not(:disabled) {
-  filter: brightness(1.1);
+  animation: none;
+  background: #ffe97a;
 }
 
 .status-atividade__atualizar:disabled {
   cursor: not-allowed;
   opacity: 0.45;
+}
+
+.status-atividade__atualizar--no-banco:disabled {
+  color: #276749;
+  background: #d9f5e3;
+  border-color: #9ad4b0;
+  opacity: 1;
+}
+
+@keyframes atualizar-piscando {
+  50% {
+    background: #fffdf0;
+    border-color: #f3e6a8;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .status-atividade__atualizar:not(:disabled) {
+    animation: none;
+  }
 }
 
 /* Fundo do accordion: vermelho = ID fora da tabela atividade; azul = ID cadastrado;

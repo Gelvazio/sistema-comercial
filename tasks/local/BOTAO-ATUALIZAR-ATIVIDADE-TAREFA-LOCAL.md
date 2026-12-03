@@ -7,7 +7,7 @@
 - nivel: PESADO
 - modelo: Claude Code (Opus 5.5)
 - effort: xhigh
-- status: 🔄
+- status: ✅
 - descricao: nas páginas atividades*.html, ao lado do status, um botão "Atualizar" habilitado só
   quando o idatividade não está na tabela atividade; ao clicar, faz o INSERT (descrição = título,
   data de entrega = DDMM do ID) e vincula o status.
@@ -21,7 +21,10 @@
   Haiku). Não testado no navegador.
 
 ## BOTAO-ATUALIZAR-ATIVIDADE-TAREFA-LOCAL.2 — Cores do botão Atualizar
-- status: 🔄
-- em_uso_por: Claude Code (Opus 5.5)
+- status: ✅
 - descricao: fora do banco, fundo amarelo fraco piscando (habilitado); já no banco, fundo verde
   claro e desabilitado.
+- entrega: marcarNoBanco() em statusAtividade.js (classe --no-banco); atividades.css com
+  animação atualizar-piscando (parada com prefers-reduced-motion) e verde claro; ?v=7 nas páginas.
+- verificacao: node --check e linhas ≤ 100 ok; npm run build ok, estilos no CSS do bundle
+  (agente Haiku). Não testado no navegador.

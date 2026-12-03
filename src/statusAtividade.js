@@ -40,6 +40,23 @@ const AVISOS = {
 /** ID no formato SC-DDMM-XX: o DDMM é a data de entrega (dia e mês, no ano atual). */
 const DATA_NO_ID = /^[A-Z]+-(\d{2})(\d{2})-/;
 const TAMANHO_DESCRICAO = 200;
+/** Botão Atualizar de atividade que já está no banco: fundo verde claro e desligado. */
+const CLASSE_NO_BANCO = "status-atividade__atualizar--no-banco";
+
+/**
+ * Liga o botão Atualizar (amarelo piscando, atividade fora do banco) ou o desliga como
+ * "já no banco" (verde claro).
+ * @param {{atualizar: HTMLButtonElement}} controle Controle da atividade.
+ * @param {boolean} estaNoBanco true quando o ID já está na tabela atividade.
+ * @returns {void}
+ */
+function marcarNoBanco(controle, estaNoBanco) {
+  controle.atualizar.disabled = estaNoBanco;
+  controle.atualizar.classList.toggle(CLASSE_NO_BANCO, estaNoBanco);
+  controle.atualizar.title = estaNoBanco
+    ? `A atividade ${controle.id} já está na tabela atividade`
+    : `Inserir a atividade ${controle.id} na tabela atividade`;
+}
 
 /**
  * Cria um elemento com classe e texto opcionais.
@@ -231,6 +248,7 @@ async function inserirAtividade(controle) {
     campo.value = linhas[0].status;
     campo.dataset.salvo = campo.value;
     pintarPeloStatus(controle);
+    marcarNoBanco(controle, true);
     avisar(controle, AVISOS.inserida);
   } catch (erro) {
     atualizar.disabled = false;
@@ -254,10 +272,9 @@ async function carregarStatus(controles) {
   }
   const statusPorId = new Map(linhas.map((linha) => [linha.idatividade, linha.status]));
   controles.forEach((controle) => {
-    if (!statusPorId.has(controle.id)) {
-      controle.atualizar.disabled = false;
-      return avisar(controle, AVISOS.semId, true);
-    }
+    const estaNoBanco = statusPorId.has(controle.id);
+    marcarNoBanco(controle, estaNoBanco);
+    if (!estaNoBanco) return avisar(controle, AVISOS.semId, true);
     controle.campo.value = statusPorId.get(controle.id);
     controle.campo.dataset.salvo = controle.campo.value;
     pintarPeloStatus(controle);
