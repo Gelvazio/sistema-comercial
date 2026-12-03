@@ -79,6 +79,39 @@ body {
   font-size: 0.9rem;
 }
 
+/* Filtro de status das atividades (o último valor fica salvo por data no localStorage) */
+.filtro-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+}
+
+.filtro-status__rotulo {
+  opacity: 0.8;
+}
+
+.filtro-status__campo {
+  padding: 0.3rem 0.5rem;
+  font: inherit;
+  color: var(--cor-destaque);
+  font-weight: 600;
+  background: #ffffff;
+  border: 1px solid var(--cor-destaque);
+  border-radius: var(--raio);
+  cursor: pointer;
+}
+
+.filtro-status__campo:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* Atividade escondida pelo filtro */
+.acordeao[hidden] {
+  display: none;
+}
+
 /* Datas das aulas: clicar numa data abre a atividade daquele dia */
 .datas {
   display: flex;

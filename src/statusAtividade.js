@@ -8,6 +8,10 @@
 //   INSERT INTO atividade (idatividade, descricao, dataentrega) SELECT ... WHERE NOT EXISTS (...)
 import { executarSql, supabase } from "./supabase.js";
 import { textoSql } from "./base.js";
+import { iniciarFiltroStatus } from "./filtroStatusAtividade.js";
+
+/** Filtro de status do cabeçalho; reaplicado quando um status muda ou uma atividade entra. */
+let filtro = { aplicar: () => {}, ligar: () => {} };
 
 const SELETOR_ATIVIDADES = "details.acordeao[data-id-atividade]";
 
@@ -219,6 +223,7 @@ async function salvarStatus(controle) {
     campo.dataset.salvo = campo.value;
     pintarPeloStatus(controle);
     avisar(controle, AVISOS.salvo);
+    filtro.aplicar();
   } catch (erro) {
     campo.value = anterior;
     avisar(controle, erro.message, true);
@@ -250,6 +255,7 @@ async function inserirAtividade(controle) {
     pintarPeloStatus(controle);
     marcarNoBanco(controle, true);
     avisar(controle, AVISOS.inserida);
+    filtro.aplicar();
   } catch (erro) {
     atualizar.disabled = false;
     avisar(controle, erro.message, true);
@@ -279,17 +285,20 @@ async function carregarStatus(controles) {
     controle.campo.dataset.salvo = controle.campo.value;
     pintarPeloStatus(controle);
   });
+  filtro.ligar();
 }
 
 /**
- * Coloca o campo de status em cada atividade da página e liga o salvamento no banco.
- * Sem usuário logado, os campos ficam desligados com o aviso para entrar no sistema.
+ * Coloca o campo de status em cada atividade da página, o filtro de status no cabeçalho e
+ * liga o salvamento no banco. Sem usuário logado, os campos e o filtro ficam desligados com
+ * o aviso para entrar no sistema.
  * @returns {Promise<void>}
  */
 export async function iniciarStatusAtividades() {
   const acordeoes = Array.from(document.querySelectorAll(SELETOR_ATIVIDADES));
   const controles = acordeoes.map(montarControle);
   if (!controles.length) return;
+  filtro = iniciarFiltroStatus(controles);
   const { data } = await supabase.auth.getSession();
   if (!data?.session) {
     controles.forEach((controle) => {
