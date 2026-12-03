@@ -1,0 +1,203 @@
+/* Consulta reaproveitável (src/consulta): filtros, botões de ação e tabela de resultados.
+   Nas telas HTML (body.tela-html, coluna flex) a consulta ocupa o espaço que sobra e só a
+   tabela rola, com o cabeçalho fixo; a página nunca rola. */
+
+.consulta {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 0;
+  min-width: 0;
+}
+
+/* ---------- Barra de filtro ---------- */
+
+.filtro {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 10px;
+  font-size: 0.85rem;
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+}
+
+.filtro [hidden] {
+  display: none;
+}
+
+.filtro__fixos,
+.filtro__linha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+}
+
+.filtro__linha {
+  gap: 6px;
+}
+
+/* Filtro fixo: rótulo à esquerda do select ("Situação: [Todos]") */
+.filtro__fixo {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.filtro__fixo-rotulo,
+.filtro__rotulo {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.filtro select,
+.filtro input {
+  box-sizing: border-box;
+  padding: 4px 8px;
+  font: inherit;
+  color: var(--cor-texto);
+  background: var(--cor-fundo);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+}
+
+.filtro select:focus,
+.filtro input:focus {
+  outline: 2px solid var(--cor-primaria);
+  outline-offset: -1px;
+}
+
+.filtro__fixo-select {
+  min-width: 130px;
+}
+
+.filtro__valor {
+  flex: 1 1 140px;
+  min-width: 110px;
+  max-width: 280px;
+}
+
+.filtro__consultar {
+  padding: 4px 14px;
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  background: #2e9e48;
+  border: 1px solid #2e9e48;
+  border-radius: var(--raio);
+  cursor: pointer;
+}
+
+.filtro__consultar:hover {
+  background: #278a3d;
+  border-color: #278a3d;
+}
+
+/* ---------- Barra de ações ---------- */
+
+.consulta__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.consulta__acoes .consulta__botao {
+  padding: 3px 12px;
+  font-size: 0.85rem;
+}
+
+.consulta__acoes .consulta__botao:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.consulta__acoes .consulta__botao:disabled:hover {
+  border-color: var(--cor-borda);
+}
+
+/* ---------- Tabela ---------- */
+
+.consulta__tabela {
+  flex: 1;
+  min-height: 0;
+  max-height: 70vh;
+  overflow: auto;
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+}
+
+/* Na tela HTML a altura vem do layout em coluna, sem teto próprio */
+.tela-html .consulta__tabela {
+  max-height: none;
+}
+
+.consulta__tabela .tabela th,
+.consulta__tabela .tabela td {
+  padding: 5px 10px;
+  font-size: 0.88rem;
+}
+
+/* Cabeçalho fixo enquanto a tabela rola */
+.consulta__tabela .tabela thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  white-space: nowrap;
+}
+
+.consulta__linha {
+  cursor: pointer;
+  user-select: none;
+}
+
+.consulta__linha:hover td {
+  background: var(--cor-fundo);
+}
+
+.consulta__linha:focus-visible {
+  outline: 2px solid var(--cor-primaria);
+  outline-offset: -2px;
+}
+
+/* Linha selecionada */
+.consulta__tabela .tabela tbody .consulta__linha--selecionada td {
+  background: var(--cor-fundo);
+  background: color-mix(in srgb, var(--cor-primaria) 18%, var(--cor-superficie));
+  font-weight: 600;
+}
+
+.consulta__tabela .tabela tbody .consulta__linha--selecionada td:first-child {
+  box-shadow: inset 3px 0 0 var(--cor-primaria);
+}
+
+.consulta__celula--numero {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.consulta__tabela .tabela td.consulta__vazio {
+  padding: 16px;
+  text-align: center;
+  opacity: 0.75;
+}
+
+.consulta__aviso {
+  margin: 0;
+  padding: 16px;
+  text-align: center;
+  opacity: 0.75;
+}
+
+.consulta__tabela .mensagem {
+  margin: 8px;
+}
+
+.consulta__rodape {
+  margin: 0;
+  font-size: 0.8rem;
+  opacity: 0.8;
+}

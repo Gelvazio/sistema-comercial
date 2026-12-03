@@ -1,6 +1,9 @@
-// Tela genérica de cadastro (CRUD): formulário, tabela de listagem e caixa "SQL executado".
-// O SQL vem das funções de src/cadastros/<nome>.js (escritas pelos alunos); aqui só se executa.
+// Tela genérica de cadastro (CRUD): consulta (filtros + tabela), formulário em modal e a caixa
+// "SQL executado". O SQL vem das funções de src/cadastros/<nome>.js (escritas pelos alunos);
+// aqui só se executa.
 import { carregarCadastro } from "../base.js";
+import { criarConsulta } from "../consulta/consulta.js";
+import { confirmar, criarModal } from "../modal.js";
 import { executarSql } from "../supabase.js";
 import { CADASTROS } from "./configCadastros.js";
 import { motivoSemOpcoes } from "./opcoesBanco.js";
@@ -10,8 +13,9 @@ const ACAO_LISTAR = "listar";
 const ACAO_ATUALIZAR = "atualizar";
 const ACAO_EXCLUIR = "excluir";
 const TEXTO_SALVAR = "Salvar";
-const TEXTO_ATUALIZAR = "Atualizar";
-const TEXTO_CONFIRMAR_EXCLUIR = "Excluir este registro?";
+const TEXTO_CANCELAR = "Cancelar";
+const PREFIXO_ERRO = /^Erro: /;
+const ERRO_PADRAO = "Não foi possível executar o comando.";
 
 /**
  * Cria um elemento com classe e texto.
@@ -28,28 +32,46 @@ function criar(etiqueta, classe, texto = "") {
 }
 
 /**
- * Preenche os combobox ligados a outra tabela (campo.opcoesDe): busca código e descrição no
- * banco e guarda, para a listagem, o texto de cada código. Sem a tabela, avisa no próprio
- * combobox e a tela segue funcionando.
- * @param {object} contexto Estado da tela ({ config, formulario, rotulos }).
+ * Busca no banco as opções dos combobox ligados a outra tabela (campo.opcoesDe) e guarda no
+ * contexto: o texto de cada código (rotulos, usado na listagem e no formulário) ou, se a tabela
+ * não existir, o aviso a mostrar no combobox (avisos). A tela segue funcionando nos dois casos.
+ * @param {object} contexto Estado da tela ({ config, rotulos, avisos }).
  * @returns {Promise<void>}
  */
 async function carregarOpcoes(contexto) {
   const campos = contexto.config.campos.filter((campo) => campo.opcoesDe);
   await Promise.all(campos.map(async (campo) => {
     const { sql, valor, texto } = campo.opcoesDe;
-    const selecao = contexto.formulario.elements[campo.nome];
     try {
       const linhas = (await executarSql(sql)).dados ?? [];
       const rotulos = new Map(linhas.map((linha) => [String(linha[valor]), linha[texto]]));
-      rotulos.forEach((rotulo, codigo) => selecao.append(new Option(rotulo, codigo)));
       contexto.rotulos[campo.nome] = rotulos;
     } catch (erro) {
-      const aviso = new Option(motivoSemOpcoes(erro, sql), "");
-      aviso.disabled = true;
-      selecao.append(aviso);
+      contexto.avisos[campo.nome] = motivoSemOpcoes(erro, sql);
     }
   }));
+}
+
+/**
+ * Coloca nos combobox do formulário as opções já carregadas por carregarOpcoes (ou o aviso,
+ * desabilitado, quando a tabela de origem não está disponível).
+ * @param {object} contexto Estado da tela.
+ * @param {HTMLFormElement} formulario Formulário recém-montado.
+ * @returns {void}
+ */
+function preencherOpcoes(contexto, formulario) {
+  const campos = contexto.config.campos.filter((campo) => campo.opcoesDe);
+  campos.forEach((campo) => {
+    const selecao = formulario.elements[campo.nome];
+    const rotulos = contexto.rotulos[campo.nome];
+    if (rotulos) {
+      rotulos.forEach((rotulo, codigo) => selecao.append(new Option(rotulo, codigo)));
+      return;
+    }
+    const aviso = new Option(contexto.avisos[campo.nome] ?? "", "");
+    aviso.disabled = true;
+    selecao.append(aviso);
+  });
 }
 
 /**
@@ -88,11 +110,12 @@ function criarControle(campo) {
 }
 
 /**
- * Monta o formulário do cadastro.
+ * Monta o formulário do cadastro, com os botões Salvar e Cancelar.
  * @param {object} config Configuração do cadastro.
+ * @param {Function} aoCancelar Chamada ao clicar em Cancelar (fecha o modal).
  * @returns {HTMLFormElement} Formulário com os campos e os botões.
  */
-function montarFormulario(config) {
+function montarFormulario(config, aoCancelar) {
   const formulario = criar("form", "formulario formulario--cadastro");
   formulario.noValidate = false;
   config.campos.forEach((campo) => {
@@ -105,9 +128,10 @@ function montarFormulario(config) {
   const botoes = criar("div", "formulario__botoes");
   const salvar = criar("button", "botao botao--primario", TEXTO_SALVAR);
   salvar.type = "submit";
-  const novo = criar("button", "botao", "Novo");
-  novo.type = "reset";
-  botoes.append(salvar, novo);
+  const cancelar = criar("button", "botao", TEXTO_CANCELAR);
+  cancelar.type = "button";
+  cancelar.addEventListener("click", aoCancelar);
+  botoes.append(salvar, cancelar);
   formulario.append(botoes);
   return formulario;
 }
@@ -184,141 +208,197 @@ async function executarAcao(contexto, acao, argumento, mostrarSucesso = true) {
 }
 
 /**
- * Monta a tabela de listagem com os botões Editar e Excluir por linha.
- * @param {object} contexto Estado da tela.
- * @param {object[]} linhas Linhas devolvidas por listarX().
- * @returns {HTMLTableElement} Tabela pronta.
+ * Lê da caixa "SQL executado" a mensagem de erro deixada por executarAcao quando ela devolve
+ * null (a função em si só avisa pela caixa).
+ * @param {HTMLElement} caixa Caixa "SQL executado".
+ * @returns {string} Texto do erro (com "Erro: " no início, quando o banco falhou).
  */
-function montarTabela(contexto, linhas) {
-  const { config } = contexto;
-  const tabela = criar("table", "tabela");
-  const cabecalho = criar("tr", "");
-  config.campos.forEach((campo) => cabecalho.append(criar("th", "", campo.rotulo)));
-  cabecalho.append(criar("th", "", "Ações"));
-  const topo = criar("thead", "");
-  topo.append(cabecalho);
-  tabela.append(topo);
-  const corpo = criar("tbody", "");
-  linhas.forEach((linha) => corpo.append(montarLinha(contexto, linha)));
-  tabela.append(corpo);
-  return tabela;
+function textoErroDaCaixa(caixa) {
+  return caixa.querySelector(".mensagem--erro")?.textContent || ERRO_PADRAO;
 }
 
 /**
- * Monta uma linha da tabela.
- * @param {object} contexto Estado da tela.
- * @param {object} linha Registro vindo do banco.
- * @returns {HTMLTableRowElement} Linha com células e botões.
- */
-function montarLinha(contexto, linha) {
-  const tr = criar("tr", "");
-  contexto.config.campos.forEach((campo) => {
-    tr.append(criar("td", "", textoCelula(contexto, campo, linha[campo.nome])));
-  });
-  const acoes = criar("td", "tabela__acoes");
-  const editar = criar("button", "botao", "Editar");
-  editar.type = "button";
-  editar.addEventListener("click", () => iniciarEdicao(contexto, linha));
-  const excluir = criar("button", "botao botao--perigo", "Excluir");
-  excluir.type = "button";
-  excluir.addEventListener("click", () => excluirRegistro(contexto, linha));
-  acoes.append(editar, excluir);
-  tr.append(acoes);
-  return tr;
-}
-
-/**
- * Coloca o registro no formulário para edição.
- * @param {object} contexto Estado da tela.
- * @param {object} linha Registro escolhido.
+ * Coloca o registro nos campos do formulário (alteração); campos automáticos ficam bloqueados.
+ * @param {object} config Configuração do cadastro.
+ * @param {HTMLFormElement} formulario Formulário do modal.
+ * @param {object} linha Registro escolhido na consulta.
  * @returns {void}
  */
-function iniciarEdicao(contexto, linha) {
-  const { formulario, config } = contexto;
+function preencherFormulario(config, formulario, linha) {
   config.campos.forEach((campo) => {
     const controle = formulario.elements[campo.nome];
     controle.value = linha[campo.nome] ?? "";
     if (campo.automatico) controle.readOnly = true;
   });
-  contexto.editando = true;
-  formulario.querySelector("[type=submit]").textContent = TEXTO_ATUALIZAR;
 }
 
 /**
- * Volta o formulário para o modo "novo registro".
- * @param {object} contexto Estado da tela.
+ * Remove a mensagem de erro do modal, se houver, e mostra a nova (quando informada).
+ * @param {object} sessao Partes do modal aberto ({ corpo }).
+ * @param {string} texto Texto do erro; vazio apenas limpa.
  * @returns {void}
  */
-function reiniciarFormulario(contexto) {
-  const { formulario, config } = contexto;
-  config.campos.forEach((campo) => {
-    if (campo.automatico) formulario.elements[campo.nome].readOnly = false;
+function mostrarErroNoModal(sessao, texto = "") {
+  sessao.corpo.querySelector(".mensagem--erro")?.remove();
+  if (texto) sessao.corpo.append(criar("p", "mensagem mensagem--erro", texto));
+}
+
+/**
+ * Monta o texto do modal de confirmação ao salvar.
+ * @param {object} config Configuração do cadastro.
+ * @param {object|undefined} linha Registro em alteração; vazio na inclusão.
+ * @returns {{ titulo: string, mensagem: string }} Título e mensagem curta.
+ */
+function textoConfirmacao(config, linha) {
+  if (!linha) {
+    return { titulo: "Confirmar inclusão", mensagem: "Deseja incluir este registro?" };
+  }
+  const codigo = linha[config.chave];
+  return { titulo: "Confirmar alteração", mensagem: `Deseja alterar o registro ${codigo}?` };
+}
+
+/**
+ * Confirma e salva o formulário do modal (inserir ou atualizar). Deu certo: fecha o modal e
+ * recarrega a consulta. Deu erro: o modal continua aberto, com o erro dentro dele.
+ * @param {object} contexto Estado da tela.
+ * @param {object} sessao Partes do modal aberto ({ dialogo, corpo, formulario, linha }).
+ * @returns {Promise<void>}
+ */
+async function salvarModal(contexto, sessao) {
+  const { config, caixa } = contexto;
+  const confirmado = await confirmar(textoConfirmacao(config, sessao.linha));
+  if (!confirmado) return;
+  mostrarErroNoModal(sessao);
+  const botaoSalvar = sessao.formulario.querySelector("[type=submit]");
+  botaoSalvar.disabled = true;
+  const acao = sessao.linha ? ACAO_ATUALIZAR : ACAO_INSERIR;
+  const resultado = await executarAcao(contexto, acao, lerDados(sessao.formulario, config));
+  botaoSalvar.disabled = false;
+  if (!resultado) {
+    mostrarErroNoModal(sessao, textoErroDaCaixa(caixa));
+    return;
+  }
+  contexto.manterSql = true;
+  sessao.dialogo.close();
+  await contexto.consulta.recarregar();
+}
+
+/**
+ * Abre o modal com o formulário: vazio para incluir, preenchido para alterar.
+ * @param {object} contexto Estado da tela.
+ * @param {object} [linha] Registro a alterar; sem ele, é uma inclusão.
+ * @returns {void}
+ */
+function abrirModal(contexto, linha) {
+  const { config } = contexto;
+  const titulo = `${linha ? "Alterar" : "Incluir"} ${config.titulo}`;
+  const { dialogo, corpo } = criarModal(titulo);
+  const formulario = montarFormulario(config, () => dialogo.close());
+  preencherOpcoes(contexto, formulario);
+  if (linha) preencherFormulario(config, formulario, linha);
+  const sessao = { dialogo, corpo, formulario, linha };
+  formulario.addEventListener("submit", (evento) => {
+    evento.preventDefault();
+    salvarModal(contexto, sessao);
   });
-  contexto.editando = false;
-  formulario.querySelector("[type=submit]").textContent = TEXTO_SALVAR;
+  corpo.append(formulario);
+  dialogo.addEventListener("close", () => dialogo.remove(), { once: true });
+  dialogo.showModal();
+  const primeiro = config.campos.find((campo) => !campo.automatico);
+  if (primeiro) formulario.elements[primeiro.nome].focus();
 }
 
 /**
- * Lista os registros do banco e redesenha a tabela.
+ * Confirma e exclui o registro, depois recarrega a consulta.
  * @param {object} contexto Estado da tela.
- * @param {boolean} mostrarSql true mostra o SQL da listagem na caixa (carga inicial).
- * @returns {Promise<void>}
- */
-async function atualizarLista(contexto, mostrarSql = false) {
-  const resultado = await executarAcao(contexto, ACAO_LISTAR, undefined, mostrarSql);
-  contexto.areaTabela.replaceChildren();
-  if (!resultado) return;
-  contexto.areaTabela.append(montarTabela(contexto, resultado.dados ?? []));
-}
-
-/**
- * Salva o formulário: insere ou atualiza (se estiver editando) e recarrega a lista.
- * @param {object} contexto Estado da tela.
- * @returns {Promise<void>}
- */
-async function salvar(contexto) {
-  const acao = contexto.editando ? ACAO_ATUALIZAR : ACAO_INSERIR;
-  const dados = lerDados(contexto.formulario, contexto.config);
-  const resultado = await executarAcao(contexto, acao, dados);
-  if (!resultado) return;
-  contexto.formulario.reset();
-  reiniciarFormulario(contexto);
-  await atualizarLista(contexto);
-}
-
-/**
- * Exclui o registro (depois de confirmar) e recarrega a lista.
- * @param {object} contexto Estado da tela.
- * @param {object} linha Registro escolhido.
+ * @param {object} linha Registro escolhido na consulta.
  * @returns {Promise<void>}
  */
 async function excluirRegistro(contexto, linha) {
-  if (!window.confirm(TEXTO_CONFIRMAR_EXCLUIR)) return;
-  const resultado = await executarAcao(contexto, ACAO_EXCLUIR, linha[contexto.config.chave]);
-  if (resultado) await atualizarLista(contexto);
+  const codigo = linha[contexto.config.chave];
+  const confirmado = await confirmar({
+    titulo: "Confirmar exclusão",
+    mensagem: `Excluir o registro de código ${codigo}? Esta ação não pode ser desfeita.`,
+    textoOk: "Excluir",
+    perigo: true,
+  });
+  if (!confirmado) return;
+  const resultado = await executarAcao(contexto, ACAO_EXCLUIR, codigo);
+  if (!resultado) return;
+  contexto.manterSql = true;
+  await contexto.consulta.recarregar();
 }
 
 /**
- * Monta a tela do cadastro dentro do container e carrega a lista.
+ * Executa a listagem (mostrando o SQL na caixa) e devolve as linhas para a consulta. Logo
+ * depois de incluir, alterar ou excluir, a caixa continua com o SQL dessa ação.
+ * @param {object} contexto Estado da tela.
+ * @returns {Promise<object[]>} Linhas devolvidas por listarX().
+ */
+async function carregarLinhas(contexto) {
+  const mostrarSql = !contexto.manterSql;
+  contexto.manterSql = false;
+  const resultado = await executarAcao(contexto, ACAO_LISTAR, undefined, mostrarSql);
+  if (!resultado) {
+    throw new Error(textoErroDaCaixa(contexto.caixa).replace(PREFIXO_ERRO, ""));
+  }
+  return resultado.dados ?? [];
+}
+
+/**
+ * Converte os campos do cadastro nas colunas da consulta (select vira texto; combobox ligado a
+ * outra tabela mostra a descrição do código).
+ * @param {object} contexto Estado da tela.
+ * @returns {object[]} Colunas { nome, rotulo, tipo, formatar }.
+ */
+function montarColunas(contexto) {
+  return contexto.config.campos.map((campo) => {
+    const tipo = campo.tipo === "number" || campo.tipo === "date" ? campo.tipo : "text";
+    const coluna = { nome: campo.nome, rotulo: campo.rotulo, tipo };
+    if (campo.opcoesDe) coluna.formatar = (valor) => textoCelula(contexto, campo, valor);
+    return coluna;
+  });
+}
+
+/**
+ * Cria um filtro fixo para cada campo "select" com lista fixa de opções (estado, perfil...).
+ * @param {object} config Configuração do cadastro.
+ * @returns {object[]} Filtros fixos { nome, rotulo, opcoes: [{ valor, texto }] }.
+ */
+function montarFiltrosFixos(config) {
+  return config.campos
+    .filter((campo) => campo.tipo === "select" && campo.opcoes)
+    .map((campo) => ({
+      nome: campo.nome,
+      rotulo: campo.rotulo,
+      opcoes: campo.opcoes.map((opcao) => ({ valor: opcao, texto: opcao })),
+    }));
+}
+
+/**
+ * Monta a tela do cadastro dentro do container: título, consulta e caixa "SQL executado".
  * @param {HTMLElement} container Área do painel.
  * @param {string} nome Chave do cadastro em CADASTROS (produto, cliente, categoria...).
  * @returns {Promise<void>}
  */
 export async function telaCadastro(container, nome) {
   const config = CADASTROS[nome];
-  const formulario = montarFormulario(config);
+  const titulo = criar("h2", "", config.titulo);
+  container.replaceChildren(titulo);
   const caixa = criar("section", "caixa-sql");
   caixa.hidden = true;
-  const areaTabela = criar("div", "area-tabela");
-  const contexto = { nome, config, formulario, caixa, areaTabela, editando: false, rotulos: {} };
-  formulario.addEventListener("submit", (evento) => {
-    evento.preventDefault();
-    salvar(contexto);
-  });
-  formulario.addEventListener("reset", () => {
-    reiniciarFormulario(contexto);
-  });
-  container.replaceChildren(criar("h2", "", config.titulo), formulario, caixa, areaTabela);
+  const contexto = { nome, config, caixa, rotulos: {}, avisos: {}, manterSql: false };
   await carregarOpcoes(contexto);
-  await atualizarLista(contexto, true);
+  contexto.consulta = criarConsulta({
+    colunas: montarColunas(contexto),
+    filtrosFixos: montarFiltrosFixos(config),
+    carregar: () => carregarLinhas(contexto),
+    acoes: {
+      incluir: () => abrirModal(contexto),
+      alterar: (linha) => abrirModal(contexto, linha),
+      excluir: (linha) => excluirRegistro(contexto, linha),
+    },
+  });
+  container.replaceChildren(titulo, contexto.consulta.elemento, caixa);
+  // A primeira listagem a própria consulta faz (criarConsulta já chama carregar).
 }

@@ -1,0 +1,98 @@
+/* Modais do sistema (src/modal.js): formulário de cadastro e confirmação (<dialog>). */
+
+.modal {
+  width: min(560px, 94vw);
+  max-width: none;
+  max-height: 92vh;
+  padding: 0;
+  color: var(--cor-texto);
+  background: var(--cor-superficie);
+  border: 0;
+  border-radius: var(--raio);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+}
+
+/* Aberto: coluna flex, para o corpo rolar por dentro e o topo ficar sempre à vista */
+.modal[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.modal::backdrop {
+  background: rgba(0, 0, 0, 0.45);
+}
+
+/* Formulário grande, com itens (pedido, nota fiscal...) */
+.modal--largo {
+  width: min(1100px, 96vw);
+  max-height: 92vh;
+}
+
+.modal__topo {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+}
+
+.modal__topo h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  color: var(--cor-primaria);
+}
+
+.modal__fechar {
+  padding: 2px 8px;
+  font: inherit;
+  line-height: 1.2;
+  color: var(--cor-texto);
+  background: transparent;
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.modal__fechar:hover {
+  background: var(--cor-fundo);
+}
+
+.modal__corpo {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 0 16px 16px;
+  overflow: auto;
+}
+
+/* O formulário já está dentro do modal: sem borda e sem fundo próprios */
+dialog.modal .formulario--cadastro {
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+
+/* Confirmação */
+.modal--confirmacao .modal__corpo p {
+  margin: 0 0 16px;
+}
+
+.modal--confirmacao .modal__botoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin: 0;
+}
+
+/* Botão de ação destrutiva (Excluir) */
+.botao.botao--perigo-cheio {
+  color: #fff;
+  background: var(--cor-erro);
+  border-color: var(--cor-erro);
+}
+
+.botao.botao--perigo-cheio:hover {
+  border-color: var(--cor-erro);
+  filter: brightness(0.92);
+}

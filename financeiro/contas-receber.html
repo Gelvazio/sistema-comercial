@@ -11,8 +11,18 @@
         <h2>Contas a Receber</h2>
         <p class="texto-apoio">Valores que os clientes devem à empresa: parcelas das vendas, vencimento e recebimento.</p>
       </header>
-      <form id="formulario" class="formulario formulario--cadastro" novalidate>
-        <div class="campos-cabecalho">
+      <div id="area-consulta"></div>
+      <div class="rodape-tela">
+        <div class="totais">
+          <p class="totais__linha">A receber: <strong id="resumo-aberto">R$ 0,00</strong></p>
+          <p class="totais__linha">Vencido: <strong id="resumo-vencido">R$ 0,00</strong></p>
+          <p class="totais__linha totais__linha--total">Recebido: <strong id="resumo-quitado">R$ 0,00</strong></p>
+        </div>
+        <p id="aviso" class="mensagem mensagem--sucesso" role="status" hidden></p>
+      </div>
+      <div hidden>
+        <form id="formulario" class="formulario formulario--cadastro" novalidate>
+          <div class="campos-cabecalho">
             <label class="campo"><span>Cliente</span><input type="text" name="cliente" data-coluna="Cliente" required /></label>
             <label class="campo campo--largo"><span>Descrição</span><input type="text" name="descricao" data-coluna="Descrição" required placeholder="ex.: venda nº 10, parcela 1/3" /></label>
             <label class="campo"><span>Pedido de venda nº</span><input type="number" name="pedido" data-coluna="Pedido" min="1" /></label>
@@ -24,35 +34,15 @@
             <label class="campo"><span>Recebido em</span><input type="date" name="data_recebimento" /></label>
             <label class="campo"><span>Forma de recebimento</span><select name="forma_pagamento"><option value="">Selecione…</option><option>Pix</option><option>Cartão de crédito</option><option>Cartão de débito</option><option>Dinheiro</option><option>Boleto</option><option>Transferência</option></select></label>
             <label class="campo"><span>Situação</span><select name="situacao" data-coluna="Situação" required><option>Em aberto</option><option>Recebida</option><option>Cancelada</option></select></label>
-        </div>
-
-        <div class="rodape-tela">
-          <div class="formulario__botoes">
-            <button type="submit" class="botao botao--primario">Lançar conta</button>
-            <button type="reset" class="botao">Limpar</button>
           </div>
-          <p id="aviso" class="mensagem mensagem--sucesso" role="status" hidden></p>
-        </div>
-
-        <fieldset class="itens">
-          <legend>Lançamentos</legend>
-          <div class="area-tabela">
-            <table class="tabela" id="lancamentos">
-              <thead><tr></tr></thead>
-              <tbody></tbody>
-            </table>
-            <p id="sem-lancamentos" class="texto-apoio">Nenhum lançamento ainda.</p>
+          <div class="rodape-tela">
+            <div class="formulario__botoes">
+              <button type="submit" class="botao botao--primario">Salvar</button>
+              <button type="button" id="cancelar" class="botao">Cancelar</button>
+            </div>
           </div>
-        </fieldset>
-
-        <div class="rodape-tela">
-          <div class="totais">
-            <p class="totais__linha">A receber: <strong id="resumo-aberto">R$ 0,00</strong></p>
-            <p class="totais__linha">Vencido: <strong id="resumo-vencido">R$ 0,00</strong></p>
-            <p class="totais__linha totais__linha--total">Recebido: <strong id="resumo-quitado">R$ 0,00</strong></p>
-          </div>
-        </div>
-      </form>
+        </form>
+      </div>
     </main>
     <script type="module" src="/src/telas/financeiro.js"></script>
   </body>

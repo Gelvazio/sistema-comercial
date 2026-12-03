@@ -5,14 +5,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Avaliação de Fornecedor | Sistema Comercial</title>
   </head>
-  <body class="tela-html" data-tipo="lista" data-aviso="Lançado só na tela: o salvamento no banco entra numa próxima atividade.">
+  <body class="tela-html" data-tipo="lista">
     <main class="area-cadastro">
       <header>
         <h2>Avaliação de Fornecedor</h2>
         <p class="texto-apoio">Nota de 1 (ruim) a 5 (ótimo) para prazo, qualidade, preço e atendimento de cada fornecedor.</p>
       </header>
-      <form id="formulario" class="formulario formulario--cadastro" novalidate>
-        <div class="campos-cabecalho">
+      <div id="area-consulta"></div>
+      <div class="rodape-tela">
+        <div class="totais">
+          <p class="totais__linha">Avaliações: <strong id="resumo-quantidade">—</strong></p>
+          <p class="totais__linha totais__linha--total">Nota média: <strong id="resumo-media">—</strong></p>
+        </div>
+        <p id="aviso" class="mensagem mensagem--sucesso" role="status" hidden></p>
+      </div>
+      <div hidden>
+        <form id="formulario" class="formulario formulario--cadastro" novalidate>
+          <div class="campos-cabecalho">
             <label class="campo"><span>Fornecedor</span><select name="id_fornecedor" data-tabela="fornecedor" required data-coluna="Fornecedor"><option value="">Selecione…</option></select></label>
             <label class="campo"><span>Data</span><input type="date" name="data" required data-coluna="Data" /></label>
             <label class="campo"><span>Prazo</span><select name="nota_prazo" data-coluna="Prazo" data-nota><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></label>
@@ -20,34 +29,15 @@
             <label class="campo"><span>Preço</span><select name="nota_preco" data-coluna="Preço" data-nota><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></label>
             <label class="campo"><span>Atendimento</span><select name="nota_atendimento" data-coluna="Atendimento" data-nota><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></label>
             <label class="campo campo--largo"><span>Observação</span><input type="text" name="observacao" data-coluna="Observação" /></label>
-        </div>
-
-        <div class="rodape-tela">
-          <div class="formulario__botoes">
-            <button type="submit" class="botao botao--primario">Lançar avaliação</button>
-            <button type="reset" class="botao">Limpar</button>
           </div>
-          <p id="aviso" class="mensagem mensagem--sucesso" role="status" hidden></p>
-        </div>
-
-        <fieldset class="itens">
-          <legend>Lançamentos</legend>
-          <div class="area-tabela">
-            <table class="tabela" id="lancamentos">
-              <thead><tr></tr></thead>
-              <tbody></tbody>
-            </table>
-            <p id="sem-lancamentos" class="texto-apoio">Nenhum lançamento ainda.</p>
+          <div class="rodape-tela">
+            <div class="formulario__botoes">
+              <button type="submit" class="botao botao--primario">Salvar</button>
+              <button type="button" id="cancelar" class="botao">Cancelar</button>
+            </div>
           </div>
-        </fieldset>
-
-        <div class="rodape-tela">
-          <div class="totais">
-            <p class="totais__linha">Avaliações: <strong id="resumo-quantidade">—</strong></p>
-            <p class="totais__linha totais__linha--total">Nota média: <strong id="resumo-media">—</strong></p>
-          </div>
-        </div>
-      </form>
+        </form>
+      </div>
     </main>
     <script type="module" src="/src/telas/financeiro.js"></script>
   </body>
