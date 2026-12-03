@@ -10,6 +10,28 @@ const CONSULTAS = {
   produto: "select codigo, descricao as texto from produto order by descricao",
   categoria: "select codigo, descricao as texto from categoria order by descricao",
   cliente: "select codigo, nome as texto from cliente order by nome",
+  setor: "select id as codigo, nome as texto from setor order by nome",
+  funcionario: `select id as codigo, nome as texto from funcionario
+    where situacao = 'ativo' order by nome`,
+  comprador: `select id as codigo, nome as texto from comprador
+    where situacao = 'Ativo' order by nome`,
+  conferente: `select id as codigo, nome as texto from conferente
+    where situacao = 'Ativo' order by nome`,
+  vendedor: `select codigo, nome as texto from usuario
+    where perfil = 'vendedor' order by nome`,
+  solicitacao_compra: `select id as codigo,
+    'Nº ' || id || ' — ' || to_char(data, 'DD/MM/YYYY') as texto
+    from solicitacao_compra order by id desc`,
+  pedido_compra: `select p.id as codigo,
+    'Nº ' || p.id || ' — ' || to_char(p.data_compra, 'DD/MM/YYYY') || ' — ' || f.razao_social
+      as texto
+    from pedido_compra p join fornecedor f on f.codigo = p.id_fornecedor order by p.id desc`,
+  entrada_mercadoria: `select id as codigo,
+    'Nº ' || id || ' — NF ' || nota || ' — ' || to_char(data, 'DD/MM/YYYY') as texto
+    from entrada_mercadoria order by id desc`,
+  pedido_venda: `select p.id as codigo,
+    'Nº ' || p.id || ' — ' || to_char(p.data_venda, 'DD/MM/YYYY') || ' — ' || c.nome as texto
+    from pedido_venda p join cliente c on c.codigo = p.id_cliente order by p.id desc`,
 };
 
 /**

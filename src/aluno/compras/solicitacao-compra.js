@@ -8,12 +8,13 @@ import { textoSql, numeroSql } from "../../base.js";
  * vez. Escreva o SQL de cada função no lugar do TODO e troque o `return "";` pelo seu comando.
  *
  * A tela espera estas duas tabelas (você as cria no banco, com estes nomes e colunas):
- *  - solicitacao_compra (cabeçalho): id, data, setor, solicitante, necessario_ate, situacao,
- *    observacao e total.
+ *  - solicitacao_compra (cabeçalho): id, data, id_setor, id_funcionario, necessario_ate,
+ *    situacao, observacao e total.
  *  - item_solicitacao_compra (itens): id, id_solicitacao_compra, id_produto, quantidade e preco.
  * As colunas id são geradas pelo banco (identity). As colunas que começam com id_
- * (id_solicitacao_compra e id_produto) são chaves estrangeiras: guardam a chave de um registro de
- * outra tabela. Em item_solicitacao_compra, id_solicitacao_compra liga o item ao cabeçalho, com
+ * (id_setor, id_funcionario, id_solicitacao_compra e id_produto) são chaves estrangeiras:
+ * guardam a chave de um registro de outra tabela (setor e funcionario, no caso das duas
+ * primeiras, escolhidas em combobox na tela). Em item_solicitacao_compra, id_solicitacao_compra liga o item ao cabeçalho, com
  * on delete cascade (apagou o cabeçalho, apagou os itens).
  *
  * Como a tela salva (um comando por vez, nesta ordem):
@@ -29,18 +30,18 @@ import { textoSql, numeroSql } from "../../base.js";
 
 /**
  * Monta o comando que insere o cabeçalho da solicitação de compra.
- * @param {object} dados Cabeçalho digitado na tela: data, setor, solicitante, necessario_ate,
- *   situacao, observacao e total (o total já vem calculado pela tela).
+ * @param {object} dados Cabeçalho digitado na tela: data, id_setor, id_funcionario,
+ *   necessario_ate, situacao, observacao e total (o total já vem calculado pela tela).
  * @returns {string} Texto do comando SQL de inserção.
  */
 export function inserirSolicitacaoCompra(dados) {
-  // TODO: escreva o INSERT da tabela solicitacao_compra com as colunas data, setor, solicitante,
-  // necessario_ate, situacao, observacao e total.
+  // TODO: escreva o INSERT da tabela solicitacao_compra com as colunas data, id_setor,
+  // id_funcionario, necessario_ate, situacao, observacao e total.
   // Dicas:
   // - NÃO coloque a coluna id: ela é gerada pelo banco (identity).
   // - Use o auxiliar certo para cada valor:
-  //   texto → textoSql(...): data, setor, solicitante, necessario_ate, situacao e observacao
-  //   número → numeroSql(...): total
+  //   texto → textoSql(...): data, necessario_ate, situacao e observacao
+  //   número → numeroSql(...): id_setor, id_funcionario e total
   // - Campo de data chega como texto 'aaaa-mm-dd'; o banco converte para date.
   // - Campo vazio vira null (o banco recusa se a coluna for NOT NULL).
   // - Modelo de template (tabela fictícia "exemplo"):
@@ -53,8 +54,8 @@ export function inserirSolicitacaoCompra(dados) {
  * @returns {string} Texto do comando SQL de consulta.
  */
 export function listarSolicitacaoCompra() {
-  // TODO: escreva o SELECT das colunas id, data, setor, solicitante, necessario_ate, situacao,
-  // observacao e total da tabela solicitacao_compra.
+  // TODO: escreva o SELECT das colunas id, data, id_setor, id_funcionario, necessario_ate,
+  // situacao, observacao e total da tabela solicitacao_compra.
   // Dicas:
   // - A tela usa o NOME das colunas: não troque por apelido (alias).
   // - Coloque um ORDER BY pela chave (id) para a lista sair ordenada.
@@ -75,8 +76,8 @@ export function ultimoNumeroSolicitacaoCompra() {
 
 /**
  * Monta o comando que altera o cabeçalho da solicitação de compra.
- * @param {object} dados Cabeçalho digitado na tela: id, data, setor, solicitante, necessario_ate,
- *   situacao, observacao e total.
+ * @param {object} dados Cabeçalho digitado na tela: id, data, id_setor, id_funcionario,
+ *   necessario_ate, situacao, observacao e total.
  * @returns {string} Texto do comando SQL de alteração.
  */
 export function atualizarSolicitacaoCompra(dados) {
@@ -85,8 +86,8 @@ export function atualizarSolicitacaoCompra(dados) {
   // - Não esqueça do WHERE pela chave id: sem ele, todos os registros mudam.
   // - O id vem em dados.id → numeroSql(dados.id).
   // - Use o auxiliar certo para cada valor:
-  //   texto → textoSql(...): data, setor, solicitante, necessario_ate, situacao e observacao
-  //   número → numeroSql(...): total
+  //   texto → textoSql(...): data, necessario_ate, situacao e observacao
+  //   número → numeroSql(...): id_setor, id_funcionario e total
   // - Modelo de template (tabela fictícia "exemplo"):
   //   `update exemplo set campo = ${textoSql(dados.nome)} where id = ${numeroSql(dados.id)}`
   return "";

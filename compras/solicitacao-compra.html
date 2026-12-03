@@ -16,8 +16,8 @@
         <div class="campos-cabecalho">
             <label class="campo"><span>Número</span><input type="number" name="numero" readonly placeholder="gerado pelo banco" /></label>
             <label class="campo"><span>Data</span><input type="date" name="data" required /></label>
-            <label class="campo"><span>Setor solicitante</span><input type="text" name="setor" required placeholder="ex.: Vendas" /></label>
-            <label class="campo"><span>Solicitante</span><input type="text" name="solicitante" required /></label>
+            <label class="campo"><span>Setor solicitante</span><select name="id_setor" data-tabela="setor" required><option value="">Selecione…</option></select></label>
+            <label class="campo"><span>Solicitante</span><select name="id_funcionario" data-tabela="funcionario" required><option value="">Selecione…</option></select></label>
             <label class="campo"><span>Necessário até</span><input type="date" name="necessario_ate" /></label>
             <label class="campo"><span>Situação</span><select name="situacao"><option>Aberta</option><option>Aprovada</option><option>Recusada</option><option>Atendida</option></select></label>
             <label class="campo campo--largo"><span>Observação</span><input type="text" name="observacao" /></label>
