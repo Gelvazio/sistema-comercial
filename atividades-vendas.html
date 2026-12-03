@@ -186,11 +186,11 @@
       <h3>Comando</h3>
       <ol>
         <li>Escreva o comando <code>CREATE TABLE venda</code> com as colunas
-          <code>codigo</code>, <code>cliente_codigo</code>, <code>usuario_codigo</code>,
-          <code>forma_pagamento_codigo</code>, <code>data_venda</code> e
+          <code>codigo</code>, <code>id_cliente</code>, <code>id_usuario</code>,
+          <code>id_forma_pagamento</code>, <code>data_venda</code> e
           <code>total</code>.</li>
         <li>Faça do <code>codigo</code> a chave primária gerada pelo banco.</li>
-        <li>Ligue as 3 colunas terminadas em <code>_codigo</code> às tabelas de origem com
+        <li>Ligue as 3 colunas que começam com <code>id_</code> às tabelas de origem com
           <code>REFERENCES</code>, todas obrigatórias.</li>
         <li>Faça a <code>data_venda</code> guardar data e hora com fuso, obrigatória e
           preenchida sozinha com o momento atual.</li>
@@ -252,16 +252,16 @@
       <h3>Comando</h3>
       <ol>
         <li>Escreva o comando <code>CREATE TABLE item_venda</code> com as colunas
-          <code>venda_codigo</code>, <code>produto_codigo</code>, <code>quantidade</code> e
+          <code>id_venda</code>, <code>id_produto</code>, <code>quantidade</code> e
           <code>preco_unitario</code>.</li>
-        <li>Ligue <code>venda_codigo</code> à tabela <code>venda</code> e
-          <code>produto_codigo</code> à tabela <code>produto</code> com
+        <li>Ligue <code>id_venda</code> à tabela <code>venda</code> e
+          <code>id_produto</code> à tabela <code>produto</code> com
           <code>REFERENCES</code>, ambas obrigatórias.</li>
         <li>Faça a <code>quantidade</code> ser um inteiro obrigatório maior que zero.</li>
         <li>Faça o <code>preco_unitario</code> guardar dinheiro (até 10 dígitos, 2 casas),
           obrigatório e sem aceitar valor negativo.</li>
         <li>Defina uma <strong>chave primária composta</strong> pelas colunas
-          <code>venda_codigo</code> e <code>produto_codigo</code>, para o mesmo produto não
+          <code>id_venda</code> e <code>id_produto</code>, para o mesmo produto não
           repetir na mesma venda.</li>
         <li>Escreva um comentário (<code>-- ...</code>) ao lado de cada coluna justificando o
           tipo e as regras escolhidas e, em outro comentário, explique com suas palavras por
@@ -288,14 +288,14 @@
         </thead>
         <tbody>
           <tr><td>A tabela foi criada sem erro, com as 4 colunas</td><td></td></tr>
-          <tr><td><code>venda_codigo</code> e <code>produto_codigo</code> são chaves
+          <tr><td><code>id_venda</code> e <code>id_produto</code> são chaves
             estrangeiras obrigatórias para as tabelas certas</td><td></td></tr>
           <tr><td><code>quantidade</code> é inteiro, obrigatório e maior que zero</td>
             <td></td></tr>
           <tr><td><code>preco_unitario</code> é <code>decimal(10,2)</code>, obrigatório e não
             negativo</td><td></td></tr>
-          <tr><td>A chave primária é composta por <code>venda_codigo</code> e
-            <code>produto_codigo</code></td><td></td></tr>
+          <tr><td>A chave primária é composta por <code>id_venda</code> e
+            <code>id_produto</code></td><td></td></tr>
           <tr><td>Cada coluna tem um comentário e o muitos-para-muitos foi explicado</td>
             <td></td></tr>
           <tr><td>1 venda com 2 itens inserida e listada com <code>SELECT</code></td>
@@ -324,7 +324,7 @@
       <h3>Comando</h3>
       <ol>
         <li>Crie a tabela <code>compra</code> espelhando a <code>venda</code>, com
-          <code>id_fornecedor</code> no lugar de <code>cliente_codigo</code> e
+          <code>id_fornecedor</code> no lugar de <code>id_cliente</code> e
           <code>data_compra</code> no lugar de <code>data_venda</code>, mantendo as demais
           colunas e regras.</li>
         <li>Crie a tabela <code>item_compra</code> espelhando a <code>item_venda</code>, ligada
@@ -381,10 +381,10 @@
       <h3>Comando</h3>
       <ol>
         <li>Escreva o comando <code>CREATE TABLE movimentacao_estoque</code> com as colunas
-          <code>codigo</code>, <code>produto_codigo</code>, <code>tipo</code>,
+          <code>codigo</code>, <code>id_produto</code>, <code>tipo</code>,
           <code>quantidade</code> e <code>data_movimento</code>.</li>
         <li>Faça do <code>codigo</code> a chave primária gerada pelo banco e ligue
-          <code>produto_codigo</code> à tabela <code>produto</code>, obrigatória.</li>
+          <code>id_produto</code> à tabela <code>produto</code>, obrigatória.</li>
         <li>Faça o <code>tipo</code> um texto de até 7 letras, obrigatório, que aceite só
           <code>ENTRADA</code> ou <code>SAIDA</code>.</li>
         <li>Faça a <code>quantidade</code> ser um inteiro obrigatório maior que zero e a
@@ -420,7 +420,7 @@
         <tbody>
           <tr><td>A tabela foi criada sem erro, com as 5 colunas</td><td></td></tr>
           <tr><td><code>codigo</code> é chave primária gerada pelo banco e
-            <code>produto_codigo</code> é chave estrangeira obrigatória</td><td></td></tr>
+            <code>id_produto</code> é chave estrangeira obrigatória</td><td></td></tr>
           <tr><td><code>tipo</code> é <code>varchar(7)</code>, obrigatório, com
             <code>CHECK</code> de <code>ENTRADA</code> e <code>SAIDA</code></td><td></td></tr>
           <tr><td><code>quantidade</code> é inteiro, obrigatório e maior que zero;
@@ -452,7 +452,7 @@
 CREATE TABLE aluno(
 	codigo integer generated always as identity primary key,
 	nome varchar(60) not null,
-	turma_codigo integer not null references turma(codigo)
+	id_turma integer not null references turma(codigo)
 );</code></pre>
 
       <h3>Acrescentar coluna a uma tabela existente</h3>
@@ -470,9 +470,9 @@ CREATE TABLE aluno(
         primária é declarada no fim do comando, listando as colunas entre parênteses:
       </p>
       <pre class="codigo"><code>CREATE TABLE matricula(
-	turma_codigo integer not null references turma(codigo),
-	aluno_codigo integer not null references aluno(codigo),
-	primary key (turma_codigo, aluno_codigo)
+	id_turma integer not null references turma(codigo),
+	id_aluno integer not null references aluno(codigo),
+	primary key (id_turma, id_aluno)
 );</code></pre>
       <p>O par <em>turma + aluno</em> não pode repetir, mas cada um repete à vontade em
         outras linhas.</p>
@@ -481,7 +481,7 @@ CREATE TABLE aluno(
       <ul>
         <li><strong>1:N (um para muitos):</strong> uma linha da tabela "pai" se liga a várias
           da "filha". Uma turma tem vários alunos; a chave estrangeira fica na filha
-          (<code>aluno.turma_codigo</code>).</li>
+          (<code>aluno.id_turma</code>).</li>
         <li><strong>N:N (muitos para muitos):</strong> cada lado se liga a vários do outro.
           Um aluno cursa várias turmas, e uma turma tem vários alunos. Não cabe numa coluna
           só: cria-se uma <strong>tabela no meio</strong> (como <code>matricula</code>) com
@@ -499,26 +499,26 @@ CREATE TABLE aluno(
             <td><code>categoria</code></td><td>1:N</td></tr>
           <tr><td><code>produto</code></td><td><code>id_fornecedor</code></td>
             <td><code>fornecedor</code></td><td>1:N</td></tr>
-          <tr><td><code>venda</code></td><td><code>cliente_codigo</code></td>
+          <tr><td><code>venda</code></td><td><code>id_cliente</code></td>
             <td><code>cliente</code></td><td>1:N</td></tr>
-          <tr><td><code>venda</code></td><td><code>usuario_codigo</code></td>
+          <tr><td><code>venda</code></td><td><code>id_usuario</code></td>
             <td><code>usuario</code></td><td>1:N</td></tr>
-          <tr><td><code>venda</code></td><td><code>forma_pagamento_codigo</code></td>
+          <tr><td><code>venda</code></td><td><code>id_forma_pagamento</code></td>
             <td><code>forma_pagamento</code></td><td>1:N</td></tr>
-          <tr><td><code>item_venda</code></td><td><code>venda_codigo</code></td>
+          <tr><td><code>item_venda</code></td><td><code>id_venda</code></td>
             <td><code>venda</code></td><td>1:N (lado da venda)</td></tr>
-          <tr><td><code>item_venda</code></td><td><code>produto_codigo</code></td>
+          <tr><td><code>item_venda</code></td><td><code>id_produto</code></td>
             <td><code>produto</code></td><td>1:N (lado do produto)</td></tr>
           <tr><td><code>compra</code></td><td><code>id_fornecedor</code></td>
             <td><code>fornecedor</code></td><td>1:N</td></tr>
-          <tr><td><code>compra</code></td><td><code>usuario_codigo</code></td>
+          <tr><td><code>compra</code></td><td><code>id_usuario</code></td>
             <td><code>usuario</code></td><td>1:N</td></tr>
-          <tr><td><code>compra</code></td><td><code>forma_pagamento_codigo</code></td>
+          <tr><td><code>compra</code></td><td><code>id_forma_pagamento</code></td>
             <td><code>forma_pagamento</code></td><td>1:N</td></tr>
-          <tr><td><code>item_compra</code></td><td><code>compra_codigo</code> e
-            <code>produto_codigo</code></td><td><code>compra</code> e
+          <tr><td><code>item_compra</code></td><td><code>id_compra</code> e
+            <code>id_produto</code></td><td><code>compra</code> e
             <code>produto</code></td><td>1:N dos dois lados</td></tr>
-          <tr><td><code>movimentacao_estoque</code></td><td><code>produto_codigo</code></td>
+          <tr><td><code>movimentacao_estoque</code></td><td><code>id_produto</code></td>
             <td><code>produto</code></td><td>1:N</td></tr>
         </tbody>
       </table>
@@ -547,7 +547,7 @@ CREATE TABLE aluno(
       <h3>O erro típico da chave estrangeira</h3>
       <p>Ao inserir (ou atualizar) um código que não existe na tabela pai, o banco responde:</p>
       <pre class="codigo"><code>ERROR: insert or update on table "aluno" violates foreign key constraint
-DETAIL: Key (turma_codigo)=(99) is not present in table "turma".</code></pre>
+DETAIL: Key (id_turma)=(99) is not present in table "turma".</code></pre>
       <p>
         Leia a mensagem: ela diz a <strong>tabela</strong>, a <strong>coluna</strong> e o
         <strong>valor</strong> que não foi encontrado. A correção é cadastrar o registro pai
