@@ -475,7 +475,8 @@ h3 {
 .area-pagina__quadro {
   display: block;
   width: 100%;
-  height: calc(100vh - 190px);
+  /* Valor inicial; painel.js (ajustarAlturaQuadro) estica até o fim da janela */
+  height: calc(100vh - 130px);
   min-height: 420px;
   background: #ffffff;
   border: 1px solid var(--cor-borda);

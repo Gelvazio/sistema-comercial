@@ -95,6 +95,22 @@ function mostrarArea(area) {
   document.getElementById("area-cadastro").hidden = area !== "cadastro";
   document.getElementById("area-pagina").hidden = area !== "pagina";
   document.getElementById("area-modulo").hidden = area !== "modulo";
+  ajustarAlturaQuadro();
+}
+
+/**
+ * Estica o quadro da página (atividades) até o fim da janela: altura = janela - onde o quadro
+ * começa - o espaço de baixo da área. Assim não sobra nem falta espaço, qualquer que seja a
+ * altura do cabeçalho e do submenu. O CSS segura o mínimo (min-height).
+ * @returns {void}
+ */
+function ajustarAlturaQuadro() {
+  const area = document.getElementById("area-pagina");
+  if (area.hidden) return;
+  const quadro = document.getElementById("quadro-pagina");
+  const topo = quadro.getBoundingClientRect().top + window.scrollY;
+  const espacoDeBaixo = parseFloat(getComputedStyle(area).paddingBottom) || 0;
+  quadro.style.height = `${Math.floor(window.innerHeight - topo - espacoDeBaixo)}px`;
 }
 
 /**
@@ -221,6 +237,11 @@ async function iniciar() {
   document.getElementById("quadro-pagina").addEventListener("load", sincronizarSubmenuComPagina);
   new ResizeObserver(moverIndicador).observe(document.getElementById("menu-principal"));
   new ResizeObserver(moverIndicadorSubmenu).observe(document.getElementById("menu-cadastros"));
+  // Cabeçalho ou submenu mudando de altura (quebra de linha, tema) muda onde o quadro começa
+  const observarAltura = new ResizeObserver(ajustarAlturaQuadro);
+  observarAltura.observe(document.querySelector(".cabecalho"));
+  observarAltura.observe(document.getElementById("menu-cadastros"));
+  window.addEventListener("resize", ajustarAlturaQuadro);
   const salvo = lerMenuSalvo();
   await abrirModulo(salvo?.modulo ?? MODULO_INICIAL, salvo?.tela);
 }
