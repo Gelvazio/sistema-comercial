@@ -16,5 +16,8 @@ Vale só quando existir `graphify-out/GRAPH_REPORT.md` na pasta do projeto.
 - A IA principal só coordena: não edita arquivo, não roda build nem git; manda agentes fazerem.
 - **A cada pedido do usuário, abrir pelo menos 1 agente novo** (em segundo plano), para responder
   mais rápido; trabalho grande vai dividido em vários agentes com arquivos que não se cruzam.
-- Sonnet para código e banco; Haiku para validar (build, `node --check`), git e comandos simples.
+- Haiku para tudo que não é código (leitura, quadro, validação, git, graphify);
+  Sonnet só para código e banco.
+- Exceção por orçamento: acima de 60% do limite de tokens da sessão (3 milhões), pedidos pequenos
+  sobre o mesmo arquivo ou área podem ir juntos num só agente, com aviso de 1 linha ao usuário.
 - Ao terminar cada tarefa, 1 agente Haiku novo roda `graphify update .` (seção acima).

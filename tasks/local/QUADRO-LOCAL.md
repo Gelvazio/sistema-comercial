@@ -35,4 +35,4 @@ Projeto fora do quadro do banco (`criar_tarefa_mae` → `projeto_nao_encontrado`
 | LOGISTICA-BASE-TAREFA-LOCAL.3 | SQL de Transportadora e Veículo; ficha técnica e parâmetros de estoque no Produto | MEDIO | Claude Code (Sonnet) · medium | ✅ | — |
 | LOGISTICA-BASE-TAREFA-LOCAL.4 | Banco: db/12-logistica, database.sql e migração | PESADO | Claude Code (Sonnet) · xhigh | ✅ | — |
 | AGENTE-POR-PEDIDO-TAREFA-LOCAL.1 | AGENTS.md: 1 agente novo a cada pedido do usuário | LEVE | Claude Code (Haiku) · low | ✅ | — | — |
-| LIDER-ORCAMENTO-AGENTS-TAREFA-LOCAL.1 | AGENTS.md: exceção por orçamento do 1 agente novo por pedido | LEVE | Claude Code (Sonnet) · low | 🔄 | Claude Code (Sonnet 5.5) | — |
+| LIDER-ORCAMENTO-AGENTS-TAREFA-LOCAL.1 | AGENTS.md: exceção por orçamento do 1 agente novo por pedido | LEVE | Claude Code (Sonnet) · low | ✅ | — | — |
