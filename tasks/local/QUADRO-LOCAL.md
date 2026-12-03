@@ -12,6 +12,7 @@ Projeto fora do quadro do banco (`criar_tarefa_mae` → `projeto_nao_encontrado`
 | PASTAS-MODULOS-TAREFA-LOCAL.4 | RH e Config como cadastros; Parâmetros em jsonb | PESADO | Claude Code (Sonnet) · xhigh | ✅ | — | .1 |
 | FILTRO-STATUS-ATIVIDADES-TAREFA-LOCAL.1 | Filtro por status nas atividades, salvo no localStorage por data | MEDIO | Claude Code (Opus 5.5) · medium | ✅ | — | — |
 | QUADRO-ATE-EMBAIXO-TAREFA-LOCAL.1 | Card das atividades (iframe do painel) até o fim da tela | LEVE | Claude Code (Opus 5.5) · low | ✅ | — | — |
+| NOTA-SEM-NCM-CFOP-TAREFA-LOCAL.1 | Itens da Nota Fiscal sem NCM e CFOP | LEVE | Claude Code (Opus 5.5) · low | 🔄 | Claude Code (Opus 5.5) | — |
 | COMBO-PRODUTO-ITENS-TAREFA-LOCAL.1 | Combo de produto dos itens com o estilo dos outros campos | LEVE | Claude Code (Opus 5.5) · low | ✅ | — | — |
 | ACORDEOES-MAIS-BAIXOS-TAREFA-LOCAL.1 | Títulos menores para os accordions das atividades ficarem mais baixos | LEVE | Claude Code (Opus 5.5) · low | ✅ | — | — |
 | FAVICON-SISTEMA-TAREFA-LOCAL.1 | Favicon de sistema de gestão em todas as páginas do sistema | LEVE | Claude Code (Opus 5.5) · low | ✅ | — | — |
