@@ -16,7 +16,7 @@
             <label class="campo"><span>Número</span><input type="number" name="numero" readonly placeholder="gerado pelo banco" /></label>
             <label class="campo"><span>Data</span><input type="date" name="data" required /></label>
             <label class="campo"><span>Validade</span><input type="date" name="validade" required /></label>
-            <label class="campo"><span>Cliente</span><input type="text" name="cliente" required placeholder="nome do cliente" /></label>
+            <label class="campo"><span>Cliente</span><select name="id_cliente" data-tabela="cliente" required><option value="">Selecione…</option></select></label>
             <label class="campo"><span>Vendedor</span><input type="text" name="vendedor" placeholder="usuário que fez o orçamento" /></label>
             <label class="campo"><span>Situação</span><select name="situacao"><option>Aberto</option><option>Aprovado</option><option>Recusado</option><option>Vencido</option></select></label>
           <label class="campo campo--largo"><span>Observação</span><input type="text" name="observacao" /></label>
@@ -50,7 +50,7 @@
     </main>
 
     <template id="modelo-item">
-      <tr><td><input type="text" name="produto" required placeholder="descrição do produto" /></td><td><input type="number" name="quantidade" min="1" step="1" value="1" required /></td><td><input type="number" name="preco" min="0" step="0.01" value="0" required /></td><td data-subtotal>R$ 0,00</td><td><button type="button" class="botao botao--perigo" data-remover aria-label="Remover item">✕</button></td></tr>
+      <tr><td><select name="id_produto" data-tabela="produto" required><option value="">Selecione…</option></select></td><td><input type="number" name="quantidade" min="1" step="1" value="1" required /></td><td><input type="number" name="preco" min="0" step="0.01" value="0" required /></td><td data-subtotal>R$ 0,00</td><td><button type="button" class="botao botao--perigo" data-remover aria-label="Remover item">✕</button></td></tr>
     </template>
     <script type="module" src="/src/telas/faturamento.js"></script>
   </body>

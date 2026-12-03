@@ -17,7 +17,10 @@
 - status: ✅
 - entrega: base.js com carregarTela, caminhoArquivoAluno e telaDaPagina; cadastros em src/aluno/cadastros.
 ## PASTAS-MODULOS-TAREFA-LOCAL.2 — Documentos com itens (Faturamento + Compras)
-- status: 🔄
+- status: ✅
+- entrega: faturamento.js pelo banco (cabeçalho + itens); 9 telas com aluno/professor;
+  db/07-documentos-GABARITO.sql (18 tabelas, fora do Git).
+- verificacao: node --check; npm run build ok (agente). Tabelas ainda não rodadas no Supabase.
 ## PASTAS-MODULOS-TAREFA-LOCAL.3 — Lançamentos (Financeiro + Compras)
 - status: ✅
 - entrega: financeiro.js e lancamentos*.js pelo banco; aluno/professor de contas-pagar, contas-receber,
@@ -30,5 +33,5 @@
   db/09-rh-config-GABARITO.sql (fora do Git).
 - verificacao: node --check; vite build ok; bundle sem o SQL do professor (agente).
 ## PASTAS-MODULOS-TAREFA-LOCAL.5 — Relatórios lendo do banco
-- status: ⬜
+- status: 🔄
 - depende_de: .2, .3

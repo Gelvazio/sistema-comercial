@@ -90,27 +90,15 @@ export function lerValores(controles) {
 }
 
 /**
- * Lê o texto da opção escolhida em cada select (vazio se nada foi escolhido).
+ * Escreve nos campos os valores vindos do banco (só os nomes que existem em `valores`).
+ * Valor nulo (coluna vazia no banco) deixa o campo vazio.
  * @param {Array<HTMLInputElement|HTMLSelectElement>} controles Campos da tela.
- * @returns {Object<string, string>} Texto da opção por nome do select.
- */
-export function lerTextos(controles) {
-  const textos = {};
-  controles.filter((controle) => controle.tagName === "SELECT").forEach((selecao) => {
-    textos[selecao.name] = selecao.value ? selecao.selectedOptions[0]?.textContent ?? "" : "";
-  });
-  return textos;
-}
-
-/**
- * Escreve nos campos os valores guardados (só os nomes que existem em `valores`).
- * @param {Array<HTMLInputElement|HTMLSelectElement>} controles Campos da tela.
- * @param {Object<string, string>} valores Valores por nome do campo.
+ * @param {Object<string, string|number|null>} valores Valores por nome do campo.
  * @returns {void}
  */
 export function aplicarValores(controles, valores) {
   controles.forEach((controle) => {
-    if (controle.name in valores) controle.value = valores[controle.name];
+    if (controle.name in valores) controle.value = valores[controle.name] ?? "";
   });
 }
 
@@ -126,7 +114,8 @@ export function lerItens() {
 /**
  * Recria as linhas de itens a partir do modelo e preenche cada uma; recalcula o total.
  * Com `[{}]` deixa uma única linha vazia (valores padrão do modelo).
- * @param {Array<Object<string, string>>} itens Valores de cada item, por nome do campo.
+ * @param {Array<Object<string, string|number|null>>} itens Valores de cada item, por nome do
+ *   campo (texto digitado na tela ou número vindo do banco).
  * @returns {void}
  */
 export function preencherItens(itens) {

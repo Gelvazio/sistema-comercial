@@ -3,7 +3,6 @@
 import {
   aplicarValores,
   lerItens,
-  lerTextos,
   lerValores,
   listarControles,
   preencherItens,
@@ -37,42 +36,45 @@ function controlesDoCabecalho(formulario) {
 }
 
 /**
- * Lê o formulário inteiro num registro (sem o id): cabeçalho, textos dos selects, itens e total.
+ * Lê o formulário inteiro num registro (sem o id): cabeçalho, itens e total. O texto dos
+ * campos vai como foi digitado; os selects ligados ao banco entram com o código escolhido.
  * @param {HTMLFormElement} formulario Formulário da tela.
- * @returns {{ campos: Object, textos: Object, itens: Object[], total: number }} Registro.
+ * @returns {{ campos: Object, itens: Object[], total: number }} Registro.
  */
 export function lerRegistro(formulario) {
-  const controles = controlesDoCabecalho(formulario);
   return {
-    campos: lerValores(controles),
-    textos: lerTextos(controles),
+    campos: lerValores(controlesDoCabecalho(formulario)),
     itens: lerItens(),
     total: recalcular(),
   };
 }
 
 /**
- * Preenche o formulário com um registro salvo: cabeçalho, itens (linhas recriadas do modelo)
- * e o campo Número com o id. Chamar depois dos combobox do banco terem carregado.
+ * Preenche o formulário com um registro vindo do banco: cabeçalho, itens (linhas recriadas
+ * do modelo; sem itens, uma linha vazia) e o campo Número com o id. Chamar depois dos combobox
+ * do banco terem carregado.
  * @param {HTMLFormElement} formulario Formulário da tela.
- * @param {{ id: number, campos: Object, itens: Object[] }} registro Registro salvo.
+ * @param {{ id: number, campos: Object, itens: Object[] }} registro Registro do banco.
  * @returns {void}
  */
 export function preencherFormulario(formulario, registro) {
   aplicarValores(controlesDoCabecalho(formulario), registro.campos);
-  preencherItens(registro.itens);
+  preencherItens(registro.itens.length > 0 ? registro.itens : [{}]);
   const campoNumero = formulario.querySelector("[name=numero]");
   if (campoNumero) campoNumero.value = registro.id;
 }
 
 /**
- * Transforma o registro numa linha da consulta: valores do cabeçalho (nos selects, o texto da
- * opção escolhida), o id (coluna Número) e o total.
- * @param {{ id: number, campos: Object, textos: Object, total: number }} registro Registro.
- * @returns {Object} Linha para a consulta.
+ * Texto da opção que tem o código dado num combobox (ex.: o nome do cliente de id_cliente).
+ * @param {HTMLSelectElement} selecao Combobox ligado ao banco (já carregado).
+ * @param {*} valor Código guardado no registro.
+ * @returns {string} Texto da opção; o próprio código se a opção não existir; vazio se nulo.
  */
-export function linhaDaConsulta(registro) {
-  return { ...registro.campos, ...registro.textos, id: registro.id, total: registro.total };
+function textoDaOpcao(selecao, valor) {
+  if (valor === null || valor === undefined || valor === "") return "";
+  const codigo = String(valor);
+  const opcao = Array.from(selecao.options).find((item) => item.value === codigo);
+  return opcao?.textContent ?? codigo;
 }
 
 /**
@@ -89,7 +91,8 @@ function camposDaConsulta(formulario) {
 }
 
 /**
- * Monta a coluna da consulta de um campo do cabeçalho (data aparece como dd/mm/aaaa).
+ * Monta a coluna da consulta de um campo do cabeçalho: data aparece como dd/mm/aaaa e combobox
+ * ligado ao banco (data-tabela) mostra o texto da opção no lugar do código.
  * @param {{ controle: HTMLElement, rotulo: string }} campo Campo e rótulo.
  * @returns {{ nome: string, rotulo: string, tipo: string, formatar?: Function }} Coluna.
  */
@@ -97,6 +100,7 @@ function criarColuna({ controle, rotulo }) {
   const tipo = TIPOS_DA_CONSULTA[controle.type] ?? "text";
   const coluna = { nome: controle.name, rotulo, tipo };
   if (tipo === "date") coluna.formatar = (valor) => dataBr(valor);
+  if (controle.dataset.tabela) coluna.formatar = (valor) => textoDaOpcao(controle, valor);
   return coluna;
 }
 
