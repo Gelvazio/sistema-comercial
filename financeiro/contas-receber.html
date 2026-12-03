@@ -26,7 +26,7 @@
           <div class="campos-cabecalho">
             <label class="campo"><span>Cliente</span><select name="id_cliente" data-tabela="cliente" data-coluna="Cliente" required><option value="">Selecione…</option></select></label>
             <label class="campo campo--largo"><span>Descrição</span><input type="text" name="descricao" data-coluna="Descrição" required placeholder="ex.: venda nº 10, parcela 1/3" /></label>
-            <label class="campo"><span>Pedido de venda nº</span><input type="number" name="pedido" data-coluna="Pedido" min="1" /></label>
+            <label class="campo"><span>Pedido de venda nº</span><select name="pedido" data-coluna="Pedido" data-tabela="pedido_venda"><option value="">Selecione…</option></select></label>
             <label class="campo"><span>Parcela</span><input type="text" name="parcela" data-coluna="Parcela" placeholder="1/3" /></label>
             <label class="campo"><span>Vencimento</span><input type="date" name="vencimento" data-coluna="Vencimento" required /></label>
             <label class="campo"><span>Valor (R$)</span><input type="number" name="valor" data-coluna="Valor" step="0.01" min="0" required /></label>

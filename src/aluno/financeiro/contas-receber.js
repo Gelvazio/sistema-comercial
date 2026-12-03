@@ -13,7 +13,7 @@ import { textoSql, numeroSql } from "../../base.js";
  *   id               bigint, gerado pelo banco (identity), chave primária
  *   id_cliente       integer, obrigatório, chave estrangeira para cliente(codigo)
  *   descricao        varchar(200), obrigatória
- *   pedido           integer, número do pedido de venda (1 ou mais); pode ficar vazio
+ *   pedido           integer, número do pedido de venda escolhido no combobox; pode ficar vazio
  *   parcela          varchar(20), ex.: '1/3'
  *   vencimento       date, obrigatório
  *   valor            numeric(12,2), obrigatório, nunca negativo
