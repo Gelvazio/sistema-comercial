@@ -3,6 +3,7 @@
 import "../tema.js";
 import "../estilos/temas.css";
 import "../estilos/app.css";
+import { carregarComboboxDoBanco } from "./opcoesBanco.js";
 
 const SELETOR_CORPO_ITENS = "#itens tbody";
 // O aviso pode vir da página (<body data-aviso="...">); senão, o padrão do faturamento.
@@ -101,3 +102,4 @@ function iniciar() {
 }
 
 iniciar();
+carregarComboboxDoBanco();

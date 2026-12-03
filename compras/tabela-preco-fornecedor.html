@@ -13,8 +13,8 @@
       </header>
       <form id="formulario" class="formulario formulario--cadastro" novalidate>
         <div class="campos-cabecalho">
-            <label class="campo"><span>Fornecedor</span><input type="text" name="fornecedor" required data-coluna="Fornecedor" /></label>
-            <label class="campo campo--largo"><span>Produto</span><input type="text" name="produto" required data-coluna="Produto" /></label>
+            <label class="campo"><span>Fornecedor</span><select name="id_fornecedor" data-tabela="fornecedor" required data-coluna="Fornecedor"><option value="">Selecione…</option></select></label>
+            <label class="campo campo--largo"><span>Produto</span><select name="id_produto" data-tabela="produto" required data-coluna="Produto"><option value="">Selecione…</option></select></label>
             <label class="campo"><span>Preço (R$)</span><input type="number" name="preco" step="0.01" min="0" required data-coluna="Preço (R$)" /></label>
             <label class="campo"><span>Prazo de entrega (dias)</span><input type="number" name="prazo" min="0" step="1" data-coluna="Prazo (dias)" /></label>
             <label class="campo"><span>Pedido mínimo</span><input type="number" name="minimo" min="0" step="1" data-coluna="Pedido mínimo" /></label>

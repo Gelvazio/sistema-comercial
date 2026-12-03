@@ -4,6 +4,7 @@
 import "../tema.js";
 import "../estilos/temas.css";
 import "../estilos/app.css";
+import { carregarComboboxDoBanco } from "./opcoesBanco.js";
 
 const AVISO_SEM_BANCO = "Os dados deste relatório vêm do banco numa próxima atividade "
   + "(SELECT com JOIN, GROUP BY e SUM).";
@@ -44,3 +45,4 @@ function iniciar() {
 }
 
 iniciar();
+carregarComboboxDoBanco();

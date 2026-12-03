@@ -48,7 +48,7 @@
     </main>
 
     <template id="modelo-item">
-      <tr><td><input type="text" name="produto" required placeholder="descrição do produto" /></td><td><input type="number" name="quantidade" min="1" step="1" value="1" required /></td><td><input type="number" name="preco" min="0" step="0.01" value="0" required /></td><td data-subtotal>R$ 0,00</td><td><button type="button" class="botao botao--perigo" data-remover aria-label="Remover item">✕</button></td></tr>
+      <tr><td><select name="id_produto" data-tabela="produto" required><option value="">Selecione…</option></select></td><td><input type="number" name="quantidade" min="1" step="1" value="1" required /></td><td><input type="number" name="preco" min="0" step="0.01" value="0" required /></td><td data-subtotal>R$ 0,00</td><td><button type="button" class="botao botao--perigo" data-remover aria-label="Remover item">✕</button></td></tr>
     </template>
     <script type="module" src="/src/telas/faturamento.js"></script>
   </body>

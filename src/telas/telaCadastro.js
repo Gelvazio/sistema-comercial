@@ -3,6 +3,7 @@
 import { carregarCadastro } from "../base.js";
 import { executarSql } from "../supabase.js";
 import { CADASTROS } from "./configCadastros.js";
+import { motivoSemOpcoes } from "./opcoesBanco.js";
 
 const ACAO_INSERIR = "inserir";
 const ACAO_LISTAR = "listar";
@@ -24,22 +25,6 @@ function criar(etiqueta, classe, texto = "") {
   if (classe) elemento.className = classe;
   if (texto) elemento.textContent = texto;
   return elemento;
-}
-
-/**
- * Explica, em uma frase curta, por que o combobox não carregou.
- * @param {Error} erro Erro devolvido pelo banco.
- * @param {string} sql Consulta das opções (para dizer qual tabela falta).
- * @returns {string} Texto para a opção de aviso.
- */
-function motivoSemOpcoes(erro, sql) {
-  const mensagem = erro.message ?? "";
-  if (mensagem.includes("executa_sql_autenticado")) {
-    return "Rode db/02-executa-sql-autenticado.sql no SQL Editor do Supabase";
-  }
-  const tabela = sql.match(/from\s+(\w+)/i)?.[1] ?? "";
-  if (/does not exist|não existe/i.test(mensagem)) return `Crie a tabela ${tabela} primeiro`;
-  return `Não carregou: ${mensagem}`;
 }
 
 /**

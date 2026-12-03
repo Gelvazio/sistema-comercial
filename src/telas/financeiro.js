@@ -6,6 +6,7 @@
 import "../tema.js";
 import "../estilos/temas.css";
 import "../estilos/app.css";
+import { carregarComboboxDoBanco } from "./opcoesBanco.js";
 
 const SITUACOES_QUITADAS = ["Paga", "Recebida"];
 const SITUACAO_CANCELADA = "Cancelada";
@@ -156,6 +157,19 @@ function mediaNotas(formulario) {
 }
 
 /**
+ * Texto que vai para a tabela: data em dd/mm/aaaa e, no combobox, o texto da opção
+ * (ex.: a razão social do fornecedor, e não o código).
+ * @param {HTMLInputElement|HTMLSelectElement} campo Campo do formulário.
+ * @param {string} valor Valor digitado ou escolhido.
+ * @returns {string} Texto da célula.
+ */
+function textoDoCampo(campo, valor) {
+  if (campo.type === "date") return dataBr(valor);
+  if (campo.tagName === "SELECT") return campo.selectedOptions[0]?.text ?? valor;
+  return valor;
+}
+
+/**
  * Cria a linha da tabela com as colunas marcadas no formulário (data-coluna).
  * @param {HTMLFormElement} formulario Formulário da tela.
  * @param {FormData} dados Dados digitados.
@@ -164,9 +178,8 @@ function mediaNotas(formulario) {
 function criarLinha(formulario, dados) {
   const linha = document.createElement("tr");
   formulario.querySelectorAll("[data-coluna]").forEach((campo) => {
-    const valor = dados.get(campo.name) ?? "";
     const celula = document.createElement("td");
-    celula.textContent = campo.type === "date" ? dataBr(valor) : valor;
+    celula.textContent = textoDoCampo(campo, dados.get(campo.name) ?? "");
     linha.append(celula);
   });
   if (temValor(formulario)) {
@@ -244,3 +257,4 @@ function iniciar() {
 }
 
 iniciar();
+carregarComboboxDoBanco();
