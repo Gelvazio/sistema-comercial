@@ -7,6 +7,10 @@ const SIGLAS_ESTADOS = [
   "PB", "PR", "PE", "PI", "RJ", "RN", "RS", "RO", "RR", "SC", "SP", "SE", "TO",
 ];
 const PERFIS_USUARIO = ["admin", "vendedor"];
+const CAMPO_SITUACAO = {
+  nome: "situacao", rotulo: "Situação", tipo: "select",
+  opcoes: ["Ativo", "Inativo"], obrigatorio: true,
+};
 
 /**
  * Nomes das quatro funções de SQL de um cadastro (as que ficam em src/aluno/<modulo>/<nome>.js).
@@ -67,6 +71,21 @@ export const CADASTROS = {
           texto: "descricao",
         },
       },
+      { nome: "estoque_minimo", rotulo: "Estoque mínimo", tipo: "number" },
+      { nome: "estoque_maximo", rotulo: "Estoque máximo", tipo: "number" },
+      { nome: "ponto_pedido", rotulo: "Ponto de pedido", tipo: "number" },
+      {
+        nome: "id_unidade_medida", rotulo: "Unidade", tipo: "select",
+        opcoesDe: opcoesDaTabela("unidade_medida", "sigla"),
+      },
+      {
+        nome: "classe", rotulo: "Classe", tipo: "select",
+        opcoes: ["Comum", "Frágil", "Perecível", "Perigoso"],
+      },
+      { nome: "peso_kg", rotulo: "Peso (kg)", tipo: "number", passo: "0.001" },
+      { nome: "altura_cm", rotulo: "Altura (cm)", tipo: "number", passo: "0.01" },
+      { nome: "largura_cm", rotulo: "Largura (cm)", tipo: "number", passo: "0.01" },
+      { nome: "comprimento_cm", rotulo: "Comprimento (cm)", tipo: "number", passo: "0.01" },
     ],
   },
   cliente: {
@@ -436,6 +455,118 @@ export const CADASTROS = {
         opcoes: ["pendente", "paga"], obrigatorio: true,
       },
       { nome: "data_pagamento", rotulo: "Data do pagamento", tipo: "date" },
+    ],
+  },
+  // ---------- Logística (módulo logistica) ----------
+  deposito: {
+    titulo: "Depósito",
+    modulo: "logistica",
+    chave: "id",
+    funcoes: funcoesDe("Deposito"),
+    campos: [
+      { nome: "id", rotulo: "Código", tipo: "number", automatico: true },
+      { nome: "nome", rotulo: "Nome", tipo: "text", obrigatorio: true },
+      {
+        nome: "tipo", rotulo: "Tipo", tipo: "select", obrigatorio: true,
+        opcoes: ["Almoxarifado", "Depósito", "Centro de distribuição"],
+      },
+      { nome: "endereco", rotulo: "Endereço", tipo: "text" },
+      { ...CAMPO_SITUACAO },
+    ],
+  },
+  endereco_estoque: {
+    titulo: "Endereço de Estoque",
+    modulo: "logistica",
+    chave: "id",
+    funcoes: funcoesDe("EnderecoEstoque"),
+    campos: [
+      { nome: "id", rotulo: "Código", tipo: "number", automatico: true },
+      {
+        nome: "id_deposito", rotulo: "Depósito", tipo: "select", obrigatorio: true,
+        opcoesDe: opcoesDaTabela("deposito"),
+      },
+      { nome: "rua", rotulo: "Rua", tipo: "text", obrigatorio: true },
+      { nome: "modulo", rotulo: "Módulo", tipo: "text" },
+      { nome: "nivel", rotulo: "Nível", tipo: "text" },
+      { nome: "vao", rotulo: "Vão", tipo: "text" },
+      { nome: "codigo_barras", rotulo: "Código de barras", tipo: "text" },
+      { nome: "capacidade_kg", rotulo: "Capacidade (kg)", tipo: "number", passo: "0.01" },
+      { ...CAMPO_SITUACAO },
+    ],
+  },
+  unidade_medida: {
+    titulo: "Unidade de Medida",
+    modulo: "logistica",
+    chave: "id",
+    funcoes: funcoesDe("UnidadeMedida"),
+    campos: [
+      { nome: "id", rotulo: "Código", tipo: "number", automatico: true },
+      { nome: "sigla", rotulo: "Sigla", tipo: "text", obrigatorio: true },
+      { nome: "descricao", rotulo: "Descrição", tipo: "text", obrigatorio: true },
+    ],
+  },
+  unidade_conversao: {
+    titulo: "Conversão de Unidades",
+    modulo: "logistica",
+    chave: "id",
+    funcoes: funcoesDe("UnidadeConversao"),
+    campos: [
+      { nome: "id", rotulo: "Código", tipo: "number", automatico: true },
+      {
+        nome: "id_unidade_origem", rotulo: "De", tipo: "select", obrigatorio: true,
+        opcoesDe: opcoesDaTabela("unidade_medida", "sigla"),
+      },
+      {
+        nome: "id_unidade_destino", rotulo: "Para", tipo: "select", obrigatorio: true,
+        opcoesDe: opcoesDaTabela("unidade_medida", "sigla"),
+      },
+      {
+        nome: "fator", rotulo: "Fator (1 De = fator Para)", tipo: "number",
+        passo: "0.0001", obrigatorio: true,
+      },
+    ],
+  },
+  transportadora: {
+    titulo: "Transportadora",
+    modulo: "logistica",
+    chave: "id",
+    funcoes: funcoesDe("Transportadora"),
+    campos: [
+      { nome: "id", rotulo: "Código", tipo: "number", automatico: true },
+      { nome: "razao_social", rotulo: "Razão social", tipo: "text", obrigatorio: true },
+      { nome: "cnpj", rotulo: "CNPJ", tipo: "text" },
+      { nome: "telefone", rotulo: "Telefone", tipo: "text" },
+      { nome: "email", rotulo: "E-mail", tipo: "email" },
+      { nome: "cidade", rotulo: "Cidade", tipo: "text" },
+      { nome: "estado", rotulo: "Estado", tipo: "select", opcoes: SIGLAS_ESTADOS },
+      { ...CAMPO_SITUACAO },
+    ],
+  },
+  veiculo: {
+    titulo: "Veículo",
+    modulo: "logistica",
+    chave: "id",
+    funcoes: funcoesDe("Veiculo"),
+    campos: [
+      { nome: "id", rotulo: "Código", tipo: "number", automatico: true },
+      { nome: "placa", rotulo: "Placa", tipo: "text", obrigatorio: true },
+      {
+        nome: "tipo", rotulo: "Tipo", tipo: "select", obrigatorio: true,
+        opcoes: ["Moto", "Utilitário", "VUC", "Toco", "Truck", "Carreta"],
+      },
+      {
+        nome: "capacidade_kg", rotulo: "Capacidade (kg)", tipo: "number",
+        passo: "0.01", obrigatorio: true,
+      },
+      {
+        nome: "capacidade_m3", rotulo: "Capacidade (m³)", tipo: "number",
+        passo: "0.01", obrigatorio: true,
+      },
+      {
+        nome: "id_transportadora", rotulo: "Transportadora (vazio = frota própria)",
+        tipo: "select", opcoesDe: opcoesDaTabela("transportadora", "razao_social"),
+      },
+      { ...CAMPO_SITUACAO },
     ],
   },
   // ---------- Config (módulo config) ----------

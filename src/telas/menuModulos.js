@@ -33,6 +33,14 @@ export const MENU_MODULOS = {
     { titulo: "Histórico de Compras", pagina: "/compras/historico-compras.html" },
     { titulo: "Avaliação de Fornecedor", pagina: "/compras/avaliacao-fornecedor.html" },
   ],
+  logistica: [
+    { titulo: "Depósitos", cadastro: "deposito" },
+    { titulo: "Endereços", cadastro: "endereco_estoque" },
+    { titulo: "Unidades de Medida", cadastro: "unidade_medida" },
+    { titulo: "Conversão de Unidades", cadastro: "unidade_conversao" },
+    { titulo: "Transportadoras", cadastro: "transportadora" },
+    { titulo: "Veículos", cadastro: "veiculo" },
+  ],
   rh: [
     { titulo: "Funcionário", cadastro: "funcionario" },
     { titulo: "Cargo", cadastro: "cargo" },
