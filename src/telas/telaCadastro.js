@@ -27,6 +27,22 @@ function criar(etiqueta, classe, texto = "") {
 }
 
 /**
+ * Explica, em uma frase curta, por que o combobox não carregou.
+ * @param {Error} erro Erro devolvido pelo banco.
+ * @param {string} sql Consulta das opções (para dizer qual tabela falta).
+ * @returns {string} Texto para a opção de aviso.
+ */
+function motivoSemOpcoes(erro, sql) {
+  const mensagem = erro.message ?? "";
+  if (mensagem.includes("executa_sql_autenticado")) {
+    return "Rode db/02-executa-sql-autenticado.sql no SQL Editor do Supabase";
+  }
+  const tabela = sql.match(/from\s+(\w+)/i)?.[1] ?? "";
+  if (/does not exist|não existe/i.test(mensagem)) return `Crie a tabela ${tabela} primeiro`;
+  return `Não carregou: ${mensagem}`;
+}
+
+/**
  * Preenche os combobox ligados a outra tabela (campo.opcoesDe): busca código e descrição no
  * banco e guarda, para a listagem, o texto de cada código. Sem a tabela, avisa no próprio
  * combobox e a tela segue funcionando.
@@ -44,7 +60,7 @@ async function carregarOpcoes(contexto) {
       rotulos.forEach((rotulo, codigo) => selecao.append(new Option(rotulo, codigo)));
       contexto.rotulos[campo.nome] = rotulos;
     } catch (erro) {
-      const aviso = new Option(`Não carregou: ${erro.message}`, "");
+      const aviso = new Option(motivoSemOpcoes(erro, sql), "");
       aviso.disabled = true;
       selecao.append(aviso);
     }
