@@ -4,7 +4,7 @@ dist
 .env.*
 !.env.example
 # SQL completo do professor (gabarito): nunca vai para o Git
-src/cadastros/*Professor.js
+src/professor/
 # Gabaritos SQL do professor: só no disco, nunca no Git (repositório público)
 db/*GABARITO*
 
