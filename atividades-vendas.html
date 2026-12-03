@@ -75,7 +75,7 @@
       <h3>Comando</h3>
       <ol>
         <li>Com <code>ALTER TABLE produto ADD COLUMN</code>, acrescente
-          <code>id_categoria</code> e <code>fornecedor_codigo</code>, ligando cada uma à
+          <code>id_categoria</code> e <code>id_fornecedor</code>, ligando cada uma à
           chave primária da tabela de origem com <code>REFERENCES</code>.</li>
         <li>Acrescente a coluna <code>estoque</code> (número inteiro), obrigatória, com valor
           padrão 0, que só aceite valores maiores ou iguais a zero.</li>
@@ -103,7 +103,7 @@
           <tr><th>Critério</th><th>Atende / Não atende</th></tr>
         </thead>
         <tbody>
-          <tr><td><code>id_categoria</code> e <code>fornecedor_codigo</code> foram criadas
+          <tr><td><code>id_categoria</code> e <code>id_fornecedor</code> foram criadas
             com <code>ADD COLUMN</code> e <code>REFERENCES</code> da tabela
             certa</td><td></td></tr>
           <tr><td><code>estoque</code> é inteiro, obrigatório, com padrão 0 e
@@ -324,7 +324,7 @@
       <h3>Comando</h3>
       <ol>
         <li>Crie a tabela <code>compra</code> espelhando a <code>venda</code>, com
-          <code>fornecedor_codigo</code> no lugar de <code>cliente_codigo</code> e
+          <code>id_fornecedor</code> no lugar de <code>cliente_codigo</code> e
           <code>data_compra</code> no lugar de <code>data_venda</code>, mantendo as demais
           colunas e regras.</li>
         <li>Crie a tabela <code>item_compra</code> espelhando a <code>item_venda</code>, ligada
@@ -352,7 +352,7 @@
         </thead>
         <tbody>
           <tr><td><code>compra</code> foi criada espelhando <code>venda</code>, com
-            <code>fornecedor_codigo</code> e <code>data_compra</code></td><td></td></tr>
+            <code>id_fornecedor</code> e <code>data_compra</code></td><td></td></tr>
           <tr><td><code>item_compra</code> foi criada com chave primária composta e as
             mesmas regras de <code>item_venda</code></td><td></td></tr>
           <tr><td>Cada coluna tem um comentário justificando a escolha</td><td></td></tr>
@@ -497,7 +497,7 @@ CREATE TABLE aluno(
         <tbody>
           <tr><td><code>produto</code></td><td><code>id_categoria</code></td>
             <td><code>categoria</code></td><td>1:N</td></tr>
-          <tr><td><code>produto</code></td><td><code>fornecedor_codigo</code></td>
+          <tr><td><code>produto</code></td><td><code>id_fornecedor</code></td>
             <td><code>fornecedor</code></td><td>1:N</td></tr>
           <tr><td><code>venda</code></td><td><code>cliente_codigo</code></td>
             <td><code>cliente</code></td><td>1:N</td></tr>
@@ -509,7 +509,7 @@ CREATE TABLE aluno(
             <td><code>venda</code></td><td>1:N (lado da venda)</td></tr>
           <tr><td><code>item_venda</code></td><td><code>produto_codigo</code></td>
             <td><code>produto</code></td><td>1:N (lado do produto)</td></tr>
-          <tr><td><code>compra</code></td><td><code>fornecedor_codigo</code></td>
+          <tr><td><code>compra</code></td><td><code>id_fornecedor</code></td>
             <td><code>fornecedor</code></td><td>1:N</td></tr>
           <tr><td><code>compra</code></td><td><code>usuario_codigo</code></td>
             <td><code>usuario</code></td><td>1:N</td></tr>
