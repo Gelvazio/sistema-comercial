@@ -38,9 +38,9 @@ export const MENU_MODULOS = {
     { titulo: "Comissão de Vendas" },
   ],
   financeiro: [
-    { titulo: "Contas a Pagar" },
-    { titulo: "Contas a Receber" },
-    { titulo: "Caixa" },
+    { titulo: "Contas a Pagar", pagina: "/financeiro/contas-pagar.html" },
+    { titulo: "Contas a Receber", pagina: "/financeiro/contas-receber.html" },
+    { titulo: "Caixa", pagina: "/financeiro/caixa.html" },
   ],
   relatorios: [
     { titulo: "Vendas" },

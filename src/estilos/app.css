@@ -529,38 +529,80 @@ h3 {
   background: var(--cor-primaria);
 }
 
-/* Telas de Faturamento em HTML (abertas dentro do painel) */
+/* Telas em HTML abertas dentro do painel (Faturamento e Financeiro).
+   Cabem no quadro sem rolagem: cabeçalho em grade compacta, a lista ocupa o espaço que
+   sobra (e rola por dentro só se crescer) e o rodapé traz os botões e os totais. */
+html:has(.tela-html),
+.tela-html {
+  height: 100%;
+  overflow: hidden;
+}
+
 .tela-html {
   margin: 0;
-  padding-top: var(--espaco);
-  font-family: inherit;
+  font-size: 0.9rem;
   color: var(--cor-texto);
   background: var(--cor-fundo);
 }
 
-.tela-html textarea {
-  padding: 8px 10px;
-  font: inherit;
-  color: var(--cor-texto);
-  background: var(--cor-fundo);
-  border: 1px solid var(--cor-borda);
-  border-radius: var(--raio);
-  resize: vertical;
+.tela-html .area-cadastro {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  height: 100%;
+  max-width: none;
+  padding: 8px 12px;
 }
 
-.itens,
-.totais,
-.campo--largo,
-.tela-html .mensagem {
-  grid-column: 1 / -1;
+.tela-html header h2 {
+  font-size: 1.15rem;
+}
+
+.tela-html .texto-apoio {
+  margin: 0;
+  font-size: 0.8rem;
+}
+
+.tela-html .formulario--cadastro {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+  padding: 10px 12px;
+}
+
+.campos-cabecalho {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 6px 10px;
+}
+
+.tela-html .campo {
+  gap: 2px;
+  font-size: 0.8rem;
+}
+
+.tela-html .campo input,
+.tela-html .campo select {
+  padding: 5px 8px;
+  font-size: 0.9rem;
+}
+
+.campo--largo {
+  grid-column: span 2;
 }
 
 .itens {
-  display: grid;
-  gap: 8px;
-  justify-items: start;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-height: 0;
   margin: 0;
-  padding: var(--espaco);
+  padding: 6px 10px 10px;
   border: 1px solid var(--cor-borda);
   border-radius: var(--raio);
 }
@@ -571,45 +613,79 @@ h3 {
 }
 
 .itens .area-tabela {
+  flex: 1;
   width: 100%;
+  min-height: 60px;
+  overflow-y: auto;
+}
+
+.itens .tabela th,
+.itens .tabela td {
+  padding: 4px 8px;
+}
+
+.itens .tabela thead th {
+  position: sticky;
+  top: 0;
 }
 
 .itens input {
+  box-sizing: border-box;
   width: 100%;
-  min-width: 70px;
-  padding: 6px 8px;
+  min-width: 60px;
+  padding: 4px 8px;
   font: inherit;
   color: var(--cor-texto);
   background: var(--cor-fundo);
   border: 1px solid var(--cor-borda);
   border-radius: var(--raio);
-  box-sizing: border-box;
+}
+
+.itens .botao,
+.rodape-tela .botao {
+  padding: 5px 12px;
 }
 
 .itens [data-subtotal] {
   white-space: nowrap;
 }
 
+.rodape-tela {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+
+.rodape-tela .formulario__botoes {
+  grid-column: auto;
+}
+
 .totais {
   display: flex;
   flex-wrap: wrap;
   align-items: end;
-  justify-content: flex-end;
-  gap: var(--espaco);
+  gap: 8px 16px;
 }
 
 .totais .campo {
-  width: 160px;
+  width: 120px;
 }
 
 .totais__linha {
   margin: 0;
-  padding-bottom: 8px;
+  padding-bottom: 4px;
 }
 
 .totais__linha--total {
-  font-size: 1.25rem;
+  font-size: 1.15rem;
   color: var(--cor-primaria);
+}
+
+.tela-html .mensagem {
+  padding: 4px 10px;
+  font-size: 0.8rem;
 }
 
 .tabela__acoes {
