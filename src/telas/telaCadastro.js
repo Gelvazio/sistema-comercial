@@ -383,8 +383,7 @@ function montarFiltrosFixos(config) {
  */
 export async function telaCadastro(container, nome) {
   const config = CADASTROS[nome];
-  const titulo = criar("h2", "", config.titulo);
-  container.replaceChildren(titulo);
+  container.replaceChildren();
   const caixa = criar("section", "caixa-sql");
   caixa.hidden = true;
   const contexto = { nome, config, caixa, rotulos: {}, avisos: {}, manterSql: false };
@@ -399,6 +398,6 @@ export async function telaCadastro(container, nome) {
       excluir: (linha) => excluirRegistro(contexto, linha),
     },
   });
-  container.replaceChildren(titulo, contexto.consulta.elemento, caixa);
+  container.replaceChildren(contexto.consulta.elemento, caixa);
   // A primeira listagem a própria consulta faz (criarConsulta já chama carregar).
 }

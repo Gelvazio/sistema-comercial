@@ -713,3 +713,13 @@ html:has(.tela-html),
     padding-top: 56px;
   }
 }
+
+/* O nome da tela já aparece no botão do menu selecionado: o título h2 fica só para o
+   leitor de tela (as telas HTML ainda usam o texto dele no título do modal). */
+.tela-html .area-cadastro > header h2 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
