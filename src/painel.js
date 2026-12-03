@@ -48,8 +48,26 @@ function mostrarArea(area) {
 function abrirPagina(tela) {
   const quadro = document.getElementById("quadro-pagina");
   quadro.title = tela.titulo;
-  if (quadro.getAttribute("src") !== tela.pagina) quadro.src = tela.pagina;
+  // Compara com a página aberta de fato (a data pode ter trocado a página dentro do quadro)
+  const aberta = quadro.contentWindow?.location.pathname;
+  if (aberta !== tela.pagina) quadro.src = tela.pagina;
   mostrarArea("pagina");
+}
+
+/**
+ * Quando a página do quadro troca por um link dela (a data da atividade), marca no submenu
+ * o botão da página que ficou aberta.
+ * @returns {void}
+ */
+function sincronizarSubmenuComPagina() {
+  const quadro = document.getElementById("quadro-pagina");
+  const caminho = quadro.contentWindow?.location.pathname;
+  const telas = MENU_MODULOS.atividades;
+  const indice = telas.findIndex((tela) => tela.pagina === caminho);
+  if (indice < 0) return;
+  document.querySelectorAll("#menu-cadastros .menu__item").forEach((botao) => {
+    botao.classList.toggle(CLASSE_ATIVO, botao.textContent === telas[indice].titulo);
+  });
 }
 
 /**
@@ -133,6 +151,7 @@ async function iniciar() {
   document
     .getElementById("botao-atividades")
     .addEventListener("click", () => abrirModulo("atividades"));
+  document.getElementById("quadro-pagina").addEventListener("load", sincronizarSubmenuComPagina);
   new ResizeObserver(moverIndicador).observe(document.getElementById("menu-principal"));
   await abrirModulo(MODULO_INICIAL);
 }
