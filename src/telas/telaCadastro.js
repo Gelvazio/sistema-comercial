@@ -1,10 +1,13 @@
 // Tela genérica de cadastro (CRUD): consulta (filtros + tabela), formulário em modal e a caixa
 // "SQL executado". O SQL vem das funções de src/aluno/<módulo>/<nome>.js (escritas pelos alunos);
-// aqui só se executa.
+// aqui só se executa. O campo do tipo "parametros" (lista editável) fica em campoParametros.js.
 import { caminhoArquivoAluno, carregarTela } from "../base.js";
 import { criarConsulta } from "../consulta/consulta.js";
 import { confirmar, criarModal } from "../modal.js";
 import { executarSql } from "../supabase.js";
+import {
+  TIPO_PARAMETROS, criarCampoParametros, definirParametros, lerParametros, resumoParametros,
+} from "./campoParametros.js";
 import { CADASTROS } from "./configCadastros.js";
 import { motivoSemOpcoes } from "./opcoesBanco.js";
 
@@ -110,6 +113,18 @@ function criarControle(campo) {
 }
 
 /**
+ * Cria o bloco de um campo do formulário: rótulo e controle (ou o editor de parâmetros).
+ * @param {object} campo Campo da configuração.
+ * @returns {HTMLElement} Bloco pronto para entrar no formulário.
+ */
+function criarCampo(campo) {
+  if (campo.tipo === TIPO_PARAMETROS) return criarCampoParametros(campo);
+  const rotulo = criar("label", "campo");
+  rotulo.append(criar("span", "", campo.rotulo), criarControle(campo));
+  return rotulo;
+}
+
+/**
  * Monta o formulário do cadastro, com os botões Salvar e Cancelar.
  * @param {object} config Configuração do cadastro.
  * @param {Function} aoCancelar Chamada ao clicar em Cancelar (fecha o modal).
@@ -118,13 +133,7 @@ function criarControle(campo) {
 function montarFormulario(config, aoCancelar) {
   const formulario = criar("form", "formulario formulario--cadastro");
   formulario.noValidate = false;
-  config.campos.forEach((campo) => {
-    const rotulo = criar("label", "campo");
-    rotulo.append(criar("span", "", campo.rotulo));
-    const controle = criarControle(campo);
-    rotulo.append(controle);
-    formulario.append(rotulo);
-  });
+  config.campos.forEach((campo) => formulario.append(criarCampo(campo)));
   const botoes = criar("div", "formulario__botoes");
   const salvar = criar("button", "botao botao--primario", TEXTO_SALVAR);
   salvar.type = "submit";
@@ -140,12 +149,14 @@ function montarFormulario(config, aoCancelar) {
  * Lê os valores do formulário.
  * @param {HTMLFormElement} formulario Formulário do cadastro.
  * @param {object} config Configuração do cadastro.
- * @returns {object} Objeto { campo: valor } com os textos digitados.
+ * @returns {object} Objeto { campo: valor } com os textos digitados (o campo "parametros"
+ *   vem como array de { nome, tipo, valor }).
  */
 function lerDados(formulario, config) {
   const dados = {};
   config.campos.forEach((campo) => {
-    dados[campo.nome] = formulario.elements[campo.nome].value;
+    const controle = formulario.elements[campo.nome];
+    dados[campo.nome] = campo.tipo === TIPO_PARAMETROS ? lerParametros(controle) : controle.value;
   });
   return dados;
 }
@@ -228,6 +239,10 @@ function textoErroDaCaixa(caixa) {
 function preencherFormulario(config, formulario, linha) {
   config.campos.forEach((campo) => {
     const controle = formulario.elements[campo.nome];
+    if (campo.tipo === TIPO_PARAMETROS) {
+      definirParametros(controle, linha[campo.nome]);
+      return;
+    }
     controle.value = linha[campo.nome] ?? "";
     if (campo.automatico) controle.readOnly = true;
   });
@@ -305,7 +320,9 @@ function abrirModal(contexto, linha) {
   corpo.append(formulario);
   dialogo.addEventListener("close", () => dialogo.remove(), { once: true });
   dialogo.showModal();
-  const primeiro = config.campos.find((campo) => !campo.automatico);
+  const primeiro = config.campos.find(
+    (campo) => !campo.automatico && campo.tipo !== TIPO_PARAMETROS,
+  );
   if (primeiro) formulario.elements[primeiro.nome].focus();
 }
 
@@ -348,7 +365,7 @@ async function carregarLinhas(contexto) {
 
 /**
  * Converte os campos do cadastro nas colunas da consulta (select vira texto; combobox ligado a
- * outra tabela mostra a descrição do código).
+ * outra tabela mostra a descrição do código; "parametros" mostra um resumo da lista).
  * @param {object} contexto Estado da tela.
  * @returns {object[]} Colunas { nome, rotulo, tipo, formatar }.
  */
@@ -357,6 +374,7 @@ function montarColunas(contexto) {
     const tipo = campo.tipo === "number" || campo.tipo === "date" ? campo.tipo : "text";
     const coluna = { nome: campo.nome, rotulo: campo.rotulo, tipo };
     if (campo.opcoesDe) coluna.formatar = (valor) => textoCelula(contexto, campo, valor);
+    if (campo.tipo === TIPO_PARAMETROS) coluna.formatar = resumoParametros;
     return coluna;
   });
 }

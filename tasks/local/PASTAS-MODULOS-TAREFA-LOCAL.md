@@ -24,7 +24,11 @@
   caixa, avaliacao-fornecedor, tabela-preco-fornecedor; db/08-lancamentos-GABARITO.sql (fora do Git).
 - verificacao: node --check em todos; npm run build ok (agente). Tabelas ainda não rodadas no Supabase.
 ## PASTAS-MODULOS-TAREFA-LOCAL.4 — RH e Config como cadastros; Parâmetros em jsonb
-- status: 🔄
+- status: ✅
+- entrega: 12 cadastros de RH e Empresa/Parâmetros em configCadastros.js; editor de parâmetros
+  (nome, tipo fixo/sim_nao/lista, valor) em campoParametros.js; aluno/professor em rh/ e config/;
+  db/09-rh-config-GABARITO.sql (fora do Git).
+- verificacao: node --check; vite build ok; bundle sem o SQL do professor (agente).
 ## PASTAS-MODULOS-TAREFA-LOCAL.5 — Relatórios lendo do banco
 - status: ⬜
 - depende_de: .2, .3

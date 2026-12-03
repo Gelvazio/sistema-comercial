@@ -9,5 +9,5 @@ Projeto fora do quadro do banco (`criar_tarefa_mae` → `projeto_nao_encontrado`
 | PASTAS-MODULOS-TAREFA-LOCAL.1 | Base: carregador src/aluno/<módulo> e src/professor/<módulo> | PESADO | Claude Code (Opus 5.5) · xhigh | ✅ | — | — |
 | PASTAS-MODULOS-TAREFA-LOCAL.2 | Documentos com itens (Faturamento + Compras) no banco | PESADO | Claude Code (Sonnet) · xhigh | 🔄 | Claude Code (Sonnet) · agente | .1 |
 | PASTAS-MODULOS-TAREFA-LOCAL.3 | Lançamentos (Financeiro + Compras) no banco | PESADO | Claude Code (Sonnet) · xhigh | ✅ | — | .1 |
-| PASTAS-MODULOS-TAREFA-LOCAL.4 | RH e Config como cadastros; Parâmetros em jsonb | PESADO | Claude Code (Sonnet) · xhigh | 🔄 | Claude Code (Sonnet) · agente | .1 |
+| PASTAS-MODULOS-TAREFA-LOCAL.4 | RH e Config como cadastros; Parâmetros em jsonb | PESADO | Claude Code (Sonnet) · xhigh | ✅ | — | .1 |
 | PASTAS-MODULOS-TAREFA-LOCAL.5 | Relatórios lendo do banco | PESADO | Claude Code (Sonnet) · xhigh | ⬜ | — | .2, .3 |

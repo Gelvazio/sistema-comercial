@@ -1,6 +1,6 @@
-// Telas de cada módulo do menu principal. Em "cadastros", `cadastro` é o nome usado em
-// telaCadastro (produto, cliente, usuario); `pagina` abre uma página do site dentro do painel
-// (as atividades); as telas sem nenhum dos dois ainda estão em construção.
+// Telas de cada módulo do menu principal. `cadastro` é a chave em CADASTROS (configCadastros.js)
+// aberta por telaCadastro (cadastros, rh e config); `pagina` abre uma página do site dentro do
+// painel (as atividades); as telas sem nenhum dos dois ainda estão em construção.
 
 /** Módulo aberto ao entrar no painel. */
 export const MODULO_INICIAL = "cadastros";
@@ -32,18 +32,18 @@ export const MENU_MODULOS = {
     { titulo: "Avaliação de Fornecedor", pagina: "/compras/avaliacao-fornecedor.html" },
   ],
   rh: [
-    { titulo: "Funcionário" },
-    { titulo: "Cargo" },
-    { titulo: "Folha de Pagamento" },
-    { titulo: "Setor da Empresa" },
-    { titulo: "Departamento" },
-    { titulo: "Dependente" },
-    { titulo: "Ponto / Frequência" },
-    { titulo: "Férias" },
-    { titulo: "Benefícios" },
-    { titulo: "Admissão / Demissão" },
-    { titulo: "Treinamento" },
-    { titulo: "Comissão de Vendas" },
+    { titulo: "Funcionário", cadastro: "funcionario" },
+    { titulo: "Cargo", cadastro: "cargo" },
+    { titulo: "Folha de Pagamento", cadastro: "folha_pagamento" },
+    { titulo: "Setor da Empresa", cadastro: "setor" },
+    { titulo: "Departamento", cadastro: "departamento" },
+    { titulo: "Dependente", cadastro: "dependente" },
+    { titulo: "Ponto / Frequência", cadastro: "ponto_frequencia" },
+    { titulo: "Férias", cadastro: "ferias" },
+    { titulo: "Benefícios", cadastro: "beneficio" },
+    { titulo: "Admissão / Demissão", cadastro: "admissao_demissao" },
+    { titulo: "Treinamento", cadastro: "treinamento" },
+    { titulo: "Comissão de Vendas", cadastro: "comissao_venda" },
   ],
   financeiro: [
     { titulo: "Contas a Pagar", pagina: "/financeiro/contas-pagar.html" },
@@ -64,8 +64,8 @@ export const MENU_MODULOS = {
     { titulo: "Fluxo de Caixa", pagina: "/relatorios/fluxo-caixa.html" },
   ],
   config: [
-    { titulo: "Empresa" },
-    { titulo: "Parâmetros" },
+    { titulo: "Empresa", cadastro: "empresa" },
+    { titulo: "Parâmetros", cadastro: "parametros" },
   ],
   atividades: [
     { titulo: "Cadastros e CRUD", pagina: "/atividades.html" },
