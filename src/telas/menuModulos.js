@@ -12,6 +12,7 @@ export const MENU_MODULOS = {
     { titulo: "Cliente", cadastro: "cliente" },
     { titulo: "Usuários", cadastro: "usuario" },
     { titulo: "Categoria", cadastro: "categoria" },
+    { titulo: "Fornecedor", cadastro: "fornecedor" },
   ],
   faturamento: [
     { titulo: "Pedido de Venda", pagina: "/faturamento/pedido-venda.html" },
