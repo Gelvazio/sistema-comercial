@@ -20,11 +20,13 @@ const SELETOR_ITENS_MODULO = "#menu-principal [data-modulo]";
 function moverIndicador() {
   const indicador = document.getElementById("indicador-modulo");
   const ativo = document.querySelector(`.${CLASSE_MODULO_ATIVO}`);
-  if (!indicador || !ativo) return;
+  if (!indicador) return;
+  // Atividades fica fora do menu (no lugar do nome): sem módulo ativo, o indicador some.
+  indicador.classList.toggle("menu-principal__indicador--visivel", Boolean(ativo));
+  if (!ativo) return;
   indicador.style.width = `${ativo.offsetWidth}px`;
   indicador.style.height = `${ativo.offsetHeight}px`;
   indicador.style.transform = `translate(${ativo.offsetLeft}px, ${ativo.offsetTop}px)`;
-  indicador.classList.add("menu-principal__indicador--visivel");
 }
 
 /**
@@ -95,6 +97,9 @@ async function abrirModulo(modulo) {
     botao.classList.toggle(CLASSE_MODULO_ATIVO, ativo);
     botao.toggleAttribute("aria-current", ativo);
   });
+  const botaoAtividades = document.getElementById("botao-atividades");
+  botaoAtividades.classList.toggle("logo__botao--ativo", modulo === "atividades");
+  botaoAtividades.toggleAttribute("aria-current", modulo === "atividades");
   moverIndicador();
   const telas = MENU_MODULOS[modulo] ?? [];
   const botoes = telas.map(criarBotaoTela);
@@ -125,6 +130,9 @@ async function iniciar() {
   document.querySelectorAll(SELETOR_ITENS_MODULO).forEach((botao) => {
     botao.addEventListener("click", () => abrirModulo(botao.dataset.modulo));
   });
+  document
+    .getElementById("botao-atividades")
+    .addEventListener("click", () => abrirModulo("atividades"));
   new ResizeObserver(moverIndicador).observe(document.getElementById("menu-principal"));
   await abrirModulo(MODULO_INICIAL);
 }

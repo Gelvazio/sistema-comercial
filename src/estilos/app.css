@@ -228,6 +228,28 @@ h3 {
   letter-spacing: -0.5px;
 }
 
+/* "Atividades." no lugar do nome: botão que abre o módulo de atividades */
+.logo__botao {
+  padding: 2px 6px;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-radius: var(--raio);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.logo__botao:hover,
+.logo__botao--ativo {
+  background: color-mix(in srgb, currentColor 14%, transparent);
+}
+
+.logo__botao:focus-visible {
+  outline: 2px solid var(--cor-secundaria);
+  outline-offset: 2px;
+}
+
 .logo__ponto {
   color: var(--cor-secundaria);
 }
