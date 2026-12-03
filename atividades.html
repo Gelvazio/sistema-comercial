@@ -15,6 +15,64 @@
     </header>
 
     <details class="cartao acordeao">
+      <summary class="acordeao__titulo"><h2>Atividade 0 — Criar a tabela <code>produto</code></h2></summary>
+      <p><strong>Tempo sugerido:</strong> cerca de 15 minutos.</p>
+      <p><strong>Capacidade:</strong> aplicar comandos DDL na criação de tabelas, definindo
+        chave primária, tipos de dados e restrições coerentes com o dado guardado.</p>
+
+      <h3>Contexto</h3>
+      <p>
+        Você, como aluno consultor, foi chamado para começar o banco de dados de um sistema
+        comercial. Hoje a lista de produtos fica numa planilha: o mesmo produto aparece com dois
+        códigos, há linhas sem nome e preços digitados como texto ("R$ 10,00", "dez reais").
+        O sistema precisa de uma tabela de <strong>produtos</strong> em que cada produto tenha um
+        código único, um nome obrigatório e um preço guardado como número.
+      </p>
+
+      <h3>Comando</h3>
+      <ol>
+        <li>Escreva o comando <code>CREATE TABLE produto</code> com 3 colunas:
+          <code>codigo</code>, <code>descricao</code> e <code>preco</code>.</li>
+        <li>Faça do <code>codigo</code> a chave primária, gerada pelo banco.</li>
+        <li>Guarde a <code>descricao</code> como texto de tamanho variável, com até 200 letras,
+          e torne-a obrigatória.</li>
+        <li>Guarde o <code>preco</code> como dinheiro (até 10 dígitos, 2 depois da vírgula),
+          obrigatório e com valor padrão 0.</li>
+        <li>Escreva um comentário (<code>-- ...</code>) ao lado de cada coluna justificando o
+          tipo e as regras escolhidas.</li>
+        <li>Execute o script no SQL Editor do Supabase, cadastre 3 produtos com
+          <code>INSERT</code> e liste com <code>SELECT * FROM produto;</code>.</li>
+        <li>Cadastre um produto sem informar o <code>preco</code> e confira, no
+          <code>SELECT</code>, o valor que o banco gravou.</li>
+      </ol>
+
+      <h3>Resultado esperado</h3>
+      <ul>
+        <li>O script <code>CREATE TABLE produto</code> executado sem erro.</li>
+        <li>Ao lado de cada coluna, um comentário (<code>-- ...</code>) justificando o tipo e as
+          regras escolhidas.</li>
+        <li>4 produtos listados com <code>SELECT</code>, um deles com o preço preenchido pelo
+          valor padrão.</li>
+      </ul>
+
+      <h3>Critérios de avaliação</h3>
+      <table class="tabela">
+        <thead>
+          <tr><th>Critério</th><th>Atende / Não atende</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>A tabela <code>produto</code> foi criada sem erro, com as 3 colunas</td><td></td></tr>
+          <tr><td><code>codigo</code> é chave primária gerada pelo banco (identity)</td><td></td></tr>
+          <tr><td><code>descricao</code> é <code>varchar(200)</code> e obrigatória</td><td></td></tr>
+          <tr><td><code>preco</code> é <code>decimal(10,2)</code>, obrigatório, com padrão 0</td><td></td></tr>
+          <tr><td>Cada coluna tem um comentário justificando a escolha</td><td></td></tr>
+          <tr><td>Os produtos foram inseridos e listados com <code>SELECT</code>, inclusive o
+            sem preço</td><td></td></tr>
+        </tbody>
+      </table>
+    </details>
+
+    <details class="cartao acordeao">
       <summary class="acordeao__titulo"><h2>Atividade 1 — Criar a tabela <code>cliente</code></h2></summary>
       <p><strong>Capacidade:</strong> aplicar comandos DDL na criação de tabelas, definindo
         tipos de dados e restrições coerentes com o dado guardado.</p>
