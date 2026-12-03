@@ -495,6 +495,89 @@ h3 {
   background: var(--cor-primaria);
 }
 
+/* Telas de Faturamento em HTML (abertas dentro do painel) */
+.tela-html {
+  margin: 0;
+  padding-top: var(--espaco);
+  font-family: inherit;
+  color: var(--cor-texto);
+  background: var(--cor-fundo);
+}
+
+.tela-html textarea {
+  padding: 8px 10px;
+  font: inherit;
+  color: var(--cor-texto);
+  background: var(--cor-fundo);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  resize: vertical;
+}
+
+.itens,
+.totais,
+.campo--largo,
+.tela-html .mensagem {
+  grid-column: 1 / -1;
+}
+
+.itens {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+  margin: 0;
+  padding: var(--espaco);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+}
+
+.itens legend {
+  padding: 0 6px;
+  font-weight: 700;
+}
+
+.itens .area-tabela {
+  width: 100%;
+}
+
+.itens input {
+  width: 100%;
+  min-width: 70px;
+  padding: 6px 8px;
+  font: inherit;
+  color: var(--cor-texto);
+  background: var(--cor-fundo);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  box-sizing: border-box;
+}
+
+.itens [data-subtotal] {
+  white-space: nowrap;
+}
+
+.totais {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: flex-end;
+  gap: var(--espaco);
+}
+
+.totais .campo {
+  width: 160px;
+}
+
+.totais__linha {
+  margin: 0;
+  padding-bottom: 8px;
+}
+
+.totais__linha--total {
+  font-size: 1.25rem;
+  color: var(--cor-primaria);
+}
+
 .tabela__acoes {
   display: flex;
   gap: 6px;

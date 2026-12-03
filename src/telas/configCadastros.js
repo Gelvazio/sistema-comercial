@@ -68,4 +68,40 @@ export const CADASTROS = {
       },
     ],
   },
+  categoria: {
+    titulo: "Categoria",
+    chave: "codigo",
+    funcoes: {
+      inserir: "inserirCategoria",
+      listar: "listarCategoria",
+      atualizar: "atualizarCategoria",
+      excluir: "excluirCategoria",
+    },
+    campos: [
+      { nome: "codigo", rotulo: "Código", tipo: "number", automatico: true },
+      { nome: "descricao", rotulo: "Descrição", tipo: "text", obrigatorio: true },
+    ],
+  },
+  fornecedor: {
+    titulo: "Fornecedor",
+    chave: "codigo",
+    funcoes: {
+      inserir: "inserirFornecedor",
+      listar: "listarFornecedor",
+      atualizar: "atualizarFornecedor",
+      excluir: "excluirFornecedor",
+    },
+    campos: [
+      { nome: "codigo", rotulo: "Código", tipo: "number", automatico: true },
+      { nome: "razao_social", rotulo: "Razão social", tipo: "text", obrigatorio: true },
+      { nome: "cnpj", rotulo: "CNPJ (só os 14 números)", tipo: "text", obrigatorio: true },
+      { nome: "telefone", rotulo: "Telefone", tipo: "text" },
+      { nome: "email", rotulo: "E-mail", tipo: "email" },
+      { nome: "cidade", rotulo: "Cidade", tipo: "text", obrigatorio: true },
+      {
+        nome: "estado", rotulo: "Estado", tipo: "select",
+        opcoes: SIGLAS_ESTADOS, obrigatorio: true,
+      },
+    ],
+  },
 };
