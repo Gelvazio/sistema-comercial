@@ -115,13 +115,15 @@ function textoDaOpcao(campo, valor) {
 
 /**
  * Função que escreve o valor de um campo na célula da consulta: a data sai como dd/mm/aaaa,
- * o combobox ligado ao banco mostra o texto da opção e os demais, o valor como veio.
+ * o combobox ligado ao banco e o de nota (ex.: "5 – Ótimo") mostram o texto da opção e os
+ * demais, o valor como veio.
  * @param {HTMLInputElement|HTMLSelectElement} campo Campo do formulário.
  * @returns {function(*): string} Formatador da coluna.
  */
 function formatadorDoCampo(campo) {
   if (campo.type === "date") return (valor) => dataBr(valor);
-  if (campo.dataset.tabela) return (valor) => textoDaOpcao(campo, valor);
+  const mostraTexto = campo.dataset.tabela || campo.dataset.nota !== undefined;
+  if (mostraTexto) return (valor) => textoDaOpcao(campo, valor);
   return (valor) => String(valor ?? "");
 }
 
