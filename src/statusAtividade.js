@@ -3,6 +3,9 @@
 // na tabela "atividade" do banco dele; o campo lê e grava o status nessa linha:
 //   SELECT idatividade, status FROM atividade
 //   UPDATE atividade SET status = '...' WHERE idatividade = '...'
+// O botão "Atualizar" só fica habilitado quando o ID ainda não está na tabela; ao clicar,
+// insere a atividade (descrição = título do accordion, data de entrega = DDMM do ID):
+//   INSERT INTO atividade (idatividade, descricao, dataentrega) SELECT ... WHERE NOT EXISTS (...)
 import { executarSql, supabase } from "./supabase.js";
 import { textoSql } from "./base.js";
 
@@ -30,7 +33,13 @@ const AVISOS = {
   semId: "ID não cadastrado na tabela atividade.",
   salvando: "Salvando…",
   salvo: "Salvo ✓",
+  inserindo: "Inserindo…",
+  inserida: "Atividade inserida no banco ✓",
 };
+
+/** ID no formato SC-DDMM-XX: o DDMM é a data de entrega (dia e mês, no ano atual). */
+const DATA_NO_ID = /^[A-Z]+-(\d{2})(\d{2})-/;
+const TAMANHO_DESCRICAO = 200;
 
 /**
  * Cria um elemento com classe e texto opcionais.
@@ -101,11 +110,51 @@ function criarBotaoCopiar(controle) {
 }
 
 /**
- * Monta o ID, o botão de copiar e o campo de status no título (summary) do accordion.
- * Os cliques nele não abrem nem fecham o accordion. Começa vermelho (sem vínculo).
+ * Data de entrega da atividade (aaaa-mm-dd), tirada do DDMM do ID, no ano atual.
+ * ID fora do formato SC-DDMM-XX usa a data de hoje.
+ * @param {string} id ID da atividade (ex.: "SC-0212-A0" → 02/12).
+ * @returns {string} Data no formato do campo date do banco.
+ */
+function dataEntregaDoId(id) {
+  const hoje = new Date();
+  const doisDigitos = (valor) => String(valor).padStart(2, "0");
+  const [, dia, mes] = id.match(DATA_NO_ID)
+    ?? [null, doisDigitos(hoje.getDate()), doisDigitos(hoje.getMonth() + 1)];
+  return `${hoje.getFullYear()}-${mes}-${dia}`;
+}
+
+/**
+ * Descrição da atividade: o texto do título (h2) do accordion, sem espaços repetidos.
+ * @param {HTMLDetailsElement} acordeao Accordion da atividade.
+ * @returns {string} Descrição com no máximo o tamanho da coluna.
+ */
+function descricaoDoAcordeao(acordeao) {
+  const titulo = acordeao.querySelector(":scope > summary h2") ?? acordeao.querySelector("summary");
+  return titulo.textContent.replace(/\s+/g, " ").trim().slice(0, TAMANHO_DESCRICAO);
+}
+
+/**
+ * Cria o botão "Atualizar", que insere a atividade na tabela. Começa desligado: só liga
+ * depois de confirmar no banco que o ID ainda não existe.
+ * @param {object} controle Controle da atividade.
+ * @returns {HTMLButtonElement} Botão Atualizar.
+ */
+function criarBotaoAtualizar(controle) {
+  const botao = criar("button", "status-atividade__atualizar", "Atualizar");
+  botao.type = "button";
+  botao.disabled = true;
+  botao.title = `Inserir a atividade ${controle.id} na tabela atividade`;
+  botao.addEventListener("click", () => inserirAtividade(controle));
+  return botao;
+}
+
+/**
+ * Monta o botão Atualizar, o ID, o botão de copiar e o campo de status no título (summary)
+ * do accordion. Os cliques nele não abrem nem fecham o accordion. Começa vermelho (sem
+ * vínculo).
  * @param {HTMLDetailsElement} acordeao Accordion da atividade.
  * @returns {{id: string, acordeao: HTMLDetailsElement, campo: HTMLSelectElement,
- *   aviso: HTMLElement}} Controle criado.
+ *   atualizar: HTMLButtonElement, aviso: HTMLElement}} Controle criado.
  */
 function montarControle(acordeao) {
   const id = acordeao.dataset.idAtividade;
@@ -113,9 +162,11 @@ function montarControle(acordeao) {
   const rotuloId = criar("span", "status-atividade__id", id);
   rotuloId.title = "ID da atividade: cadastre-o na coluna idatividade";
   const controle = { id, acordeao, campo: criarCampoStatus(id) };
+  controle.atualizar = criarBotaoAtualizar(controle);
   controle.aviso = criar("span", "status-atividade__aviso");
   controle.aviso.setAttribute("role", "status");
-  caixa.append(rotuloId, criarBotaoCopiar(controle), controle.campo, controle.aviso);
+  caixa.append(controle.atualizar, rotuloId, criarBotaoCopiar(controle), controle.campo,
+    controle.aviso);
   caixa.addEventListener("click", (evento) => evento.preventDefault());
   acordeao.querySelector(":scope > summary").append(caixa);
   pintar(controle, "semVinculo");
@@ -158,7 +209,38 @@ async function salvarStatus(controle) {
 }
 
 /**
- * Lê da tabela atividade o status de cada ID e preenche os campos.
+ * Insere a atividade na tabela (só se o ID ainda não existe) com o status padrão do banco
+ * (PENDENTE) e passa a mostrá-la como vinculada. Erro do banco religa o botão.
+ * @param {{id: string, acordeao: HTMLDetailsElement, campo: HTMLSelectElement,
+ *   atualizar: HTMLButtonElement, aviso: HTMLElement}} controle Controle da atividade.
+ * @returns {Promise<void>}
+ */
+async function inserirAtividade(controle) {
+  const { id, campo, atualizar } = controle;
+  atualizar.disabled = true;
+  avisar(controle, AVISOS.inserindo);
+  try {
+    const sql = `INSERT INTO atividade (idatividade, descricao, dataentrega)
+      SELECT ${textoSql(id)}, ${textoSql(descricaoDoAcordeao(controle.acordeao))},
+        ${textoSql(dataEntregaDoId(id))}::date
+      WHERE NOT EXISTS (SELECT 1 FROM atividade WHERE idatividade = ${textoSql(id)})`;
+    await executarSql(sql);
+    const linhas = (await executarSql(`SELECT status FROM atividade
+      WHERE idatividade = ${textoSql(id)}`)).dados ?? [];
+    if (!linhas.length) throw new Error(AVISOS.semId);
+    campo.value = linhas[0].status;
+    campo.dataset.salvo = campo.value;
+    pintarPeloStatus(controle);
+    avisar(controle, AVISOS.inserida);
+  } catch (erro) {
+    atualizar.disabled = false;
+    avisar(controle, erro.message, true);
+  }
+}
+
+/**
+ * Lê da tabela atividade o status de cada ID e preenche os campos. O botão Atualizar só
+ * liga nas atividades cujo ID não está na tabela.
  * @param {Array<{id: string, campo: HTMLSelectElement, aviso: HTMLElement}>} controles
  * @returns {Promise<void>}
  */
@@ -172,7 +254,10 @@ async function carregarStatus(controles) {
   }
   const statusPorId = new Map(linhas.map((linha) => [linha.idatividade, linha.status]));
   controles.forEach((controle) => {
-    if (!statusPorId.has(controle.id)) return avisar(controle, AVISOS.semId, true);
+    if (!statusPorId.has(controle.id)) {
+      controle.atualizar.disabled = false;
+      return avisar(controle, AVISOS.semId, true);
+    }
     controle.campo.value = statusPorId.get(controle.id);
     controle.campo.dataset.salvo = controle.campo.value;
     pintarPeloStatus(controle);

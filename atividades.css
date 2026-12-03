@@ -235,6 +235,28 @@ body {
   background: var(--cor-destaque);
 }
 
+/* Botão Atualizar: insere a atividade na tabela; só habilitado se o ID não está no banco */
+.status-atividade__atualizar {
+  padding: 3px 12px;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #ffffff;
+  background: var(--cor-destaque);
+  border: 1px solid var(--cor-destaque);
+  border-radius: var(--raio);
+  cursor: pointer;
+}
+
+.status-atividade__atualizar:hover:not(:disabled) {
+  filter: brightness(1.1);
+}
+
+.status-atividade__atualizar:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
 /* Fundo do accordion: vermelho = ID fora da tabela atividade; azul = ID cadastrado;
    verde = ID cadastrado e status CONCLUIDA */
 .cartao.acordeao--sem-vinculo {
