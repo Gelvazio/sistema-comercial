@@ -52,8 +52,16 @@ export const MENU_MODULOS = {
   ],
   relatorios: [
     { titulo: "Vendas" },
-    { titulo: "Estoque" },
+    { titulo: "Vendas por Vendedor" },
+    { titulo: "Vendas por Forma de Pagamento" },
+    { titulo: "Produtos Mais Vendidos" },
     { titulo: "Clientes" },
+    { titulo: "Clientes Inativos" },
+    { titulo: "Estoque" },
+    { titulo: "Estoque Mínimo" },
+    { titulo: "Compras por Fornecedor" },
+    { titulo: "Contas Vencidas" },
+    { titulo: "Fluxo de Caixa" },
   ],
   config: [
     { titulo: "Empresa" },
