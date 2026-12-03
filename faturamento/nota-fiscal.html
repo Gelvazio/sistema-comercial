@@ -10,7 +10,7 @@
     <main class="area-cadastro">
       <header>
         <h2>Nota Fiscal</h2>
-        <p class="texto-apoio">Documento fiscal da venda: emitente, destinatário, itens com NCM e CFOP e totais.</p>
+        <p class="texto-apoio">Documento fiscal da venda: emitente, destinatário, itens e totais.</p>
       </header>
       <form id="formulario" class="formulario formulario--cadastro" novalidate>
         <div class="campos-cabecalho">
@@ -20,7 +20,7 @@
             <label class="campo"><span>Pedido de venda nº</span><input type="number" name="id_pedido_venda" min="1" /></label>
             <label class="campo"><span>Cliente (destinatário)</span><select name="id_cliente" data-tabela="cliente" required><option value="">Selecione…</option></select></label>
             <label class="campo"><span>CPF/CNPJ</span><input type="text" name="documento" required placeholder="só números" inputmode="numeric" maxlength="14" pattern="[0-9]{11}|[0-9]{14}" title="11 números (CPF) ou 14 números (CNPJ)" /></label>
-            <label class="campo"><span>Natureza da operação</span><select name="natureza"><option>Venda de mercadoria</option><option>Devolução de mercadoria</option><option>Remessa</option></select></label>
+            <label class="campo campo--largo"><span>Natureza da operação</span><select name="natureza"><option>Venda de mercadoria</option><option>Devolução de mercadoria</option><option>Remessa</option></select></label>
             <label class="campo"><span>Situação</span><select name="situacao"><option>Em digitação</option><option>Emitida</option><option>Cancelada</option></select></label>
           <label class="campo campo--largo"><span>Observação</span><input type="text" name="observacao" /></label>
         </div>
@@ -29,7 +29,7 @@
           <legend>Itens</legend>
           <div class="area-tabela">
             <table class="tabela" id="itens">
-              <thead><tr><th>Produto</th><th>NCM</th><th>CFOP</th><th>Quantidade</th><th>Preço unitário</th><th>Subtotal</th><th></th></tr></thead>
+              <thead><tr><th>Produto</th><th>Quantidade</th><th>Preço unitário</th><th>Subtotal</th><th></th></tr></thead>
               <tbody></tbody>
             </table>
           </div>
@@ -53,7 +53,7 @@
     </main>
 
     <template id="modelo-item">
-      <tr><td><select name="id_produto" data-tabela="produto" required><option value="">Selecione…</option></select></td><td><input type="text" name="ncm" maxlength="8" pattern="[0-9]{8}" title="8 números" inputmode="numeric" placeholder="8 números" /></td><td><input type="text" name="cfop" maxlength="4" pattern="[0-9]{4}" title="4 números" inputmode="numeric" value="5102" /></td><td><input type="number" name="quantidade" min="1" step="1" value="1" required /></td><td><input type="number" name="preco" min="0" step="0.01" value="0" required /></td><td data-subtotal>R$ 0,00</td><td><button type="button" class="botao botao--perigo" data-remover aria-label="Remover item">✕</button></td></tr>
+      <tr><td><select name="id_produto" data-tabela="produto" required><option value="">Selecione…</option></select></td><td><input type="number" name="quantidade" min="1" step="1" value="1" required /></td><td><input type="number" name="preco" min="0" step="0.01" value="0" required /></td><td data-subtotal>R$ 0,00</td><td><button type="button" class="botao botao--perigo" data-remover aria-label="Remover item">✕</button></td></tr>
     </template>
     <script type="module" src="/src/telas/faturamento.js"></script>
   </body>

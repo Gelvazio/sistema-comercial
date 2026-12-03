@@ -10,7 +10,7 @@ import { textoSql, numeroSql } from "../../base.js";
  * A tela espera estas duas tabelas (você as cria no banco, com estes nomes e colunas):
  *  - nota_fiscal (cabeçalho): id, serie, data_emissao, id_pedido_venda, id_cliente, documento,
  *    natureza, situacao, observacao, frete, desconto e total.
- *  - item_nota_fiscal (itens): id, id_nota_fiscal, id_produto, ncm, cfop, quantidade e preco.
+ *  - item_nota_fiscal (itens): id, id_nota_fiscal, id_produto, quantidade e preco.
  * As colunas id são geradas pelo banco (identity). As colunas que começam com id_
  * (id_nota_fiscal, id_pedido_venda, id_cliente e id_produto) são chaves estrangeiras: guardam a
  * chave de um registro de outra tabela. Em item_nota_fiscal, id_nota_fiscal liga o item ao
@@ -116,7 +116,7 @@ export function excluirNotaFiscal(id) {
  * @returns {string} Texto do comando SQL de consulta.
  */
 export function listarItensNotaFiscal(id) {
-  // TODO: escreva o SELECT das colunas id_produto, ncm, cfop, quantidade e preco da tabela
+  // TODO: escreva o SELECT das colunas id_produto, quantidade e preco da tabela
   // item_nota_fiscal.
   // Dicas:
   // - Filtre pelo cabeçalho: WHERE id_nota_fiscal = numeroSql(id).
@@ -128,21 +128,19 @@ export function listarItensNotaFiscal(id) {
 /**
  * Monta UM comando que insere todos os itens da nota fiscal.
  * @param {number} id Número da nota fiscal (o cabeçalho já foi inserido).
- * @param {object[]} itens Itens digitados na tela; cada um tem id_produto, ncm, cfop, quantidade
- *   e preco.
+ * @param {object[]} itens Itens digitados na tela; cada um tem id_produto, quantidade e
+ *   preco.
  * @returns {string} Texto do comando SQL de inserção.
  */
 export function inserirItensNotaFiscal(id, itens) {
   // TODO: escreva o INSERT da tabela item_nota_fiscal com as colunas id_nota_fiscal, id_produto,
-  // ncm, cfop, quantidade e preco.
+  // quantidade e preco.
   // Dicas:
   // - É UM insert só, com um grupo de valores entre parênteses para cada item:
   //   insert into tabela (colunas) values (...), (...), (...)
   // - Monte cada grupo com itens.map((item) => `(...)`) e junte os grupos com .join(", ").
   // - O primeiro valor de cada grupo é o id do cabeçalho: numeroSql(id).
-  // - Use o auxiliar certo para cada valor do item:
-  //   texto → textoSql(...): ncm e cfop
-  //   número → numeroSql(...): id_produto, quantidade e preco
+  // - Todos os valores do item são números → numeroSql(...): id_produto, quantidade e preco.
   // - Modelo de template (tabela fictícia "exemplo"):
   //   `(${numeroSql(id)}, ${textoSql(item.nome)})`
   return "";
