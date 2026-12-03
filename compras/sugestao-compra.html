@@ -30,7 +30,7 @@
           <legend>Resultado</legend>
           <div class="area-tabela">
             <table class="tabela">
-              <thead><tr><th>Produto</th><th>Estoque atual</th><th>Estoque mínimo</th><th>Sugestão de compra</th><th>Último fornecedor</th><th>Último custo</th></tr></thead>
+              <thead><tr><th data-coluna="produto">Produto</th><th data-coluna="estoque" data-tipo="inteiro">Estoque atual</th><th data-coluna="estoque_minimo" data-tipo="inteiro">Estoque mínimo</th><th data-coluna="sugestao" data-tipo="inteiro">Sugestão de compra</th><th data-coluna="ultimo_fornecedor">Último fornecedor</th><th data-coluna="ultimo_custo" data-tipo="dinheiro">Último custo</th></tr></thead>
               <tbody></tbody>
             </table>
             <p class="texto-apoio">Escolha os filtros e clique em Gerar relatório.</p>
@@ -39,8 +39,8 @@
 
         <div class="rodape-tela">
           <div class="totais">
-            <p class="totais__linha">Produtos a repor: <strong>—</strong></p>
-            <p class="totais__linha totais__linha--total">Custo estimado: <strong>—</strong></p>
+            <p class="totais__linha">Produtos a repor: <strong data-resumo="contar">—</strong></p>
+            <p class="totais__linha totais__linha--total">Custo estimado: <strong data-resumo="soma" data-coluna="sugestao*ultimo_custo">—</strong></p>
           </div>
         </div>
       </form>

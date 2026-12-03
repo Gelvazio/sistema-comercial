@@ -29,7 +29,7 @@
           <legend>Resultado</legend>
           <div class="area-tabela">
             <table class="tabela">
-              <thead><tr><th>Cliente</th><th>Telefone</th><th>Última compra</th><th>Dias sem comprar</th><th>Total já comprado</th></tr></thead>
+              <thead><tr><th data-coluna="cliente">Cliente</th><th data-coluna="telefone">Telefone</th><th data-coluna="ultima_compra" data-tipo="data">Última compra</th><th data-coluna="dias_sem_comprar" data-tipo="inteiro">Dias sem comprar</th><th data-coluna="total_comprado" data-tipo="dinheiro">Total já comprado</th></tr></thead>
               <tbody></tbody>
             </table>
             <p class="texto-apoio">Escolha os filtros e clique em Gerar relatório.</p>
@@ -38,7 +38,7 @@
 
         <div class="rodape-tela">
           <div class="totais">
-            <p class="totais__linha totais__linha--total">Clientes inativos: <strong>—</strong></p>
+            <p class="totais__linha totais__linha--total">Clientes inativos: <strong data-resumo="contar">—</strong></p>
           </div>
         </div>
       </form>

@@ -16,8 +16,8 @@
             <label class="campo"><span>De</span><input type="date" name="data_inicio" required /></label>
             <label class="campo"><span>Até</span><input type="date" name="data_fim" required /></label>
             <label class="campo"><span>Categoria</span><select name="id_categoria" data-tabela="categoria"><option value="">Todos</option></select></label>
-            <label class="campo"><span>Ordenar por</span><select name="ordem"><option>Quantidade</option><option>Valor</option></select></label>
-            <label class="campo"><span>Mostrar</span><select name="limite"><option>10 primeiros</option><option>20 primeiros</option><option>50 primeiros</option></select></label>
+            <label class="campo"><span>Ordenar por</span><select name="ordem"><option value="quantidade">Quantidade</option><option value="valor">Valor</option></select></label>
+            <label class="campo"><span>Mostrar</span><select name="limite"><option value="10">10 primeiros</option><option value="20">20 primeiros</option><option value="50">50 primeiros</option></select></label>
         </div>
 
         <div class="rodape-tela">
@@ -33,7 +33,7 @@
           <legend>Resultado</legend>
           <div class="area-tabela">
             <table class="tabela">
-              <thead><tr><th>Posição</th><th>Produto</th><th>Categoria</th><th>Quantidade</th><th>Total vendido</th></tr></thead>
+              <thead><tr><th data-coluna="posicao">Posição</th><th data-coluna="produto">Produto</th><th data-coluna="categoria">Categoria</th><th data-coluna="quantidade" data-tipo="inteiro">Quantidade</th><th data-coluna="total_vendido" data-tipo="dinheiro">Total vendido</th></tr></thead>
               <tbody></tbody>
             </table>
             <p class="texto-apoio">Escolha os filtros e clique em Gerar relatório.</p>
@@ -42,8 +42,8 @@
 
         <div class="rodape-tela">
           <div class="totais">
-            <p class="totais__linha">Produtos: <strong>—</strong></p>
-            <p class="totais__linha totais__linha--total">Total vendido: <strong>—</strong></p>
+            <p class="totais__linha">Produtos: <strong data-resumo="contar">—</strong></p>
+            <p class="totais__linha totais__linha--total">Total vendido: <strong data-resumo="soma" data-coluna="total_vendido">—</strong></p>
           </div>
         </div>
       </form>

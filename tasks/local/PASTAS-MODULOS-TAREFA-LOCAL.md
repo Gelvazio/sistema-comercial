@@ -7,7 +7,7 @@
 - nivel: PESADO
 - modelo: Claude Code (Opus 5.5) líder; agentes Sonnet xhigh
 - effort: xhigh
-- status: 🔄
+- status: ✅
 - descricao: src/aluno/<módulo>/<tela>.js (funções SQL com TODO) e src/professor/<módulo>/<tela>.js
   (SQL pronto, ignorado pelo Git) para cadastros, faturamento, compras, rh, financeiro, relatorios
   e config; telas ligadas ao banco; tabelas em db/*GABARITO*.sql. Config: tabela parametros
@@ -33,5 +33,11 @@
   db/09-rh-config-GABARITO.sql (fora do Git).
 - verificacao: node --check; vite build ok; bundle sem o SQL do professor (agente).
 ## PASTAS-MODULOS-TAREFA-LOCAL.5 — Relatórios lendo do banco
-- status: 🔄
+- status: ✅
 - depende_de: .2, .3
+- entrega: relatorio.js executa o SELECT de relatorio<Tela>(filtros) e preenche tabela e resumo
+  por data-coluna/data-tipo/data-resumo; 13 telas (11 relatórios + histórico e sugestão de
+  compra) com aluno/professor; db/10-relatorios-GABARITO.sql (estoque_minimo, fora do Git).
+- verificacao: node --check em 31 arquivos e vite build ok, sem gabarito no bundle (agente
+  Haiku); colunas, filtros e funções conferidos nas 13 telas (agente Sonnet). Tabelas ainda não
+  rodadas no Supabase.

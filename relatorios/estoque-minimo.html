@@ -30,7 +30,7 @@
           <legend>Resultado</legend>
           <div class="area-tabela">
             <table class="tabela">
-              <thead><tr><th>Produto</th><th>Estoque atual</th><th>Estoque mínimo</th><th>Falta</th><th>Fornecedor</th></tr></thead>
+              <thead><tr><th data-coluna="produto">Produto</th><th data-coluna="estoque" data-tipo="inteiro">Estoque atual</th><th data-coluna="estoque_minimo" data-tipo="inteiro">Estoque mínimo</th><th data-coluna="falta" data-tipo="inteiro">Falta</th><th data-coluna="fornecedor">Fornecedor</th></tr></thead>
               <tbody></tbody>
             </table>
             <p class="texto-apoio">Escolha os filtros e clique em Gerar relatório.</p>
@@ -39,7 +39,7 @@
 
         <div class="rodape-tela">
           <div class="totais">
-            <p class="totais__linha totais__linha--total">Produtos abaixo do mínimo: <strong>—</strong></p>
+            <p class="totais__linha totais__linha--total">Produtos abaixo do mínimo: <strong data-resumo="contar">—</strong></p>
           </div>
         </div>
       </form>

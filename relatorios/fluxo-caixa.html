@@ -15,7 +15,7 @@
         <div class="campos-cabecalho">
             <label class="campo"><span>De</span><input type="date" name="data_inicio" required /></label>
             <label class="campo"><span>Até</span><input type="date" name="data_fim" required /></label>
-            <label class="campo"><span>Agrupar por</span><select name="agrupar"><option>Dia</option><option>Mês</option></select></label>
+            <label class="campo"><span>Agrupar por</span><select name="agrupar"><option value="dia">Dia</option><option value="mes">Mês</option></select></label>
         </div>
 
         <div class="rodape-tela">
@@ -31,7 +31,7 @@
           <legend>Resultado</legend>
           <div class="area-tabela">
             <table class="tabela">
-              <thead><tr><th>Período</th><th>Entradas</th><th>Saídas</th><th>Saldo do período</th><th>Saldo acumulado</th></tr></thead>
+              <thead><tr><th data-coluna="periodo">Período</th><th data-coluna="entradas" data-tipo="dinheiro">Entradas</th><th data-coluna="saidas" data-tipo="dinheiro">Saídas</th><th data-coluna="saldo_periodo" data-tipo="dinheiro">Saldo do período</th><th data-coluna="saldo_acumulado" data-tipo="dinheiro">Saldo acumulado</th></tr></thead>
               <tbody></tbody>
             </table>
             <p class="texto-apoio">Escolha os filtros e clique em Gerar relatório.</p>
@@ -40,9 +40,9 @@
 
         <div class="rodape-tela">
           <div class="totais">
-            <p class="totais__linha">Entradas: <strong>—</strong></p>
-            <p class="totais__linha">Saídas: <strong>—</strong></p>
-            <p class="totais__linha totais__linha--total">Saldo: <strong>—</strong></p>
+            <p class="totais__linha">Entradas: <strong data-resumo="soma" data-coluna="entradas">—</strong></p>
+            <p class="totais__linha">Saídas: <strong data-resumo="soma" data-coluna="saidas">—</strong></p>
+            <p class="totais__linha totais__linha--total">Saldo: <strong data-resumo="soma" data-coluna="saldo_periodo">—</strong></p>
           </div>
         </div>
       </form>

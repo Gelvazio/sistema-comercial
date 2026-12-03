@@ -30,7 +30,7 @@
           <legend>Resultado</legend>
           <div class="area-tabela">
             <table class="tabela">
-              <thead><tr><th>Produto</th><th>Categoria</th><th>Estoque</th><th>Custo unitário</th><th>Valor em estoque</th></tr></thead>
+              <thead><tr><th data-coluna="produto">Produto</th><th data-coluna="categoria">Categoria</th><th data-coluna="estoque" data-tipo="inteiro">Estoque</th><th data-coluna="custo_unitario" data-tipo="dinheiro">Custo unitário</th><th data-coluna="valor_estoque" data-tipo="dinheiro">Valor em estoque</th></tr></thead>
               <tbody></tbody>
             </table>
             <p class="texto-apoio">Escolha os filtros e clique em Gerar relatório.</p>
@@ -39,8 +39,8 @@
 
         <div class="rodape-tela">
           <div class="totais">
-            <p class="totais__linha">Produtos: <strong>—</strong></p>
-            <p class="totais__linha totais__linha--total">Valor em estoque: <strong>—</strong></p>
+            <p class="totais__linha">Produtos: <strong data-resumo="contar">—</strong></p>
+            <p class="totais__linha totais__linha--total">Valor em estoque: <strong data-resumo="soma" data-coluna="valor_estoque">—</strong></p>
           </div>
         </div>
       </form>

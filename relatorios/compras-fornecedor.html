@@ -30,7 +30,7 @@
           <legend>Resultado</legend>
           <div class="area-tabela">
             <table class="tabela">
-              <thead><tr><th>Fornecedor</th><th>Compras</th><th>Itens</th><th>Total comprado</th><th>% do total</th></tr></thead>
+              <thead><tr><th data-coluna="fornecedor">Fornecedor</th><th data-coluna="compras" data-tipo="inteiro">Compras</th><th data-coluna="itens" data-tipo="inteiro">Itens</th><th data-coluna="total_comprado" data-tipo="dinheiro">Total comprado</th><th data-coluna="percentual" data-tipo="percentual">% do total</th></tr></thead>
               <tbody></tbody>
             </table>
             <p class="texto-apoio">Escolha os filtros e clique em Gerar relatório.</p>
@@ -39,8 +39,8 @@
 
         <div class="rodape-tela">
           <div class="totais">
-            <p class="totais__linha">Fornecedores: <strong>—</strong></p>
-            <p class="totais__linha totais__linha--total">Total comprado: <strong>—</strong></p>
+            <p class="totais__linha">Fornecedores: <strong data-resumo="contar">—</strong></p>
+            <p class="totais__linha totais__linha--total">Total comprado: <strong data-resumo="soma" data-coluna="total_comprado">—</strong></p>
           </div>
         </div>
       </form>

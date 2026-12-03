@@ -30,7 +30,7 @@
           <legend>Resultado</legend>
           <div class="area-tabela">
             <table class="tabela">
-              <thead><tr><th>Forma de pagamento</th><th>Vendas</th><th>Total</th><th>% do total</th></tr></thead>
+              <thead><tr><th data-coluna="forma_pagamento">Forma de pagamento</th><th data-coluna="vendas" data-tipo="inteiro">Vendas</th><th data-coluna="total" data-tipo="dinheiro">Total</th><th data-coluna="percentual" data-tipo="percentual">% do total</th></tr></thead>
               <tbody></tbody>
             </table>
             <p class="texto-apoio">Escolha os filtros e clique em Gerar relatório.</p>
@@ -39,8 +39,8 @@
 
         <div class="rodape-tela">
           <div class="totais">
-            <p class="totais__linha">Formas usadas: <strong>—</strong></p>
-            <p class="totais__linha totais__linha--total">Total vendido: <strong>—</strong></p>
+            <p class="totais__linha">Formas usadas: <strong data-resumo="contar">—</strong></p>
+            <p class="totais__linha totais__linha--total">Total vendido: <strong data-resumo="soma" data-coluna="total">—</strong></p>
           </div>
         </div>
       </form>
