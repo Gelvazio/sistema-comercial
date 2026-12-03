@@ -143,6 +143,39 @@ export const CADASTROS = {
       },
     ],
   },
+  // ---------- Compras (módulo compras) ----------
+  comprador: {
+    titulo: "Comprador",
+    modulo: "compras",
+    chave: "id",
+    funcoes: funcoesDe("Comprador"),
+    campos: [
+      { nome: "id", rotulo: "Código", tipo: "number", automatico: true },
+      { nome: "nome", rotulo: "Nome", tipo: "text", obrigatorio: true },
+      { nome: "email", rotulo: "E-mail", tipo: "email" },
+      { nome: "telefone", rotulo: "Telefone", tipo: "text" },
+      {
+        nome: "situacao", rotulo: "Situação", tipo: "select",
+        opcoes: ["Ativo", "Inativo"], obrigatorio: true,
+      },
+    ],
+  },
+  conferente: {
+    titulo: "Conferente",
+    modulo: "compras",
+    chave: "id",
+    funcoes: funcoesDe("Conferente"),
+    campos: [
+      { nome: "id", rotulo: "Código", tipo: "number", automatico: true },
+      { nome: "nome", rotulo: "Nome", tipo: "text", obrigatorio: true },
+      { nome: "email", rotulo: "E-mail", tipo: "email" },
+      { nome: "telefone", rotulo: "Telefone", tipo: "text" },
+      {
+        nome: "situacao", rotulo: "Situação", tipo: "select",
+        opcoes: ["Ativo", "Inativo"], obrigatorio: true,
+      },
+    ],
+  },
   // ---------- RH (módulo rh) ----------
   setor: {
     titulo: "Setor da Empresa",

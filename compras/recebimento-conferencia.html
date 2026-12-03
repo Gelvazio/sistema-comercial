@@ -16,9 +16,9 @@
         <div class="campos-cabecalho">
             <label class="campo"><span>Número</span><input type="number" name="numero" readonly placeholder="gerado pelo banco" /></label>
             <label class="campo"><span>Data do recebimento</span><input type="date" name="data" required /></label>
-            <label class="campo"><span>Pedido de compra nº</span><input type="number" name="id_pedido_compra" min="1" required /></label>
+            <label class="campo"><span>Pedido de compra nº</span><select name="id_pedido_compra" data-tabela="pedido_compra" required><option value="">Selecione…</option></select></label>
             <label class="campo"><span>Fornecedor</span><select name="id_fornecedor" data-tabela="fornecedor" required><option value="">Selecione…</option></select></label>
-            <label class="campo"><span>Conferente</span><input type="text" name="conferente" /></label>
+            <label class="campo"><span>Conferente</span><select name="id_conferente" data-tabela="conferente"><option value="">Selecione…</option></select></label>
             <label class="campo"><span>Situação</span><select name="situacao"><option>Conferido</option><option>Com divergência</option></select></label>
             <label class="campo campo--largo"><span>Observação</span><input type="text" name="observacao" /></label>
         </div>

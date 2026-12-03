@@ -8,13 +8,13 @@ import { textoSql, numeroSql } from "../../base.js";
  * vez. Escreva o SQL de cada função no lugar do TODO e troque o `return "";` pelo seu comando.
  *
  * A tela espera estas duas tabelas (você as cria no banco, com estes nomes e colunas):
- *  - pedido_compra (cabeçalho): id, data_compra, id_fornecedor, comprador, forma_pagamento,
- *    previsao, situacao, observacao, frete, desconto e total.
+ *  - pedido_compra (cabeçalho): id, data_compra, id_fornecedor, id_comprador,
+ *    forma_pagamento, previsao, situacao, observacao, frete, desconto e total.
  *  - item_pedido_compra (itens): id, id_pedido_compra, id_produto, quantidade e preco.
  * As colunas id são geradas pelo banco (identity). As colunas que começam com id_
- * (id_pedido_compra, id_fornecedor e id_produto) são chaves estrangeiras: guardam a chave de um
- * registro de outra tabela. Em item_pedido_compra, id_pedido_compra liga o item ao cabeçalho, com
- * on delete cascade (apagou o cabeçalho, apagou os itens).
+ * (id_pedido_compra, id_fornecedor, id_comprador e id_produto) são chaves estrangeiras: guardam a
+ * chave de um registro de outra tabela. Em item_pedido_compra, id_pedido_compra liga o item ao
+ * cabeçalho, com on delete cascade (apagou o cabeçalho, apagou os itens).
  *
  * Como a tela salva (um comando por vez, nesta ordem):
  *  - Incluir: inserirPedidoCompra → ultimoNumeroPedidoCompra → inserirItensPedidoCompra.
@@ -27,20 +27,20 @@ import { textoSql, numeroSql } from "../../base.js";
 
 /**
  * Monta o comando que insere o cabeçalho do pedido de compra.
- * @param {object} dados Cabeçalho digitado na tela: data_compra, id_fornecedor, comprador,
- *   forma_pagamento, previsao, situacao, observacao, frete, desconto e total (o total já vem
- *   calculado pela tela).
+ * @param {object} dados Cabeçalho digitado na tela: data_compra, id_fornecedor,
+ *   id_comprador, forma_pagamento, previsao, situacao, observacao, frete, desconto e total (o
+ *   total já vem calculado pela tela).
  * @returns {string} Texto do comando SQL de inserção.
  */
 export function inserirPedidoCompra(dados) {
   // TODO: escreva o INSERT da tabela pedido_compra com as colunas data_compra, id_fornecedor,
-  // comprador, forma_pagamento, previsao, situacao, observacao, frete, desconto e total.
+  // id_comprador, forma_pagamento, previsao, situacao, observacao, frete, desconto e total.
   // Dicas:
   // - NÃO coloque a coluna id: ela é gerada pelo banco (identity).
   // - Use o auxiliar certo para cada valor:
-  //   texto → textoSql(...): data_compra, comprador, forma_pagamento, previsao, situacao e
-  //     observacao
-  //   número → numeroSql(...): id_fornecedor, frete, desconto e total
+  //   texto → textoSql(...): data_compra, forma_pagamento, previsao, situacao e observacao
+  //   número → numeroSql(...): id_fornecedor, id_comprador (opcional: vazio vira null), frete,
+  //     desconto e total
   // - frete e desconto: a coluna é NOT NULL com padrão 0, mas campo vazio vira null em numeroSql.
   //   Use numeroSql(...) ?? 0 para trocar o null por 0.
   // - Campo de data chega como texto 'aaaa-mm-dd'; o banco converte para date.
@@ -55,9 +55,9 @@ export function inserirPedidoCompra(dados) {
  * @returns {string} Texto do comando SQL de consulta.
  */
 export function listarPedidoCompra() {
-  // TODO: escreva o SELECT das colunas id, data_compra, id_fornecedor, comprador,
-  // forma_pagamento, previsao, situacao, observacao, frete, desconto e total da tabela
-  // pedido_compra.
+  // TODO: escreva o SELECT das colunas id, data_compra, id_fornecedor,
+  // id_comprador, forma_pagamento, previsao, situacao, observacao, frete, desconto e total da
+  // tabela pedido_compra.
   // Dicas:
   // - A tela usa o NOME das colunas: não troque por apelido (alias).
   // - Coloque um ORDER BY pela chave (id) para a lista sair ordenada.
@@ -78,7 +78,7 @@ export function ultimoNumeroPedidoCompra() {
 
 /**
  * Monta o comando que altera o cabeçalho do pedido de compra.
- * @param {object} dados Cabeçalho digitado na tela: id, data_compra, id_fornecedor, comprador,
+ * @param {object} dados Cabeçalho digitado na tela: id, data_compra, id_fornecedor, id_comprador,
  *   forma_pagamento, previsao, situacao, observacao, frete, desconto e total.
  * @returns {string} Texto do comando SQL de alteração.
  */
@@ -88,9 +88,9 @@ export function atualizarPedidoCompra(dados) {
   // - Não esqueça do WHERE pela chave id: sem ele, todos os registros mudam.
   // - O id vem em dados.id → numeroSql(dados.id).
   // - Use o auxiliar certo para cada valor:
-  //   texto → textoSql(...): data_compra, comprador, forma_pagamento, previsao, situacao e
-  //     observacao
-  //   número → numeroSql(...): id_fornecedor, frete, desconto e total
+  //   texto → textoSql(...): data_compra, forma_pagamento, previsao, situacao e observacao
+  //   número → numeroSql(...): id_fornecedor, id_comprador (opcional: vazio vira null), frete,
+  //     desconto e total
   // - frete e desconto: a coluna é NOT NULL com padrão 0, mas campo vazio vira null em numeroSql.
   //   Use numeroSql(...) ?? 0 para trocar o null por 0.
   // - Modelo de template (tabela fictícia "exemplo"):

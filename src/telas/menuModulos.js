@@ -24,6 +24,8 @@ export const MENU_MODULOS = {
     { titulo: "Cotação de Preços", pagina: "/compras/cotacao-precos.html" },
     { titulo: "Pedido de Compra", pagina: "/compras/pedido-compra.html" },
     { titulo: "Recebimento / Conferência", pagina: "/compras/recebimento-conferencia.html" },
+    { titulo: "Compradores", cadastro: "comprador" },
+    { titulo: "Conferentes", cadastro: "conferente" },
     { titulo: "Entrada de Mercadoria", pagina: "/compras/entrada-mercadoria.html" },
     { titulo: "Devolução ao Fornecedor", pagina: "/compras/devolucao-fornecedor.html" },
     { titulo: "Tabela de Preço do Fornecedor", pagina: "/compras/tabela-preco-fornecedor.html" },

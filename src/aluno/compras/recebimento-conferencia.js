@@ -8,12 +8,13 @@ import { textoSql, numeroSql } from "../../base.js";
  * vez. Escreva o SQL de cada função no lugar do TODO e troque o `return "";` pelo seu comando.
  *
  * A tela espera estas duas tabelas (você as cria no banco, com estes nomes e colunas):
- *  - recebimento_conferencia (cabeçalho): id, data, id_pedido_compra, id_fornecedor, conferente,
- *    situacao, observacao e total.
+ *  - recebimento_conferencia (cabeçalho): id, data, id_pedido_compra, id_fornecedor,
+ *    id_conferente, situacao, observacao e total.
  *  - item_recebimento_conferencia (itens): id, id_recebimento_conferencia, id_produto,
  *    qtd_pedida, quantidade, avariada e preco.
  * As colunas id são geradas pelo banco (identity). As colunas que começam com id_
- * (id_recebimento_conferencia, id_pedido_compra, id_fornecedor e id_produto) são chaves
+ * (id_recebimento_conferencia, id_pedido_compra, id_fornecedor, id_conferente e id_produto) são
+ * chaves
  * estrangeiras: guardam a chave de um registro de outra tabela. Em item_recebimento_conferencia,
  * id_recebimento_conferencia liga o item ao cabeçalho, com on delete cascade (apagou o cabeçalho,
  * apagou os itens).
@@ -32,17 +33,18 @@ import { textoSql, numeroSql } from "../../base.js";
 /**
  * Monta o comando que insere o cabeçalho do recebimento/conferência.
  * @param {object} dados Cabeçalho digitado na tela: data, id_pedido_compra, id_fornecedor,
- *   conferente, situacao, observacao e total (o total já vem calculado pela tela).
+ *   id_conferente, situacao, observacao e total (o total já vem calculado pela tela).
  * @returns {string} Texto do comando SQL de inserção.
  */
 export function inserirRecebimentoConferencia(dados) {
   // TODO: escreva o INSERT da tabela recebimento_conferencia com as colunas data,
-  // id_pedido_compra, id_fornecedor, conferente, situacao, observacao e total.
+  // id_pedido_compra, id_fornecedor, id_conferente, situacao, observacao e total.
   // Dicas:
   // - NÃO coloque a coluna id: ela é gerada pelo banco (identity).
   // - Use o auxiliar certo para cada valor:
-  //   texto → textoSql(...): data, conferente, situacao e observacao
-  //   número → numeroSql(...): id_pedido_compra, id_fornecedor e total
+  //   texto → textoSql(...): data, situacao e observacao
+  //   número → numeroSql(...): id_pedido_compra, id_fornecedor, id_conferente (opcional: vazio
+  //     vira null) e total
   // - Campo de data chega como texto 'aaaa-mm-dd'; o banco converte para date.
   // - Campo vazio vira null (o banco recusa se a coluna for NOT NULL).
   // - Modelo de template (tabela fictícia "exemplo"):
@@ -55,7 +57,7 @@ export function inserirRecebimentoConferencia(dados) {
  * @returns {string} Texto do comando SQL de consulta.
  */
 export function listarRecebimentoConferencia() {
-  // TODO: escreva o SELECT das colunas id, data, id_pedido_compra, id_fornecedor, conferente,
+  // TODO: escreva o SELECT das colunas id, data, id_pedido_compra, id_fornecedor, id_conferente,
   // situacao, observacao e total da tabela recebimento_conferencia.
   // Dicas:
   // - A tela usa o NOME das colunas: não troque por apelido (alias).
@@ -78,7 +80,7 @@ export function ultimoNumeroRecebimentoConferencia() {
 /**
  * Monta o comando que altera o cabeçalho do recebimento/conferência.
  * @param {object} dados Cabeçalho digitado na tela: id, data, id_pedido_compra, id_fornecedor,
- *   conferente, situacao, observacao e total.
+ *   id_conferente, situacao, observacao e total.
  * @returns {string} Texto do comando SQL de alteração.
  */
 export function atualizarRecebimentoConferencia(dados) {
@@ -88,8 +90,9 @@ export function atualizarRecebimentoConferencia(dados) {
   // - Não esqueça do WHERE pela chave id: sem ele, todos os registros mudam.
   // - O id vem em dados.id → numeroSql(dados.id).
   // - Use o auxiliar certo para cada valor:
-  //   texto → textoSql(...): data, conferente, situacao e observacao
-  //   número → numeroSql(...): id_pedido_compra, id_fornecedor e total
+  //   texto → textoSql(...): data, situacao e observacao
+  //   número → numeroSql(...): id_pedido_compra, id_fornecedor, id_conferente (opcional: vazio
+  //     vira null) e total
   // - Modelo de template (tabela fictícia "exemplo"):
   //   `update exemplo set campo = ${textoSql(dados.nome)} where id = ${numeroSql(dados.id)}`
   return "";
