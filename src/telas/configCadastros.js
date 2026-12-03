@@ -12,7 +12,9 @@ const PERFIS_USUARIO = ["admin", "vendedor"];
  * - nome: coluna da tabela; rotulo: texto da tela; tipo: "text", "number", "email" ou "select"
  * - obrigatorio: a tela exige o preenchimento
  * - automatico: o banco gera o valor (vazio ao inserir, bloqueado ao editar)
- * - opcoes: lista do "select"; passo: passo do input numérico
+ * - opcoes: lista fixa do "select"; passo: passo do input numérico
+ * - opcoesDe: "select" ligado a outra tabela: { sql, valor, texto } (o valor gravado é o
+ *   código; a tela mostra o texto, inclusive na listagem)
  */
 export const CADASTROS = {
   produto: {
@@ -28,6 +30,14 @@ export const CADASTROS = {
       { nome: "codigo", rotulo: "Código", tipo: "number", automatico: true },
       { nome: "descricao", rotulo: "Descrição", tipo: "text", obrigatorio: true },
       { nome: "preco", rotulo: "Preço", tipo: "number", passo: "0.01", obrigatorio: true },
+      {
+        nome: "id_categoria", rotulo: "Categoria", tipo: "select",
+        opcoesDe: {
+          sql: "select codigo, descricao from categoria order by descricao",
+          valor: "codigo",
+          texto: "descricao",
+        },
+      },
     ],
   },
   cliente: {

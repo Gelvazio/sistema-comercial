@@ -7,7 +7,8 @@ import "../estilos/app.css";
 
 const SITUACOES_QUITADAS = ["Paga", "Recebida"];
 const SITUACAO_CANCELADA = "Cancelada";
-const AVISO_SEM_BANCO = "Lançado só na tela: o salvamento no banco entra numa próxima atividade.";
+const AVISO_SEM_BANCO =
+  "Lançado só na tela: o salvamento no banco entra numa próxima atividade.";
 
 /**
  * Converte o texto de um valor em número (vazio ou inválido vira 0; aceita vírgula).

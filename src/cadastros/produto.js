@@ -7,21 +7,26 @@ import { textoSql, numeroSql } from "../base.js";
  * ela envia o texto devolvido ao Supabase pela função executa_sql_autenticado.
  * Escreva o SQL de cada função no lugar do TODO e troque o `return "";` pelo seu comando.
  *
+ * A coluna id_categoria liga o produto à tabela categoria (db/06-produto-categoria.sql); na
+ * tela ela é o combobox "Categoria" e chega em dados.id_categoria como o código (ou vazio).
+ *
  * Valores sempre pelos auxiliares de base.js (textoSql para texto, numeroSql para número):
  * eles escapam as aspas e evitam SQL injection. Nunca concatene o valor direto no SQL.
  */
 
 /**
  * Monta o comando que insere um produto novo.
- * @param {{codigo: number, descricao: string, preco: number}} dados Campos do produto.
+ * @param {{codigo: number, descricao: string, preco: number, id_categoria: number}} dados
+ *   Campos do produto.
  * @returns {string} Texto do comando SQL de inserção.
  */
 export function inserirProduto(dados) {
-  // TODO: escreva o INSERT da tabela produto com as colunas descricao e preco.
+  // TODO: escreva o INSERT da tabela produto com as colunas descricao, preco e id_categoria.
   // Dicas:
   // - NÃO coloque a coluna codigo: ela é gerada pelo banco (identity) e o
   //   PostgreSQL recusa valor nela.
-  // - Use textoSql(dados.descricao) para o texto e numeroSql(dados.preco) para o número.
+  // - Use textoSql(dados.descricao) para o texto e numeroSql para os números (preco e
+  //   id_categoria). Categoria vazia vira null: o produto fica sem categoria.
   // - Modelo de template (tabela fictícia "exemplo", só para mostrar a sintaxe):
   //   `insert into exemplo (campo) values (${textoSql(dados.nome)})`
   return "";
@@ -45,10 +50,10 @@ export function listarProduto() {
  * @returns {string} Texto do comando SQL de alteração.
  */
 export function atualizarProduto(dados) {
-  // TODO: escreva o UPDATE da tabela produto, alterando descricao e preco.
+  // TODO: escreva o UPDATE da tabela produto, alterando descricao, preco e id_categoria.
   // Dicas:
   // - Não esqueça do WHERE pela chave codigo: sem ele, todos os produtos mudam.
-  // - Use textoSql para a descricao e numeroSql para o preco e para o codigo.
+  // - Use textoSql para a descricao e numeroSql para o preco, o id_categoria e o codigo.
   // - Modelo de template (tabela fictícia "exemplo"):
   //   `update exemplo set campo = ${textoSql(dados.nome)} where id = ${numeroSql(dados.id)}`
   return "";

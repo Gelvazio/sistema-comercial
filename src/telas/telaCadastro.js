@@ -27,6 +27,43 @@ function criar(etiqueta, classe, texto = "") {
 }
 
 /**
+ * Preenche os combobox ligados a outra tabela (campo.opcoesDe): busca código e descrição no
+ * banco e guarda, para a listagem, o texto de cada código. Sem a tabela, avisa no próprio
+ * combobox e a tela segue funcionando.
+ * @param {object} contexto Estado da tela ({ config, formulario, rotulos }).
+ * @returns {Promise<void>}
+ */
+async function carregarOpcoes(contexto) {
+  const campos = contexto.config.campos.filter((campo) => campo.opcoesDe);
+  await Promise.all(campos.map(async (campo) => {
+    const { sql, valor, texto } = campo.opcoesDe;
+    const selecao = contexto.formulario.elements[campo.nome];
+    try {
+      const linhas = (await executarSql(sql)).dados ?? [];
+      const rotulos = new Map(linhas.map((linha) => [String(linha[valor]), linha[texto]]));
+      rotulos.forEach((rotulo, codigo) => selecao.append(new Option(rotulo, codigo)));
+      contexto.rotulos[campo.nome] = rotulos;
+    } catch (erro) {
+      const aviso = new Option(`Não carregou: ${erro.message}`, "");
+      aviso.disabled = true;
+      selecao.append(aviso);
+    }
+  }));
+}
+
+/**
+ * Texto da célula na listagem: para combobox ligado a outra tabela, a descrição do código.
+ * @param {object} contexto Estado da tela.
+ * @param {object} campo Campo da configuração.
+ * @param {*} valor Valor vindo do banco.
+ * @returns {string} Texto para a célula.
+ */
+function textoCelula(contexto, campo, valor) {
+  const texto = String(valor ?? "");
+  return contexto.rotulos[campo.nome]?.get(texto) ?? texto;
+}
+
+/**
  * Cria o controle (input ou select) de um campo.
  * @param {object} campo Campo da configuração.
  * @returns {HTMLElement} Controle pronto.
@@ -35,7 +72,7 @@ function criarControle(campo) {
   if (campo.tipo === "select") {
     const selecao = criar("select", "");
     selecao.append(new Option("", ""));
-    campo.opcoes.forEach((opcao) => selecao.append(new Option(opcao, opcao)));
+    (campo.opcoes ?? []).forEach((opcao) => selecao.append(new Option(opcao, opcao)));
     selecao.name = campo.nome;
     selecao.required = Boolean(campo.obrigatorio);
     return selecao;
@@ -175,7 +212,7 @@ function montarTabela(contexto, linhas) {
 function montarLinha(contexto, linha) {
   const tr = criar("tr", "");
   contexto.config.campos.forEach((campo) => {
-    tr.append(criar("td", "", String(linha[campo.nome] ?? "")));
+    tr.append(criar("td", "", textoCelula(contexto, campo, linha[campo.nome])));
   });
   const acoes = criar("td", "tabela__acoes");
   const editar = criar("button", "botao", "Editar");
@@ -263,7 +300,7 @@ async function excluirRegistro(contexto, linha) {
 /**
  * Monta a tela do cadastro dentro do container e carrega a lista.
  * @param {HTMLElement} container Área do painel.
- * @param {string} nome "produto", "cliente" ou "usuario".
+ * @param {string} nome Chave do cadastro em CADASTROS (produto, cliente, categoria...).
  * @returns {Promise<void>}
  */
 export async function telaCadastro(container, nome) {
@@ -272,7 +309,7 @@ export async function telaCadastro(container, nome) {
   const caixa = criar("section", "caixa-sql");
   caixa.hidden = true;
   const areaTabela = criar("div", "area-tabela");
-  const contexto = { nome, config, formulario, caixa, areaTabela, editando: false };
+  const contexto = { nome, config, formulario, caixa, areaTabela, editando: false, rotulos: {} };
   formulario.addEventListener("submit", (evento) => {
     evento.preventDefault();
     salvar(contexto);
@@ -281,5 +318,6 @@ export async function telaCadastro(container, nome) {
     reiniciarFormulario(contexto);
   });
   container.replaceChildren(criar("h2", "", config.titulo), formulario, caixa, areaTabela);
+  await carregarOpcoes(contexto);
   await atualizarLista(contexto, true);
 }
