@@ -109,6 +109,11 @@ function criarControle(campo) {
   entrada.required = Boolean(campo.obrigatorio);
   if (campo.passo) entrada.step = campo.passo;
   if (campo.tipo === "number" && !campo.passo) entrada.step = "any";
+  if (campo.automatico) {
+    entrada.readOnly = true;
+    entrada.tabIndex = -1;
+    entrada.placeholder = "gerado pelo banco";
+  }
   return entrada;
 }
 
@@ -149,12 +154,14 @@ function montarFormulario(config, aoCancelar) {
  * Lê os valores do formulário.
  * @param {HTMLFormElement} formulario Formulário do cadastro.
  * @param {object} config Configuração do cadastro.
+ * @param {boolean} inclusao true na inclusão: campos automáticos (chave) não vão nos dados.
  * @returns {object} Objeto { campo: valor } com os textos digitados (o campo "parametros"
  *   vem como array de { nome, tipo, valor }).
  */
-function lerDados(formulario, config) {
+function lerDados(formulario, config, inclusao) {
   const dados = {};
   config.campos.forEach((campo) => {
+    if (inclusao && campo.automatico) return;
     const controle = formulario.elements[campo.nome];
     dados[campo.nome] = campo.tipo === TIPO_PARAMETROS ? lerParametros(controle) : controle.value;
   });
@@ -288,7 +295,8 @@ async function salvarModal(contexto, sessao) {
   const botaoSalvar = sessao.formulario.querySelector("[type=submit]");
   botaoSalvar.disabled = true;
   const acao = sessao.linha ? ACAO_ATUALIZAR : ACAO_INSERIR;
-  const resultado = await executarAcao(contexto, acao, lerDados(sessao.formulario, config));
+  const dados = lerDados(sessao.formulario, config, !sessao.linha);
+  const resultado = await executarAcao(contexto, acao, dados);
   botaoSalvar.disabled = false;
   if (!resultado) {
     mostrarErroNoModal(sessao, textoErroDaCaixa(caixa));

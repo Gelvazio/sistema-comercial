@@ -27,4 +27,4 @@ Projeto fora do quadro do banco (`criar_tarefa_mae` → `projeto_nao_encontrado`
 | COMBOS-CADASTROS-TAREFA-LOCAL.5 | Contas a Receber: pedido de venda em combobox | MEDIO | Claude Code (Sonnet) · medium | ✅ | — | — |
 | COMBOS-CADASTROS-TAREFA-LOCAL.6 | Banco: tabelas, colunas e migração | PESADO | Claude Code (Opus 5.5) · xhigh | ✅ | — | — |
 | COMBOS-CADASTROS-TAREFA-LOCAL.7 | Notas da Avaliação de Fornecedor com nome na tela | LEVE | Claude Code (Opus 5.5) · low | ✅ | — | — |
-| CHAVE-AUTOMATICA-TAREFA-LOCAL.1 | Chave primária sempre gerada pelo banco e bloqueada na tela | PESADO | Claude Code (Sonnet) · xhigh | 🔄 | agente Sonnet | — |
+| CHAVE-AUTOMATICA-TAREFA-LOCAL.1 | Chave primária sempre gerada pelo banco e bloqueada na tela | PESADO | Claude Code (Sonnet) · xhigh | ✅ | — | — |
