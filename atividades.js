@@ -15,6 +15,12 @@ const CURSO = "Curso Técnico em Informática para Internet";
 const UNIDADE_CURRICULAR = "Banco de Dados";
 const TEXTO_DESEMPENHO = "Desempenho";
 const TOTAL_LINHAS_CABECALHO = 7;
+const CLASSE_LOGO_PAGINA = "logo-pagina-senai";
+const CLASSE_FAIXA_PAGINA = "faixa-pagina-senai";
+const SELETOR_IMAGENS_PDF = `.cabecalho-senai__imagem, .${CLASSE_LOGO_PAGINA}`;
+const TEMPO_MAXIMO_LOGO_MS = 3000;
+/** Accordions da página: no PDF todos saem abertos. */
+const SELETOR_ACORDEAO = "details.acordeao";
 
 /**
  * Cria um elemento com classe e texto opcionais.
@@ -113,10 +119,87 @@ function montarCabecalhoSenai() {
 }
 
 /**
- * Abre a janela de impressão do navegador para salvar a atividade em PDF.
+ * Espera o logo do cabeçalho terminar de carregar (ou falhar), com limite de tempo.
+ * @returns {Promise<void>} Resolve quando o logo está pronto ou o tempo acabou.
+ */
+function aguardarLogoCarregar() {
+  const imagens = document.querySelectorAll(SELETOR_IMAGENS_PDF);
+  const pendentes = [...imagens].filter((imagem) => !imagem.complete);
+  if (pendentes.length === 0) return Promise.resolve();
+  const esperas = pendentes.map(
+    (imagem) =>
+      new Promise((resolver) => {
+        imagem.addEventListener("load", resolver, { once: true });
+        imagem.addEventListener("error", resolver, { once: true });
+      })
+  );
+  const limite = new Promise((resolver) => setTimeout(resolver, TEMPO_MAXIMO_LOGO_MS));
+  return Promise.race([Promise.all(esperas), limite]);
+}
+
+/**
+ * Insere o logo fixo (aparece uma vez por página impressa; oculto na tela).
  * @returns {void}
  */
-function exportarAtividadeEmPdf() {
+function montarLogoPaginaSenai() {
+  const logo = criarElemento("img", CLASSE_LOGO_PAGINA);
+  logo.src = CAMINHO_LOGO;
+  logo.alt = "";
+  document.body.prepend(logo);
+}
+
+/**
+ * Insere a faixa lateral SENAI fixa (azul claro, recorte branco e azul escuro), que aparece
+ * em toda página impressa; oculta na tela. O desenho é só CSS.
+ * @returns {void}
+ */
+function montarFaixaPaginaSenai() {
+  document.body.prepend(criarElemento("div", CLASSE_FAIXA_PAGINA));
+}
+
+/**
+ * Cria uma linha de uma célula da tabela de layout de impressão.
+ * @param {string} tagGrupo "thead", "tbody" ou "tfoot".
+ * @param {Node|null} conteudo Conteúdo da célula (espaçador ou conteúdo da página).
+ * @returns {HTMLElement} Grupo com a linha e a célula.
+ */
+function criarGrupoLayout(tagGrupo, conteudo) {
+  const grupo = criarElemento(tagGrupo);
+  const linha = criarElemento("tr", "layout-impressao__linha");
+  const celula = criarElemento("td", "layout-impressao__celula");
+  if (conteudo) celula.append(conteudo);
+  linha.append(celula);
+  grupo.append(linha);
+  return grupo;
+}
+
+/**
+ * Envolve o conteúdo da página (menos o header) numa tabela com thead/tfoot
+ * espaçadores, que o navegador repete em cada página impressa.
+ * @returns {void}
+ */
+function montarLayoutImpressao() {
+  const pagina = document.querySelector(SELETOR_PAGINA);
+  if (!pagina) return;
+  const conteudo = [...pagina.children].filter((filho) => filho.tagName !== "HEADER");
+  const tabela = criarElemento("table", "layout-impressao");
+  const corpo = criarGrupoLayout("tbody", null);
+  corpo.querySelector("td").append(...conteudo);
+  tabela.append(
+    criarGrupoLayout("thead", criarElemento("div", "layout-impressao__topo")),
+    corpo,
+    criarGrupoLayout("tfoot", criarElemento("div", "layout-impressao__rodape"))
+  );
+  pagina.append(tabela);
+}
+
+/**
+ * Abre a janela de impressão do navegador para salvar a atividade em PDF,
+ * depois que o logo do cabeçalho carregou.
+ * @returns {Promise<void>}
+ */
+async function exportarAtividadeEmPdf() {
+  await aguardarLogoCarregar();
   window.print();
 }
 
@@ -131,12 +214,37 @@ function iniciarBotaoExportarPdf() {
 }
 
 /**
+ * Abre todos os accordions antes da impressão (o PDF traz a atividade inteira) e, quando a
+ * impressão fecha, volta cada um ao estado em que estava.
+ * @returns {void}
+ */
+function iniciarAcordeoesNaImpressao() {
+  let abertosAntes = [];
+  window.addEventListener("beforeprint", () => {
+    const acordeoes = [...document.querySelectorAll(SELETOR_ACORDEAO)];
+    abertosAntes = acordeoes.map((acordeao) => acordeao.open);
+    acordeoes.forEach((acordeao) => {
+      acordeao.open = true;
+    });
+  });
+  window.addEventListener("afterprint", () => {
+    document.querySelectorAll(SELETOR_ACORDEAO).forEach((acordeao, indice) => {
+      acordeao.open = Boolean(abertosAntes[indice]);
+    });
+  });
+}
+
+/**
  * Inicia os recursos da página: cabeçalho SENAI e botão de PDF.
  * @returns {void}
  */
 function iniciarPagina() {
+  montarFaixaPaginaSenai();
+  montarLogoPaginaSenai();
   montarCabecalhoSenai();
+  montarLayoutImpressao();
   iniciarBotaoExportarPdf();
+  iniciarAcordeoesNaImpressao();
 }
 
 document.addEventListener("DOMContentLoaded", iniciarPagina);

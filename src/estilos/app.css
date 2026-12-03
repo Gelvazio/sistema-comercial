@@ -345,7 +345,8 @@ h3 {
 }
 
 .menu[hidden],
-.area-cadastro[hidden] {
+.area-cadastro[hidden],
+.area-pagina[hidden] {
   display: none;
 }
 
@@ -398,6 +399,23 @@ h3 {
   max-width: var(--largura-maxima);
   margin: 0 auto;
   padding: 0 var(--espaco) calc(var(--espaco) * 2);
+}
+
+/* Página aberta dentro do painel (atividades) */
+.area-pagina {
+  max-width: var(--largura-maxima);
+  margin: 0 auto;
+  padding: 0 var(--espaco) var(--espaco);
+}
+
+.area-pagina__quadro {
+  display: block;
+  width: 100%;
+  height: calc(100vh - 190px);
+  min-height: 420px;
+  background: #ffffff;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
 }
 
 .area-cadastro h2 {

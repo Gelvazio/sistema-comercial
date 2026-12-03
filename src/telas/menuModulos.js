@@ -1,5 +1,6 @@
 // Telas de cada módulo do menu principal. Em "cadastros", `cadastro` é o nome usado em
-// telaCadastro (produto, cliente, usuario); nos outros módulos as telas ainda estão em construção.
+// telaCadastro (produto, cliente, usuario); `pagina` abre uma página do site dentro do painel
+// (as atividades); as telas sem nenhum dos dois ainda estão em construção.
 
 /** Módulo aberto ao entrar no painel. */
 export const MODULO_INICIAL = "cadastros";
@@ -39,5 +40,9 @@ export const MENU_MODULOS = {
   config: [
     { titulo: "Empresa" },
     { titulo: "Parâmetros" },
+  ],
+  atividades: [
+    { titulo: "Cadastros e CRUD", pagina: "/atividades.html" },
+    { titulo: "Vendas e Estoque", pagina: "/atividades-vendas.html" },
   ],
 };

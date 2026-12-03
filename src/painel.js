@@ -28,30 +28,45 @@ function moverIndicador() {
 }
 
 /**
- * Mostra a área da tela de cadastro ou a área de tela em construção.
- * @param {boolean} ehCadastro true para a tela de cadastro.
+ * Mostra só a área da tela: cadastro, página (atividades) ou tela em construção.
+ * @param {"cadastro"|"pagina"|"modulo"} area Área a mostrar.
  * @returns {void}
  */
-function mostrarArea(ehCadastro) {
-  document.getElementById("area-cadastro").hidden = !ehCadastro;
-  document.getElementById("area-modulo").hidden = ehCadastro;
+function mostrarArea(area) {
+  document.getElementById("area-cadastro").hidden = area !== "cadastro";
+  document.getElementById("area-pagina").hidden = area !== "pagina";
+  document.getElementById("area-modulo").hidden = area !== "modulo";
 }
 
 /**
- * Abre uma tela do submenu: o cadastro, ou o aviso de tela em construção.
+ * Abre uma página do site (atividades) dentro do painel.
+ * @param {{titulo: string, pagina: string}} tela Tela do módulo.
+ * @returns {void}
+ */
+function abrirPagina(tela) {
+  const quadro = document.getElementById("quadro-pagina");
+  quadro.title = tela.titulo;
+  if (quadro.getAttribute("src") !== tela.pagina) quadro.src = tela.pagina;
+  mostrarArea("pagina");
+}
+
+/**
+ * Abre uma tela do submenu: o cadastro, a página ou o aviso de tela em construção.
  * @param {HTMLButtonElement} botaoTela Botão da tela clicada.
- * @param {{titulo: string, cadastro?: string}} tela Tela do módulo.
+ * @param {{titulo: string, cadastro?: string, pagina?: string}} tela Tela do módulo.
  * @returns {Promise<void>}
  */
 async function abrirTela(botaoTela, tela) {
   document.querySelectorAll("#menu-cadastros .menu__item").forEach((botao) => {
     botao.classList.toggle(CLASSE_ATIVO, botao === botaoTela);
   });
-  mostrarArea(Boolean(tela.cadastro));
+  if (tela.pagina) return abrirPagina(tela);
   if (!tela.cadastro) {
+    mostrarArea("modulo");
     document.getElementById("titulo-modulo").textContent = tela.titulo;
     return;
   }
+  mostrarArea("cadastro");
   await telaCadastro(document.getElementById("area-cadastro"), tela.cadastro);
 }
 

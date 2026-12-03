@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistema Comercial — Vendas e Estoque | Banco de Dados</title>
+  <link rel="stylesheet" href="atividades.css">
+</head>
+<body>
+  <main class="pagina">
+    <header>
+      <h1 class="pagina__titulo">Sistema Comercial — Vendas e Estoque</h1>
+      <p class="pagina__subtitulo">Banco de Dados · Aula 4 · Configuração do SGBD e
+        Infraestrutura do Sistema · Técnico em Informática para Internet</p>
+      <button type="button" class="botao-pdf" id="botao-exportar-pdf">📄 Exportar em PDF</button>
+    </header>
+
+    <article class="cartao cartao--alerta">
+      <h2>Antes de começar</h2>
+      <p>
+        Estas atividades continuam o sistema comercial da atividade anterior. As tabelas
+        <code>produto</code>, <code>cliente</code>, <code>usuario</code>,
+        <code>categoria</code> e <code>fornecedor</code> <strong>já devem existir</strong> no
+        seu projeto Supabase. Confira no <em>Table Editor</em> antes de seguir; sem elas, as
+        chaves estrangeiras abaixo não funcionam.
+      </p>
+      <p>Execute todos os scripts no <strong>SQL Editor</strong> do Supabase.</p>
+    </article>
+
+    <article class="cartao">
+      <h2>Tempo sugerido</h2>
+      <table class="tabela">
+        <thead>
+          <tr><th>Atividade</th><th>Tempo</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1 — Alterar <code>produto</code></td><td>20 min</td></tr>
+          <tr><td>2 — Criar <code>forma_pagamento</code></td><td>5 min</td></tr>
+          <tr><td>3 — Criar <code>venda</code></td><td>25 min</td></tr>
+          <tr><td>4 — Criar <code>item_venda</code></td><td>30 min</td></tr>
+          <tr><td>5 — Criar <code>compra</code> e <code>item_compra</code>
+            (desafio opcional)</td><td>30 min</td></tr>
+          <tr><td>6 — Criar <code>movimentacao_estoque</code></td><td>15 min</td></tr>
+          <tr><td><strong>Total (com a atividade 5)</strong></td>
+            <td><strong>cerca de 2 h</strong> (sem a 5: cerca de 1 h 35 min)</td></tr>
+        </tbody>
+      </table>
+    </article>
+
+    <article class="cartao">
+      <h2>Atividade 1 — Alterar a tabela <code>produto</code></h2>
+      <p><strong>Tempo sugerido:</strong> cerca de 20 minutos.</p>
+      <p><strong>Capacidade:</strong> aplicar comandos DDL para alterar uma tabela existente,
+        criando chaves estrangeiras e restrições <code>CHECK</code> e <code>DEFAULT</code>.</p>
+
+      <h3>Contexto</h3>
+      <p>
+        Você, como aluno consultor, percebeu que o cadastro de produtos do sistema comercial
+        não diz de qual <strong>categoria</strong> o produto é, nem quem o
+        <strong>fornece</strong>, e também não guarda quanto há em <strong>estoque</strong>. A
+        tabela já tem dados, então ela não pode ser apagada e criada de novo: precisa ser
+        <strong>alterada</strong>.
+      </p>
+
+      <h3>Comando</h3>
+      <ol>
+        <li>Com <code>ALTER TABLE produto ADD COLUMN</code>, acrescente
+          <code>categoria_codigo</code> e <code>fornecedor_codigo</code>, ligando cada uma à
+          chave primária da tabela de origem com <code>REFERENCES</code>.</li>
+        <li>Acrescente a coluna <code>estoque</code> (número inteiro), obrigatória, com valor
+          padrão 0, que só aceite valores maiores ou iguais a zero.</li>
+        <li>Escreva um comentário (<code>-- ...</code>) ao lado de cada coluna nova justificando
+          o tipo e as regras escolhidas.</li>
+        <li>Com <code>UPDATE</code>, preencha a categoria e o fornecedor dos produtos que já
+          existem, usando códigos que existam nas tabelas <code>categoria</code> e
+          <code>fornecedor</code>.</li>
+        <li>Teste uma chave estrangeira inválida: atualize um produto com uma categoria que não
+          existe e copie a mensagem de erro do banco como comentário no script.</li>
+      </ol>
+
+      <h3>Resultado esperado</h3>
+      <ul>
+        <li>As 3 colunas novas na tabela <code>produto</code>, criadas sem erro.</li>
+        <li>Ao lado de cada coluna nova, um comentário justificando a escolha.</li>
+        <li>Todos os produtos existentes com categoria e fornecedor preenchidos, conferidos com
+          <code>SELECT * FROM produto;</code></li>
+        <li>A mensagem de erro da chave estrangeira inválida copiada como comentário.</li>
+      </ul>
+
+      <h3>Critérios de avaliação</h3>
+      <table class="tabela">
+        <thead>
+          <tr><th>Critério</th><th>Atende / Não atende</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>categoria_codigo</code> e <code>fornecedor_codigo</code> foram criadas
+            com <code>ADD COLUMN</code> e <code>REFERENCES</code> da tabela
+            certa</td><td></td></tr>
+          <tr><td><code>estoque</code> é inteiro, obrigatório, com padrão 0 e
+            <code>CHECK</code> de valor não negativo</td><td></td></tr>
+          <tr><td>Cada coluna nova tem um comentário justificando a escolha</td><td></td></tr>
+          <tr><td>Os produtos existentes foram atualizados com <code>UPDATE</code> e listados
+            com <code>SELECT</code></td><td></td></tr>
+          <tr><td>A chave estrangeira inválida foi recusada e o erro foi
+            registrado</td><td></td></tr>
+        </tbody>
+      </table>
+    </article>
+
+    <article class="cartao">
+      <h2>Atividade 2 — Criar a tabela <code>forma_pagamento</code></h2>
+      <p><strong>Tempo sugerido:</strong> cerca de 5 minutos.</p>
+      <p><strong>Capacidade:</strong> aplicar comandos DDL na criação de uma tabela de
+        domínio, com chave primária, <code>NOT NULL</code> e <code>UNIQUE</code>.</p>
+
+      <h3>Contexto</h3>
+      <p>
+        Você, como aluno consultor, vai preparar o sistema comercial para registrar vendas.
+        Cada venda é paga de um jeito, e hoje cada vendedor escreve a forma de pagamento como
+        quer ("pix", "PIX", "Pix "). Para os relatórios fecharem, as formas de pagamento
+        precisam ficar numa lista única, sem repetição.
+      </p>
+
+      <h3>Comando</h3>
+      <ol>
+        <li>Escreva o comando <code>CREATE TABLE forma_pagamento</code> com as colunas
+          <code>codigo</code> e <code>descricao</code>.</li>
+        <li>Faça do <code>codigo</code> a chave primária gerada pelo banco e da
+          <code>descricao</code> um texto de até 40 letras, obrigatório e sem repetição.</li>
+        <li>Escreva um comentário (<code>-- ...</code>) ao lado de cada coluna justificando o
+          tipo e as regras escolhidas.</li>
+        <li>Cadastre com <code>INSERT</code> as formas Pix, Cartão de crédito, Cartão de
+          débito, Dinheiro e Boleto, e liste com
+          <code>SELECT * FROM forma_pagamento;</code>.</li>
+      </ol>
+
+      <h3>Resultado esperado</h3>
+      <ul>
+        <li>A tabela <code>forma_pagamento</code> criada sem erro, com comentário em cada
+          coluna.</li>
+        <li>As 5 formas de pagamento cadastradas e listadas com <code>SELECT</code>.</li>
+      </ul>
+
+      <h3>Critérios de avaliação</h3>
+      <table class="tabela">
+        <thead>
+          <tr><th>Critério</th><th>Atende / Não atende</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>A tabela foi criada sem erro, com as 2 colunas</td><td></td></tr>
+          <tr><td><code>codigo</code> é chave primária gerada pelo banco e
+            <code>descricao</code> é <code>varchar(40)</code>, obrigatória e
+            <code>UNIQUE</code></td><td></td></tr>
+          <tr><td>Cada coluna tem um comentário justificando a escolha</td><td></td></tr>
+          <tr><td>As 5 formas de pagamento foram inseridas e listadas com
+            <code>SELECT</code></td><td></td></tr>
+        </tbody>
+      </table>
+    </article>
+
+    <article class="cartao">
+      <h2>Atividade 3 — Criar a tabela <code>venda</code></h2>
+      <p><strong>Tempo sugerido:</strong> cerca de 25 minutos.</p>
+      <p><strong>Capacidade:</strong> aplicar comandos DDL na criação de uma tabela com
+        várias chaves estrangeiras, valores padrão e <code>CHECK</code>.</p>
+
+      <h3>Contexto</h3>
+      <p>
+        Você, como aluno consultor, foi chamado para registrar as vendas do sistema comercial.
+        Hoje as vendas ficam em um caderno: não se sabe quem comprou, qual vendedor atendeu,
+        como foi pago, nem o valor total. Cada venda precisa apontar para o
+        <strong>cliente</strong>, o <strong>usuário</strong> que vendeu e a
+        <strong>forma de pagamento</strong>, e nunca pode ter total negativo.
+      </p>
+
+      <h3>Comando</h3>
+      <ol>
+        <li>Escreva o comando <code>CREATE TABLE venda</code> com as colunas
+          <code>codigo</code>, <code>cliente_codigo</code>, <code>usuario_codigo</code>,
+          <code>forma_pagamento_codigo</code>, <code>data_venda</code> e
+          <code>total</code>.</li>
+        <li>Faça do <code>codigo</code> a chave primária gerada pelo banco.</li>
+        <li>Ligue as 3 colunas terminadas em <code>_codigo</code> às tabelas de origem com
+          <code>REFERENCES</code>, todas obrigatórias.</li>
+        <li>Faça a <code>data_venda</code> guardar data e hora com fuso, obrigatória e
+          preenchida sozinha com o momento atual.</li>
+        <li>Faça o <code>total</code> guardar dinheiro (até 10 dígitos, 2 casas), obrigatório,
+          com valor padrão 0 e sem aceitar valor negativo.</li>
+        <li>Escreva um comentário (<code>-- ...</code>) ao lado de cada coluna justificando o
+          tipo e as regras escolhidas.</li>
+        <li>Cadastre 2 vendas com <code>INSERT</code> e liste com
+          <code>SELECT * FROM venda;</code>.</li>
+        <li>Tente cadastrar uma venda com total negativo e outra com cliente que não existe;
+          copie as mensagens de erro do banco como comentário no script.</li>
+      </ol>
+
+      <h3>Resultado esperado</h3>
+      <ul>
+        <li>A tabela <code>venda</code> criada sem erro, com comentário em cada coluna.</li>
+        <li>2 vendas cadastradas e listadas com <code>SELECT</code>.</li>
+        <li>Os dois <code>INSERT</code> inválidos recusados pelo banco, com os erros copiados
+          como comentário.</li>
+      </ul>
+
+      <h3>Critérios de avaliação</h3>
+      <table class="tabela">
+        <thead>
+          <tr><th>Critério</th><th>Atende / Não atende</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>A tabela foi criada sem erro, com as 6 colunas</td><td></td></tr>
+          <tr><td><code>codigo</code> é chave primária gerada pelo banco</td><td></td></tr>
+          <tr><td>As 3 chaves estrangeiras usam <code>REFERENCES</code> da tabela certa e são
+            <code>NOT NULL</code></td><td></td></tr>
+          <tr><td><code>data_venda</code> é <code>timestamptz</code>, obrigatória, com
+            padrão <code>now()</code></td><td></td></tr>
+          <tr><td><code>total</code> é <code>decimal(10,2)</code>, obrigatório, com padrão 0
+            e <code>CHECK</code> não negativo</td><td></td></tr>
+          <tr><td>Cada coluna tem um comentário justificando a escolha</td><td></td></tr>
+          <tr><td>2 vendas inseridas e listadas com <code>SELECT</code></td><td></td></tr>
+          <tr><td>Os <code>INSERT</code> inválidos foram recusados e os erros
+            registrados</td><td></td></tr>
+        </tbody>
+      </table>
+    </article>
+
+    <article class="cartao">
+      <h2>Atividade 4 — Criar a tabela <code>item_venda</code></h2>
+      <p><strong>Tempo sugerido:</strong> cerca de 30 minutos.</p>
+      <p><strong>Capacidade:</strong> aplicar comandos DDL para representar um
+        relacionamento muitos-para-muitos com chave primária composta.</p>
+
+      <h3>Contexto</h3>
+      <p>
+        Você, como aluno consultor, notou que uma venda do sistema comercial tem
+        <strong>vários produtos</strong>, e um mesmo produto aparece em <strong>várias
+        vendas</strong>. Não dá para guardar isso em uma coluna só da tabela
+        <code>venda</code>. É preciso uma tabela no meio, que registre, para cada venda e cada
+        produto, a quantidade e o preço cobrado naquele momento.
+      </p>
+
+      <h3>Comando</h3>
+      <ol>
+        <li>Escreva o comando <code>CREATE TABLE item_venda</code> com as colunas
+          <code>venda_codigo</code>, <code>produto_codigo</code>, <code>quantidade</code> e
+          <code>preco_unitario</code>.</li>
+        <li>Ligue <code>venda_codigo</code> à tabela <code>venda</code> e
+          <code>produto_codigo</code> à tabela <code>produto</code> com
+          <code>REFERENCES</code>, ambas obrigatórias.</li>
+        <li>Faça a <code>quantidade</code> ser um inteiro obrigatório maior que zero.</li>
+        <li>Faça o <code>preco_unitario</code> guardar dinheiro (até 10 dígitos, 2 casas),
+          obrigatório e sem aceitar valor negativo.</li>
+        <li>Defina uma <strong>chave primária composta</strong> pelas colunas
+          <code>venda_codigo</code> e <code>produto_codigo</code>, para o mesmo produto não
+          repetir na mesma venda.</li>
+        <li>Escreva um comentário (<code>-- ...</code>) ao lado de cada coluna justificando o
+          tipo e as regras escolhidas e, em outro comentário, explique com suas palavras por
+          que <code>item_venda</code> resolve o relacionamento muitos-para-muitos.</li>
+        <li>Registre 1 venda com 2 produtos diferentes e liste os itens com
+          <code>SELECT * FROM item_venda;</code>.</li>
+        <li>Tente inserir o mesmo produto duas vezes na mesma venda e uma quantidade igual a
+          zero; copie as mensagens de erro do banco como comentário no script.</li>
+      </ol>
+
+      <h3>Resultado esperado</h3>
+      <ul>
+        <li>A tabela <code>item_venda</code> criada sem erro, com comentário em cada coluna e
+          a explicação do muitos-para-muitos.</li>
+        <li>1 venda com 2 itens cadastrados e listados com <code>SELECT</code>.</li>
+        <li>Os dois <code>INSERT</code> inválidos recusados pelo banco, com os erros copiados
+          como comentário.</li>
+      </ul>
+
+      <h3>Critérios de avaliação</h3>
+      <table class="tabela">
+        <thead>
+          <tr><th>Critério</th><th>Atende / Não atende</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>A tabela foi criada sem erro, com as 4 colunas</td><td></td></tr>
+          <tr><td><code>venda_codigo</code> e <code>produto_codigo</code> são chaves
+            estrangeiras obrigatórias para as tabelas certas</td><td></td></tr>
+          <tr><td><code>quantidade</code> é inteiro, obrigatório e maior que zero</td>
+            <td></td></tr>
+          <tr><td><code>preco_unitario</code> é <code>decimal(10,2)</code>, obrigatório e não
+            negativo</td><td></td></tr>
+          <tr><td>A chave primária é composta por <code>venda_codigo</code> e
+            <code>produto_codigo</code></td><td></td></tr>
+          <tr><td>Cada coluna tem um comentário e o muitos-para-muitos foi explicado</td>
+            <td></td></tr>
+          <tr><td>1 venda com 2 itens inserida e listada com <code>SELECT</code></td>
+            <td></td></tr>
+          <tr><td>Os <code>INSERT</code> inválidos foram recusados e os erros
+            registrados</td><td></td></tr>
+        </tbody>
+      </table>
+    </article>
+
+    <article class="cartao">
+      <h2>Atividade 5 — Criar <code>compra</code> e <code>item_compra</code></h2>
+      <p><strong>Desafio para quem terminar antes.</strong></p>
+      <p><strong>Tempo sugerido:</strong> cerca de 30 minutos.</p>
+      <p><strong>Capacidade:</strong> aplicar, sem roteiro passo a passo, os comandos DDL de
+        chaves estrangeiras e chave primária composta em um novo par de tabelas.</p>
+
+      <h3>Contexto</h3>
+      <p>
+        Você, como aluno consultor, já organizou o que o sistema comercial <strong>vende</strong>.
+        Falta organizar o que ele <strong>compra</strong> dos fornecedores para repor o estoque.
+        A compra funciona como a venda vista do outro lado: no lugar do cliente, quem aparece
+        é o <strong>fornecedor</strong>.
+      </p>
+
+      <h3>Comando</h3>
+      <ol>
+        <li>Crie a tabela <code>compra</code> espelhando a <code>venda</code>, com
+          <code>fornecedor_codigo</code> no lugar de <code>cliente_codigo</code> e
+          <code>data_compra</code> no lugar de <code>data_venda</code>, mantendo as demais
+          colunas e regras.</li>
+        <li>Crie a tabela <code>item_compra</code> espelhando a <code>item_venda</code>, ligada
+          a <code>compra</code> e a <code>produto</code>, com a mesma chave primária
+          composta e as mesmas regras de quantidade e preço.</li>
+        <li>Escreva um comentário (<code>-- ...</code>) ao lado de cada coluna justificando o
+          tipo e as regras escolhidas.</li>
+        <li>Registre 1 compra com 2 itens e liste com <code>SELECT</code>.</li>
+        <li>Teste um fornecedor que não existe e copie a mensagem de erro do banco como
+          comentário no script.</li>
+      </ol>
+
+      <h3>Resultado esperado</h3>
+      <ul>
+        <li>As tabelas <code>compra</code> e <code>item_compra</code> criadas sem erro, com
+          comentário em cada coluna.</li>
+        <li>1 compra com 2 itens cadastrados e listados com <code>SELECT</code>.</li>
+        <li>O erro do fornecedor inexistente copiado como comentário.</li>
+      </ul>
+
+      <h3>Critérios de avaliação</h3>
+      <table class="tabela">
+        <thead>
+          <tr><th>Critério</th><th>Atende / Não atende</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>compra</code> foi criada espelhando <code>venda</code>, com
+            <code>fornecedor_codigo</code> e <code>data_compra</code></td><td></td></tr>
+          <tr><td><code>item_compra</code> foi criada com chave primária composta e as
+            mesmas regras de <code>item_venda</code></td><td></td></tr>
+          <tr><td>Cada coluna tem um comentário justificando a escolha</td><td></td></tr>
+          <tr><td>1 compra com 2 itens inserida e listada com <code>SELECT</code></td>
+            <td></td></tr>
+          <tr><td>O fornecedor inexistente foi recusado e o erro foi registrado</td>
+            <td></td></tr>
+        </tbody>
+      </table>
+    </article>
+
+    <article class="cartao">
+      <h2>Atividade 6 — Criar a tabela <code>movimentacao_estoque</code></h2>
+      <p><strong>Tempo sugerido:</strong> cerca de 15 minutos.</p>
+      <p><strong>Capacidade:</strong> aplicar comandos DDL com <code>CHECK</code> de lista de
+        valores e chave estrangeira para criar um histórico de movimentos.</p>
+
+      <h3>Contexto</h3>
+      <p>
+        Você, como aluno consultor, percebeu que a coluna <code>estoque</code> do produto mostra
+        só o saldo atual: ninguém sabe <strong>quando</strong> entrou ou saiu mercadoria, nem
+        quanto. Para auditar o estoque, cada <strong>entrada</strong> (compra) e cada
+        <strong>saída</strong> (venda) precisa ficar registrada num histórico.
+      </p>
+
+      <h3>Comando</h3>
+      <ol>
+        <li>Escreva o comando <code>CREATE TABLE movimentacao_estoque</code> com as colunas
+          <code>codigo</code>, <code>produto_codigo</code>, <code>tipo</code>,
+          <code>quantidade</code> e <code>data_movimento</code>.</li>
+        <li>Faça do <code>codigo</code> a chave primária gerada pelo banco e ligue
+          <code>produto_codigo</code> à tabela <code>produto</code>, obrigatória.</li>
+        <li>Faça o <code>tipo</code> um texto de até 7 letras, obrigatório, que aceite só
+          <code>ENTRADA</code> ou <code>SAIDA</code>.</li>
+        <li>Faça a <code>quantidade</code> ser um inteiro obrigatório maior que zero e a
+          <code>data_movimento</code> guardar data e hora com fuso, preenchida sozinha com o
+          momento atual.</li>
+        <li>Escreva um comentário (<code>-- ...</code>) ao lado de cada coluna justificando o
+          tipo e as regras escolhidas.</li>
+        <li>Registre 1 entrada e 1 saída e liste com
+          <code>SELECT * FROM movimentacao_estoque;</code>.</li>
+        <li>Tente inserir um <code>tipo</code> fora da lista (por exemplo, <code>PERDA</code>)
+          e copie a mensagem de erro do banco como comentário no script.</li>
+      </ol>
+
+      <h3>Resultado esperado</h3>
+      <ul>
+        <li>A tabela <code>movimentacao_estoque</code> criada sem erro, com comentário em cada
+          coluna.</li>
+        <li>1 entrada e 1 saída cadastradas e listadas com <code>SELECT</code>.</li>
+        <li>O <code>INSERT</code> com tipo inválido recusado, com o erro copiado como
+          comentário.</li>
+      </ul>
+      <p>
+        <strong>Observação:</strong> hoje você registra cada movimento à mão. Esta tabela é a
+        base de uma futura aula sobre <strong>trigger</strong>, em que o próprio banco
+        registrará a movimentação e atualizará o estoque a cada venda ou compra.
+      </p>
+
+      <h3>Critérios de avaliação</h3>
+      <table class="tabela">
+        <thead>
+          <tr><th>Critério</th><th>Atende / Não atende</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>A tabela foi criada sem erro, com as 5 colunas</td><td></td></tr>
+          <tr><td><code>codigo</code> é chave primária gerada pelo banco e
+            <code>produto_codigo</code> é chave estrangeira obrigatória</td><td></td></tr>
+          <tr><td><code>tipo</code> é <code>varchar(7)</code>, obrigatório, com
+            <code>CHECK</code> de <code>ENTRADA</code> e <code>SAIDA</code></td><td></td></tr>
+          <tr><td><code>quantidade</code> é inteiro, obrigatório e maior que zero;
+            <code>data_movimento</code> é <code>timestamptz</code> com padrão</td><td></td></tr>
+          <tr><td>Cada coluna tem um comentário justificando a escolha</td><td></td></tr>
+          <tr><td>1 entrada e 1 saída inseridas e listadas com <code>SELECT</code></td>
+            <td></td></tr>
+          <tr><td>O <code>INSERT</code> com tipo inválido foi recusado e o erro foi
+            registrado</td><td></td></tr>
+        </tbody>
+      </table>
+    </article>
+
+    <article class="cartao">
+      <h2>Material de apoio</h2>
+
+      <h3>Chave estrangeira (<code>REFERENCES</code>)</h3>
+      <p>
+        Chave estrangeira é a coluna que guarda o <strong>código de uma linha de outra
+        tabela</strong>. O banco só aceita um valor que exista na tabela de origem, e assim
+        impede, por exemplo, uma venda de um cliente que não existe. Exemplo com tabelas
+        fictícias neutras:
+      </p>
+      <pre class="codigo"><code>CREATE TABLE turma(
+	codigo integer generated always as identity primary key,
+	nome varchar(30) not null
+);
+
+CREATE TABLE aluno(
+	codigo integer generated always as identity primary key,
+	nome varchar(60) not null,
+	turma_codigo integer not null references turma(codigo)
+);</code></pre>
+
+      <h3>Acrescentar coluna a uma tabela existente</h3>
+      <pre class="codigo"><code>ALTER TABLE aluno ADD COLUMN idade integer check (idade &gt;= 0);</code></pre>
+      <p>
+        <code>ADD COLUMN</code> aceita o mesmo tipo e as mesmas regras do
+        <code>CREATE TABLE</code>. Se a tabela já tem linhas e a coluna é
+        <code>NOT NULL</code>, é preciso um <code>DEFAULT</code>; senão o banco recusa, porque
+        as linhas antigas ficariam vazias.
+      </p>
+
+      <h3>Chave primária composta</h3>
+      <p>
+        Quando uma linha é identificada por <strong>duas colunas juntas</strong>, a chave
+        primária é declarada no fim do comando, listando as colunas entre parênteses:
+      </p>
+      <pre class="codigo"><code>CREATE TABLE matricula(
+	turma_codigo integer not null references turma(codigo),
+	aluno_codigo integer not null references aluno(codigo),
+	primary key (turma_codigo, aluno_codigo)
+);</code></pre>
+      <p>O par <em>turma + aluno</em> não pode repetir, mas cada um repete à vontade em
+        outras linhas.</p>
+
+      <h3>Relacionamentos 1:N e N:N</h3>
+      <ul>
+        <li><strong>1:N (um para muitos):</strong> uma linha da tabela "pai" se liga a várias
+          da "filha". Uma turma tem vários alunos; a chave estrangeira fica na filha
+          (<code>aluno.turma_codigo</code>).</li>
+        <li><strong>N:N (muitos para muitos):</strong> cada lado se liga a vários do outro.
+          Um aluno cursa várias turmas, e uma turma tem vários alunos. Não cabe numa coluna
+          só: cria-se uma <strong>tabela no meio</strong> (como <code>matricula</code>) com
+          as duas chaves estrangeiras e, em geral, chave primária composta.</li>
+      </ul>
+
+      <h3>Ligações entre as 11 tabelas do sistema</h3>
+      <table class="tabela">
+        <thead>
+          <tr><th>Tabela filha</th><th>Coluna (chave estrangeira)</th><th>Tabela pai</th>
+            <th>Relacionamento</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>produto</code></td><td><code>categoria_codigo</code></td>
+            <td><code>categoria</code></td><td>1:N</td></tr>
+          <tr><td><code>produto</code></td><td><code>fornecedor_codigo</code></td>
+            <td><code>fornecedor</code></td><td>1:N</td></tr>
+          <tr><td><code>venda</code></td><td><code>cliente_codigo</code></td>
+            <td><code>cliente</code></td><td>1:N</td></tr>
+          <tr><td><code>venda</code></td><td><code>usuario_codigo</code></td>
+            <td><code>usuario</code></td><td>1:N</td></tr>
+          <tr><td><code>venda</code></td><td><code>forma_pagamento_codigo</code></td>
+            <td><code>forma_pagamento</code></td><td>1:N</td></tr>
+          <tr><td><code>item_venda</code></td><td><code>venda_codigo</code></td>
+            <td><code>venda</code></td><td>1:N (lado da venda)</td></tr>
+          <tr><td><code>item_venda</code></td><td><code>produto_codigo</code></td>
+            <td><code>produto</code></td><td>1:N (lado do produto)</td></tr>
+          <tr><td><code>compra</code></td><td><code>fornecedor_codigo</code></td>
+            <td><code>fornecedor</code></td><td>1:N</td></tr>
+          <tr><td><code>compra</code></td><td><code>usuario_codigo</code></td>
+            <td><code>usuario</code></td><td>1:N</td></tr>
+          <tr><td><code>compra</code></td><td><code>forma_pagamento_codigo</code></td>
+            <td><code>forma_pagamento</code></td><td>1:N</td></tr>
+          <tr><td><code>item_compra</code></td><td><code>compra_codigo</code> e
+            <code>produto_codigo</code></td><td><code>compra</code> e
+            <code>produto</code></td><td>1:N dos dois lados</td></tr>
+          <tr><td><code>movimentacao_estoque</code></td><td><code>produto_codigo</code></td>
+            <td><code>produto</code></td><td>1:N</td></tr>
+        </tbody>
+      </table>
+      <p>
+        <strong>Venda × produto</strong> e <strong>compra × produto</strong> são
+        relacionamentos <strong>N:N</strong>, resolvidos por <code>item_venda</code> e
+        <code>item_compra</code>.
+      </p>
+
+      <h3>Ordem certa de criação</h3>
+      <p>
+        A tabela <strong>pai</strong> sempre é criada antes da <strong>filha</strong>: o
+        <code>REFERENCES</code> procura a tabela de origem na hora de criar e dá erro se ela
+        não existir. Para este sistema:
+      </p>
+      <ol>
+        <li><code>categoria</code>, <code>fornecedor</code>, <code>cliente</code>,
+          <code>usuario</code>, <code>forma_pagamento</code> e <code>produto</code> (sem
+          dependência entre si, exceto o <code>ALTER</code> do produto, depois das duas
+          primeiras).</li>
+        <li><code>venda</code> e <code>compra</code>.</li>
+        <li><code>item_venda</code>, <code>item_compra</code> e
+          <code>movimentacao_estoque</code>.</li>
+      </ol>
+
+      <h3>O erro típico da chave estrangeira</h3>
+      <p>Ao inserir (ou atualizar) um código que não existe na tabela pai, o banco responde:</p>
+      <pre class="codigo"><code>ERROR: insert or update on table "aluno" violates foreign key constraint
+DETAIL: Key (turma_codigo)=(99) is not present in table "turma".</code></pre>
+      <p>
+        Leia a mensagem: ela diz a <strong>tabela</strong>, a <strong>coluna</strong> e o
+        <strong>valor</strong> que não foi encontrado. A correção é cadastrar o registro pai
+        primeiro ou usar um código que exista. O erro também aparece ao tentar apagar uma linha
+        pai que ainda tem filhas ligadas a ela.
+      </p>
+    </article>
+  </main>
+  <script type="module" src="atividades.js"></script>
+</body>
+</html>

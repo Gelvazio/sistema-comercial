@@ -9,6 +9,21 @@
   --cor-codigo-texto: #e2e8f0;
   --cor-alerta: #fff4e5;
   --cor-impressao: #000000;
+  --topo-logo-impressao: 8mm;
+  --lado-logo-impressao: 12mm;
+  --largura-logo-impressao: 42mm;
+  /* Faixa lateral SENAI do PDF (azul claro no topo, recorte branco inclinado, azul escuro) */
+  --cor-senai-azul-claro: #0090d9;
+  --cor-senai-azul-escuro: #173f8f;
+  --largura-faixa-impressao: 10mm;
+  --margem-esquerda-impressao: 20mm;
+  --faixa-claro-fim-direita: 24mm;
+  --faixa-claro-fim-esquerda: 34mm;
+  --faixa-escuro-inicio-direita: 42mm;
+  --faixa-escuro-inicio-esquerda: 52mm;
+  --altura-topo-impressao: 28mm;
+  --altura-rodape-impressao: 12mm;
+  --margem-lateral-impressao: 15mm;
   --raio: 10px;
   --espaco: 1rem;
 }
@@ -54,6 +69,43 @@ body {
   background: var(--cor-alerta);
 }
 
+/* Accordion: o título (summary) abre e fecha o cartão */
+.acordeao__titulo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espaco);
+  cursor: pointer;
+  list-style: none;
+}
+
+.acordeao__titulo::-webkit-details-marker {
+  display: none;
+}
+
+.acordeao__titulo h2 {
+  margin: 0;
+}
+
+.acordeao__titulo::after {
+  content: "▸";
+  color: var(--cor-destaque);
+  font-size: 1.4rem;
+  transition: transform 0.2s;
+}
+
+.acordeao[open] > .acordeao__titulo {
+  margin-bottom: var(--espaco);
+}
+
+.acordeao[open] > .acordeao__titulo::after {
+  transform: rotate(90deg);
+}
+
+.acordeao__titulo:hover h2 {
+  text-decoration: underline;
+}
+
 .tabela {
   width: 100%;
   border-collapse: collapse;
@@ -97,6 +149,27 @@ code {
 
 .botao-pdf:hover {
   filter: brightness(1.15);
+}
+
+/* Logo fixo de cada página do PDF: só aparece na impressão */
+.logo-pagina-senai,
+.faixa-pagina-senai {
+  display: none;
+}
+
+/* Estrutura de impressão (thead/tfoot repetem em cada página): na tela é invisível */
+.layout-impressao,
+.layout-impressao > thead,
+.layout-impressao > tbody,
+.layout-impressao > tfoot,
+.layout-impressao__linha,
+.layout-impressao__celula {
+  display: block;
+}
+
+.layout-impressao__topo,
+.layout-impressao__rodape {
+  display: none;
 }
 
 /* Cabeçalho padrão SENAI: só aparece na impressão (PDF) */
@@ -161,26 +234,136 @@ code {
     display: none;
   }
 
+  /* Sem margem da página: o Chrome não imprime data nem URL */
   @page {
     size: A4;
-    margin: 15mm;
+    margin: 0;
+  }
+
+  .faixa-pagina-senai {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: var(--largura-faixa-impressao);
+    height: 297mm;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .faixa-pagina-senai::before,
+  .faixa-pagina-senai::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .faixa-pagina-senai::before {
+    background: var(--cor-senai-azul-claro);
+    clip-path: polygon(0 0, 100% 0, 100% var(--faixa-claro-fim-direita),
+      0 var(--faixa-claro-fim-esquerda));
+  }
+
+  .faixa-pagina-senai::after {
+    background: var(--cor-senai-azul-escuro);
+    clip-path: polygon(0 var(--faixa-escuro-inicio-esquerda),
+      100% var(--faixa-escuro-inicio-direita), 100% 100%, 0 100%);
+  }
+
+  .logo-pagina-senai {
+    display: block;
+    position: fixed;
+    top: var(--topo-logo-impressao);
+    right: var(--lado-logo-impressao);
+    width: var(--largura-logo-impressao);
+    height: auto;
+  }
+
+  .layout-impressao {
+    display: table;
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .layout-impressao > thead {
+    display: table-header-group;
+  }
+
+  .layout-impressao > tbody {
+    display: table-row-group;
+  }
+
+  .layout-impressao > tfoot {
+    display: table-footer-group;
+  }
+
+  .layout-impressao__linha {
+    display: table-row;
+  }
+
+  .layout-impressao__celula {
+    display: table-cell;
+    padding: 0;
+    border: 0;
+  }
+
+  .layout-impressao__topo {
+    display: block;
+    height: var(--altura-topo-impressao);
+  }
+
+  .layout-impressao__rodape {
+    display: block;
+    height: var(--altura-rodape-impressao);
+  }
+
+  html,
+  body,
+  .pagina,
+  .cartao {
+    height: auto;
+    overflow: visible;
   }
 
   body {
+    margin: 0;
     background: #ffffff;
   }
 
-  .botao-pdf {
+  .botao-pdf,
+  .acordeao__titulo::after {
     display: none;
   }
 
   .pagina {
     max-width: none;
-    padding: 0;
+    padding: 0 var(--margem-lateral-impressao) 0 var(--margem-esquerda-impressao);
   }
 
+  /* Cartões são mais altos que uma página: podem quebrar; só os itens pequenos não */
   .cartao {
+    background: transparent;
+    border: 1px solid var(--cor-impressao);
+    box-shadow: none;
+    break-inside: auto;
+  }
+
+  tr,
+  li,
+  pre.codigo {
     break-inside: avoid;
+  }
+
+  /* A linha do layout contém a página toda: tem de poder quebrar */
+  .layout-impressao__linha {
+    break-inside: auto;
+  }
+
+  h2,
+  h3 {
+    break-after: avoid;
   }
 
   .codigo,

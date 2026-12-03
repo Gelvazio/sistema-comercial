@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sistema Comercial — Atividades | Banco de Dados</title>
-  <link rel="stylesheet" href="atividades.css">
+  <link rel="stylesheet" href="atividades.css?v=2">
 </head>
 <body>
   <main class="pagina">
@@ -14,8 +14,8 @@
       <button type="button" class="botao-pdf" id="botao-exportar-pdf">📄 Exportar em PDF</button>
     </header>
 
-    <article class="cartao">
-      <h2>Atividade 1 — Criar a tabela <code>cliente</code></h2>
+    <details class="cartao acordeao">
+      <summary class="acordeao__titulo"><h2>Atividade 1 — Criar a tabela <code>cliente</code></h2></summary>
       <p><strong>Capacidade:</strong> aplicar comandos DDL na criação de tabelas, definindo
         tipos de dados e restrições coerentes com o dado guardado.</p>
 
@@ -53,10 +53,10 @@
       <p>Os critérios de avaliação da Atividade 1 estão no cartão
         <strong>Critérios de avaliação da Atividade 1</strong>, depois do material de
         apoio.</p>
-    </article>
+    </details>
 
-    <article class="cartao">
-      <h2>Como colocar o tipo em cada coluna</h2>
+    <details class="cartao acordeao">
+      <summary class="acordeao__titulo"><h2>Como colocar o tipo em cada coluna</h2></summary>
       <p>Cada coluna segue sempre a mesma ordem:</p>
       <pre class="codigo"><code>nome_da_coluna  TIPO  REGRAS</code></pre>
       <p>Veja na tabela <code>produto</code>, que já existe no sistema:</p>
@@ -122,10 +122,10 @@
           <tr><td><code>REFERENCES tabela(coluna)</code></td><td>Liga a coluna a outra tabela (chave estrangeira)</td></tr>
         </tbody>
       </table>
-    </article>
+    </details>
 
-    <article class="cartao cartao--alerta">
-      <h2>Perguntas para decidir o tipo</h2>
+    <details class="cartao cartao--alerta acordeao">
+      <summary class="acordeao__titulo"><h2>Perguntas para decidir o tipo</h2></summary>
       <ol>
         <li><strong>Vou fazer conta com esse dado?</strong> Se não, provavelmente é texto,
           mesmo que só tenha números (pense no telefone: tem <code>( )</code>, <code>-</code>,
@@ -139,10 +139,10 @@
         <li><strong>Existe valor impossível?</strong> (idade negativa, salário negativo) →
           <code>CHECK</code>.</li>
       </ol>
-    </article>
+    </details>
 
-    <article class="cartao">
-      <h2>Critérios de avaliação da Atividade 1</h2>
+    <details class="cartao acordeao">
+      <summary class="acordeao__titulo"><h2>Critérios de avaliação da Atividade 1</h2></summary>
       <table class="tabela">
         <thead>
           <tr><th>Critério</th><th>Atende / Não atende</th></tr>
@@ -156,10 +156,10 @@
           <tr><td>Cada coluna tem um comentário justificando o tipo escolhido</td><td></td></tr>
         </tbody>
       </table>
-    </article>
+    </details>
 
-    <article class="cartao">
-      <h2>Atividade 2 — Criar a tabela <code>usuario</code> do sistema</h2>
+    <details class="cartao acordeao">
+      <summary class="acordeao__titulo"><h2>Atividade 2 — Criar a tabela <code>usuario</code> do sistema</h2></summary>
       <p><strong>Capacidade:</strong> aplicar comandos DDL com identidade, restrições
         <code>UNIQUE</code> e <code>CHECK</code> e valores padrão na criação de uma tabela.</p>
 
@@ -264,10 +264,10 @@
           </tr>
         </tbody>
       </table>
-    </article>
+    </details>
 
-    <article class="cartao">
-      <h2>Atividade 3 — CRUD do sistema comercial por SQL</h2>
+    <details class="cartao acordeao">
+      <summary class="acordeao__titulo"><h2>Atividade 3 — CRUD do sistema comercial por SQL</h2></summary>
       <p><strong>Capacidade:</strong> aplicar comandos DML (<code>INSERT</code>,
         <code>SELECT</code>, <code>UPDATE</code> e <code>DELETE</code>) para manipular dados,
         protegendo o SQL contra injeção.</p>
@@ -368,10 +368,10 @@
         <strong>1 h 50 min</strong> para fazer e entregar, individualmente ou em equipe, com a
         ajuda do professor e dos colegas.
       </p>
-    </article>
+    </details>
 
-    <article class="cartao">
-      <h2>Critérios de avaliação da Atividade 3</h2>
+    <details class="cartao acordeao">
+      <summary class="acordeao__titulo"><h2>Critérios de avaliação da Atividade 3</h2></summary>
       <table class="tabela">
         <thead>
           <tr><th>Cadastro</th><th>Critério</th><th>Atende / Não atende</th></tr>
@@ -403,8 +403,163 @@
               <code>npm run dev</code></td><td></td></tr>
         </tbody>
       </table>
+    </details>
+
+    <article class="cartao">
+      <h2>Atividade 4 — Criar a tabela <code>categoria</code></h2>
+      <p><strong>Tempo sugerido:</strong> cerca de 12 minutos.</p>
+      <p><strong>Capacidade:</strong> aplicar comandos DDL na criação de tabelas, definindo
+        chave primária e as restrições <code>NOT NULL</code> e <code>UNIQUE</code>.</p>
+
+      <h3>Contexto</h3>
+      <p>
+        Você, como aluno consultor, percebeu que os produtos do sistema comercial estão
+        misturados: bebidas, material de limpeza e papelaria aparecem todos juntos, e cada
+        vendedor escreve o tipo do produto de um jeito, e a mesma categoria acaba cadastrada duas
+        vezes. Para organizar os relatórios, o sistema precisa de uma lista única de
+        <strong>categorias</strong>, sem repetição.
+      </p>
+
+      <h3>Comando</h3>
+      <ol>
+        <li>Escreva o comando <code>CREATE TABLE categoria</code> com as colunas
+          <code>codigo</code> e <code>descricao</code>.</li>
+        <li>Faça do <code>codigo</code> a chave primária, gerada pelo banco.</li>
+        <li>Torne a <code>descricao</code> obrigatória e impeça que ela se repita.</li>
+        <li>Guarde a <code>descricao</code> como texto de tamanho variável, com até 60
+          letras.</li>
+        <li>Escreva um comentário (<code>-- ...</code>) ao lado de cada coluna justificando o
+          tipo e as regras escolhidas.</li>
+        <li>Cadastre 3 categorias com <code>INSERT</code> e liste com
+          <code>SELECT * FROM categoria;</code>.</li>
+        <li>Tente cadastrar uma categoria com o mesmo texto de outra e copie a mensagem de erro
+          do banco como comentário no script.</li>
+      </ol>
+
+      <h3>Resultado esperado</h3>
+      <ul>
+        <li>O script <code>CREATE TABLE categoria</code> executado sem erro no SQL Editor do
+          Supabase.</li>
+        <li>Ao lado de cada coluna, um comentário (<code>-- ...</code>) justificando o tipo e as
+          regras escolhidas.</li>
+        <li>3 categorias cadastradas e listadas com <code>SELECT</code>.</li>
+        <li>A mensagem de erro do <code>INSERT</code> repetido, copiada como comentário no
+          script.</li>
+      </ul>
+
+      <h3>Critérios de avaliação</h3>
+      <table class="tabela">
+        <thead>
+          <tr><th>Critério</th><th>Atende / Não atende</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>A tabela <code>categoria</code> foi criada sem erro, com as 2
+            colunas</td><td></td></tr>
+          <tr><td><code>codigo</code> é chave primária gerada pelo banco
+            (identity)</td><td></td></tr>
+          <tr><td><code>descricao</code> é <code>varchar(60)</code>, obrigatória e
+            <code>UNIQUE</code></td><td></td></tr>
+          <tr><td>Cada coluna tem um comentário justificando a escolha</td><td></td></tr>
+          <tr><td>3 categorias inseridas e listadas com <code>SELECT</code></td><td></td></tr>
+          <tr><td>O <code>INSERT</code> repetido foi recusado e o erro foi
+            registrado</td><td></td></tr>
+        </tbody>
+      </table>
+    </article>
+
+    <article class="cartao">
+      <h2>Atividade 5 — Criar a tabela <code>fornecedor</code></h2>
+      <p><strong>Tempo sugerido:</strong> cerca de 28 minutos.</p>
+      <p><strong>Capacidade:</strong> aplicar comandos DDL na criação de tabelas, escolhendo
+        tipos de dados de tamanho fixo e variável e restrições <code>UNIQUE</code> e
+        <code>CHECK</code>.</p>
+
+      <h3>Contexto</h3>
+      <p>
+        Você, como aluno consultor, foi chamado para organizar as compras do sistema comercial.
+        Hoje os dados de quem vende para a loja ficam em anotações soltas, com CNPJ escrito de
+        vários jeitos (com pontos, sem pontos, faltando dígitos) e o mesmo fornecedor cadastrado
+        duas vezes. O sistema precisa de uma tabela de <strong>fornecedores</strong> confiável.
+      </p>
+
+      <h3>Comando</h3>
+      <ol>
+        <li>Escreva o comando <code>CREATE TABLE fornecedor</code> com as colunas
+          <code>codigo</code>, <code>razao_social</code>, <code>cnpj</code>,
+          <code>telefone</code>, <code>email</code>, <code>cidade</code> e
+          <code>estado</code>.</li>
+        <li>Faça do <code>codigo</code> a chave primária, gerada pelo banco.</li>
+        <li>Torne obrigatórios <code>razao_social</code>, <code>cnpj</code>,
+          <code>cidade</code> e <code>estado</code>.</li>
+        <li>Guarde o <code>cnpj</code> só com os 14 números (sem pontos, barra e traço), sem
+          repetir entre fornecedores, e faça o banco recusar um CNPJ fora desse formato.</li>
+        <li>Escolha o tipo do <code>telefone</code> (guarda parênteses e traço) e do
+          <code>estado</code> (a sigla da UF, sempre 2 letras), como na Atividade 1.</li>
+        <li>Escreva um comentário (<code>-- ...</code>) ao lado de cada coluna justificando o
+          tipo e as regras escolhidas.</li>
+        <li>Cadastre 2 fornecedores com <code>INSERT</code> e liste com
+          <code>SELECT * FROM fornecedor;</code>.</li>
+        <li>Tente cadastrar um CNPJ repetido e um CNPJ com pontuação e copie as mensagens de
+          erro do banco como comentário no script.</li>
+      </ol>
+
+      <h3>Resultado esperado</h3>
+      <ul>
+        <li>O script <code>CREATE TABLE fornecedor</code> executado sem erro no SQL Editor do
+          Supabase.</li>
+        <li>Ao lado de cada coluna, um comentário (<code>-- ...</code>) justificando o tipo e as
+          regras escolhidas.</li>
+        <li>2 fornecedores cadastrados e listados com <code>SELECT</code>.</li>
+        <li>Um <code>INSERT</code> com CNPJ repetido ou com pontuação recusado pelo banco.</li>
+      </ul>
+
+      <h3>Critérios de avaliação</h3>
+      <table class="tabela">
+        <thead>
+          <tr><th>Critério</th><th>Atende / Não atende</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>A tabela <code>fornecedor</code> foi criada sem erro, com as 7
+            colunas</td><td></td></tr>
+          <tr><td><code>codigo</code> é chave primária gerada pelo banco
+            (identity)</td><td></td></tr>
+          <tr><td>Os campos obrigatórios têm <code>NOT NULL</code></td><td></td></tr>
+          <tr><td><code>cnpj</code> tem tamanho fixo, é <code>UNIQUE</code> e tem
+            <code>CHECK</code> do formato</td><td></td></tr>
+          <tr><td><code>telefone</code> é texto e <code>estado</code> tem 2
+            letras</td><td></td></tr>
+          <tr><td>2 fornecedores inseridos e listados com <code>SELECT</code></td><td></td></tr>
+          <tr><td>Os <code>INSERT</code> inválidos foram recusados e os erros
+            registrados</td><td></td></tr>
+          <tr><td>Cada coluna tem um comentário justificando a escolha</td><td></td></tr>
+        </tbody>
+      </table>
+
+      <h3>Material de apoio: validar o formato com <code>CHECK</code></h3>
+      <table class="tabela">
+        <thead>
+          <tr><th>Recurso</th><th>O que faz</th><th>Exemplo (outra coluna)</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>char(n)</code></td>
+            <td>Texto de tamanho fixo: sempre <em>n</em> caracteres</td>
+            <td><code>cep char(8)</code></td>
+          </tr>
+          <tr>
+            <td><code>CHECK (char_length(coluna) = n)</code></td>
+            <td>Só aceita textos com exatamente <em>n</em> caracteres</td>
+            <td><code>CHECK (char_length(cep) = 8)</code></td>
+          </tr>
+          <tr>
+            <td><code>CHECK (coluna ~ '^[0-9]+$')</code></td>
+            <td>Só aceita textos formados por números (expressão regular)</td>
+            <td><code>CHECK (cep ~ '^[0-9]{8}$')</code>: exatamente 8 números</td>
+          </tr>
+        </tbody>
+      </table>
     </article>
   </main>
-  <script type="module" src="atividades.js"></script>
+  <script type="module" src="atividades.js?v=2"></script>
 </body>
 </html>
