@@ -75,7 +75,7 @@
       <h3>Comando</h3>
       <ol>
         <li>Com <code>ALTER TABLE produto ADD COLUMN</code>, acrescente
-          <code>categoria_codigo</code> e <code>fornecedor_codigo</code>, ligando cada uma à
+          <code>id_categoria</code> e <code>fornecedor_codigo</code>, ligando cada uma à
           chave primária da tabela de origem com <code>REFERENCES</code>.</li>
         <li>Acrescente a coluna <code>estoque</code> (número inteiro), obrigatória, com valor
           padrão 0, que só aceite valores maiores ou iguais a zero.</li>
@@ -103,7 +103,7 @@
           <tr><th>Critério</th><th>Atende / Não atende</th></tr>
         </thead>
         <tbody>
-          <tr><td><code>categoria_codigo</code> e <code>fornecedor_codigo</code> foram criadas
+          <tr><td><code>id_categoria</code> e <code>fornecedor_codigo</code> foram criadas
             com <code>ADD COLUMN</code> e <code>REFERENCES</code> da tabela
             certa</td><td></td></tr>
           <tr><td><code>estoque</code> é inteiro, obrigatório, com padrão 0 e
@@ -495,7 +495,7 @@ CREATE TABLE aluno(
             <th>Relacionamento</th></tr>
         </thead>
         <tbody>
-          <tr><td><code>produto</code></td><td><code>categoria_codigo</code></td>
+          <tr><td><code>produto</code></td><td><code>id_categoria</code></td>
             <td><code>categoria</code></td><td>1:N</td></tr>
           <tr><td><code>produto</code></td><td><code>fornecedor_codigo</code></td>
             <td><code>fornecedor</code></td><td>1:N</td></tr>
