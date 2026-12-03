@@ -30,3 +30,7 @@ Projeto fora do quadro do banco (`criar_tarefa_mae` → `projeto_nao_encontrado`
 | CHAVE-AUTOMATICA-TAREFA-LOCAL.1 | Chave primária sempre gerada pelo banco e bloqueada na tela | PESADO | Claude Code (Sonnet) · xhigh | ✅ | — | — |
 | GRAPHIFY-AGENTS-TAREFA-LOCAL.1 | AGENTS.md manda ler e atualizar o graphify no início e a cada 5 pedidos | LEVE | Claude Code (Sonnet) · low | ✅ | — | — |
 | GRAPHIFY-AGENTS-TAREFA-LOCAL.2 | Ler o graphify a cada interação; agente Haiku atualiza ao fim de cada tarefa | LEVE | Claude Code (Haiku) · low | ✅ | — | .1 |
+| LOGISTICA-BASE-TAREFA-LOCAL.1 | Menu Logística e configuração dos cadastros (menuModulos, configCadastros, painel) | MEDIO | Claude Code (Sonnet) · medium | 🔄 | agente Sonnet | — |
+| LOGISTICA-BASE-TAREFA-LOCAL.2 | SQL de Depósito, Endereço, Unidade de Medida e Conversão (aluno e professor) | MEDIO | Claude Code (Sonnet) · medium | 🔄 | agente Sonnet | — |
+| LOGISTICA-BASE-TAREFA-LOCAL.3 | SQL de Transportadora e Veículo; ficha técnica e parâmetros de estoque no Produto | MEDIO | Claude Code (Sonnet) · medium | 🔄 | agente Sonnet | — |
+| LOGISTICA-BASE-TAREFA-LOCAL.4 | Banco: db/12-logistica, database.sql e migração | PESADO | Claude Code (Sonnet) · xhigh | 🔄 | agente Sonnet | — |
