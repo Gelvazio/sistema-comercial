@@ -1,4 +1,4 @@
-<!-- regra-id: global:skill-msep-conteudo-de-aula · versao: 2026-11-29 · origem: geo · base: novo -->
+<!-- regra-id: global:skill-msep-conteudo-de-aula · versao: 2026-11-30 07:25 · origem: geo · base: 4fca336f5a70 -->
 # 🎓 Conteúdo de sala de aula: sempre chamar a skill `msep`
 
 Decidido em 2026-11-29 (pedido do usuário). Vale para **todas as IAs e todos os agentes**

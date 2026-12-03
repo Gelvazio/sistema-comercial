@@ -1,4 +1,4 @@
-<!-- regra-id: global:index · versao: 2026-11-28 09:26 · origem: geo · base: 61e8f207fef2 -->
+<!-- regra-id: global:index · versao: 2026-12-03 07:04 · origem: geo · base: 87bbae59b562 -->
 # 📚 Índice das regras globais — ordem de leitura
 
 Porta de entrada das regras globais, na ordem de leitura: das que mais mudam o comportamento da IA
@@ -87,3 +87,4 @@ vale sempre.
 44. [habilidades-dr-eggbot.md](habilidades-dr-eggbot.md) — Habilidades do bot dr eggbot (Grok): qual usar para cada pedido; sem enviar nem comprar sem confirmação
 45. [saida-curta-e-log.md](saida-curta-e-log.md) — Comandos de quadro (criar, reservar, entregar, progresso) pelo `scripts/quadro_acao.mjs`: na conversa só `ok` ou `erro: …`; detalhe só no `logs/quadro-acao.log`, aberto apenas em erro
 46. [skill-msep-conteudo-de-aula.md](skill-msep-conteudo-de-aula.md) — Todo agente chama a skill `msep` ao criar plano de aula, prova, ementa, questões, atividades, aulas ou qualquer conteúdo de sala de aula
+47. [conversao-pdf-markdown.md](conversao-pdf-markdown.md) — Toda conversão de PDF (e Office) para Markdown usa a skill `markitdown` (MarkItDown da Microsoft, grátis e offline); nada de API paga nem conversor próprio

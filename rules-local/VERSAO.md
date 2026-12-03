@@ -2,7 +2,7 @@
 
 <!-- gerado por scripts/sincronizar.mjs; não editar -->
 
-- **Versão:** 2026-12-02-258a72e8
+- **Versão:** 2026-12-03-ffa479d5
 - **Algoritmo:** sha256 do texto (sem BOM, fim de linha LF); 16 caracteres por arquivo, 8 na versão
 - **Fonte:** https://github.com/Gelvazio/rules-ai/tree/main/regras
 
@@ -10,7 +10,7 @@
 
 | # | Arquivo | Código |
 |---|---------|--------|
-| 0 | INDEX.md | c43acfdef4ff8c23 |
+| 0 | INDEX.md | 32c41d09cdc47c6d |
 | 1 | sincronizar-regras-banco.md | 258a8ba527281e74 |
 | 2 | regra-maior.md | 667657d5b41156d1 |
 | 3 | opus-so-sob-pedido.md | 7bf821442250e40f |
@@ -27,7 +27,7 @@
 | 14 | comando-interrogacao.md | 518bacdb7810b51e |
 | 15 | quadro-de-tarefas.md | f07066a7e6cefa6e |
 | 16 | exibicao-de-status.md | c2d59a32c573e8eb |
-| 17 | git-geral.md | 4b6f59c332549958 |
+| 17 | git-geral.md | 776dbe33d9b8490b |
 | 18 | testes-validacao.md | eebac2ac3750680f |
 | 19 | codigo-limites-nomes.md | c7ea862619071fc4 |
 | 20 | codigo-solid.md | 00c1da3c4fd95047 |
@@ -56,7 +56,8 @@
 | 43 | estilo-resposta-curta.md | c4fb89cc28846c94 |
 | 44 | habilidades-dr-eggbot.md | 96e32866c719c616 |
 | 45 | saida-curta-e-log.md | 0cc7acb0597fdea7 |
-| 46 | skill-msep-conteudo-de-aula.md | 84dc3d4ebd7810f6 |
+| 46 | skill-msep-conteudo-de-aula.md | 03bca6ec8d246452 |
+| 47 | conversao-pdf-markdown.md | e241be4d5d6c1d56 |
 
 ## Pacote do rules-local (scripts e Jev)
 

@@ -1,4 +1,4 @@
-<!-- regra-id: global:git-geral · versao: 2026-11-07 08:19 · origem: geo · base: a4ccc138d94e -->
+<!-- regra-id: global:git-geral · versao: 2026-11-30 09:41 · origem: geo · base: be76848bfaea -->
 # 🔀 Git — regras comuns a todos os projetos
 
 > 🔒 **REGRA INVIOLÁVEL (C59):** cada subtarefa entregue = **1 commit + 1 push na `main`**, na hora, antes
