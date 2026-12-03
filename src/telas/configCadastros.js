@@ -1,5 +1,5 @@
 // Configuração dos cadastros: título, chave, campos do formulário e nomes das funções SQL.
-// Para criar um cadastro novo, basta acrescentar uma entrada aqui e o arquivo em src/cadastros.
+// Para criar um cadastro novo, basta acrescentar uma entrada aqui e o arquivo em src/aluno/<modulo> (e em src/professor/<modulo>).
 
 const SIGLAS_ESTADOS = [
   "AC", "AL", "AP", "AM", "BA", "CE", "DF", "ES", "GO", "MA", "MT", "MS", "MG", "PA",

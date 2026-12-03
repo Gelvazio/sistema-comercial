@@ -1,4 +1,4 @@
-import { textoSql, numeroSql } from "../base.js";
+import { textoSql, numeroSql } from "../../base.js";
 
 /**
  * CADASTRO DE CATEGORIA (versão do aluno).

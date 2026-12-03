@@ -2,19 +2,20 @@
 // Aqui ficam: modo professor, montagem segura de valores SQL e carga dos cadastros.
 
 const VALOR_MODO_PROFESSOR = "true";
-const PASTA_CADASTROS = "./cadastros/";
+// Cada módulo do menu tem uma pasta (cadastros, faturamento, compras, rh, financeiro,
+// relatorios, config) com um arquivo por tela, que só monta o texto dos comandos SQL:
+// - src/aluno/<módulo>/<tela>.js: versão do aluno, com as funções a fazer (TODO). Vai para o Git.
+// - src/professor/<módulo>/<tela>.js: mesmo nome e funções, já feitas. Fora do Git.
+const PASTA_ALUNO = "./aluno/";
 const PASTA_PROFESSOR = "./professor/";
 
-// Lista (sem carregar) os arquivos de src/cadastros. Os do aluno entram sempre.
-const arquivosAluno = import.meta.glob("./cadastros/*.js");
+// Lista (sem carregar) os arquivos do aluno. Entram sempre.
+const arquivosAluno = import.meta.glob("./aluno/*/*.js");
 
-// Os do professor (com as respostas) ficam em src/professor/, com o mesmo nome do arquivo do
-// aluno, e essa pasta não vai para o Git. Só entram no "npm run dev": no "npm run build"
+// Os do professor (com as respostas) só entram no "npm run dev": no "npm run build"
 // import.meta.env.DEV vira false e o Vite não coloca as respostas no dist.
 // Sem a pasta (máquina do aluno), nada aparece aqui e nada quebra.
-const arquivosProfessor = import.meta.env.DEV ? import.meta.glob("./professor/*.js") : {};
-
-const arquivosCadastro = { ...arquivosAluno, ...arquivosProfessor };
+const arquivosProfessor = import.meta.env.DEV ? import.meta.glob("./professor/*/*.js") : {};
 
 /**
  * Diz se o sistema está no modo professor (variável VITE_PROFESSOR do .env).
@@ -55,17 +56,40 @@ export function numeroSql(valor) {
 }
 
 /**
- * Carrega o módulo de um cadastro: o do professor (src/professor/<nome>.js) se estiver no
- * modo professor e o arquivo existir; senão, o do aluno (src/cadastros/<nome>.js).
- * @param {string} nome "produto", "cliente" ou "usuario".
- * @returns {Promise<object>} Módulo com as 4 funções do cadastro.
- * @throws {Error} Se o arquivo do cadastro não existir.
+ * Caminho, a partir de src, do arquivo do aluno de uma tela (usado nos avisos da tela).
+ * @param {string} modulo Pasta do módulo (cadastros, faturamento, compras...).
+ * @param {string} tela Nome do arquivo da tela, sem ".js".
+ * @returns {string} Ex.: "src/aluno/cadastros/produto.js".
  */
-export async function carregarCadastro(nome) {
-  const caminhoProfessor = `${PASTA_PROFESSOR}${nome}.js`;
-  const caminhoAluno = `${PASTA_CADASTROS}${nome}.js`;
-  const usaProfessor = isProfessor() && caminhoProfessor in arquivosCadastro;
-  const carregar = arquivosCadastro[usaProfessor ? caminhoProfessor : caminhoAluno];
-  if (!carregar) throw new Error(`Arquivo ${caminhoAluno} não encontrado.`);
+export function caminhoArquivoAluno(modulo, tela) {
+  return `src/aluno/${modulo}/${tela}.js`;
+}
+
+/**
+ * Carrega o arquivo de SQL de uma tela: o do professor (src/professor/<módulo>/<tela>.js) se
+ * estiver no modo professor e o arquivo existir; senão, o do aluno (src/aluno/<módulo>/<tela>.js).
+ * @param {string} modulo Pasta do módulo (cadastros, faturamento, compras...).
+ * @param {string} tela Nome do arquivo da tela, sem ".js".
+ * @returns {Promise<object>} Módulo com as funções que montam o SQL da tela.
+ * @throws {Error} Se o arquivo do aluno da tela não existir.
+ */
+export async function carregarTela(modulo, tela) {
+  const caminhoProfessor = `${PASTA_PROFESSOR}${modulo}/${tela}.js`;
+  const caminhoAluno = `${PASTA_ALUNO}${modulo}/${tela}.js`;
+  const usaProfessor = isProfessor() && caminhoProfessor in arquivosProfessor;
+  const carregar = usaProfessor ? arquivosProfessor[caminhoProfessor] : arquivosAluno[caminhoAluno];
+  if (!carregar) throw new Error(`Arquivo ${caminhoArquivoAluno(modulo, tela)} não encontrado.`);
   return carregar();
+}
+
+/**
+ * Pasta do módulo e nome da tela de uma página HTML aberta no painel, pelo endereço dela.
+ * Ex.: "/faturamento/orcamento.html" → { modulo: "faturamento", tela: "orcamento" }.
+ * @param {string} [caminho] Endereço da página; por padrão, o da página atual.
+ * @returns {{modulo: string, tela: string}} Módulo e tela.
+ */
+export function telaDaPagina(caminho = location.pathname) {
+  const partes = caminho.split("/").filter(Boolean);
+  const tela = (partes.pop() ?? "").replace(/\.html$/, "");
+  return { modulo: partes.pop() ?? "", tela };
 }

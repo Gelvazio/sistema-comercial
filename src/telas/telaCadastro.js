@@ -1,7 +1,7 @@
 // Tela genérica de cadastro (CRUD): consulta (filtros + tabela), formulário em modal e a caixa
-// "SQL executado". O SQL vem das funções de src/cadastros/<nome>.js (escritas pelos alunos);
+// "SQL executado". O SQL vem das funções de src/aluno/<módulo>/<nome>.js (escritas pelos alunos);
 // aqui só se executa.
-import { carregarCadastro } from "../base.js";
+import { caminhoArquivoAluno, carregarTela } from "../base.js";
 import { criarConsulta } from "../consulta/consulta.js";
 import { confirmar, criarModal } from "../modal.js";
 import { executarSql } from "../supabase.js";
@@ -191,10 +191,11 @@ async function executarAcao(contexto, acao, argumento, mostrarSucesso = true) {
   const nomeFuncao = config.funcoes[acao];
   let sql = "";
   try {
-    const modulo = await carregarCadastro(nome);
+    const pasta = config.modulo ?? "cadastros";
+    const modulo = await carregarTela(pasta, nome);
     sql = modulo[nomeFuncao](argumento);
     if (!sql) {
-      const aviso = `Escreva o SQL de ${nomeFuncao} em src/cadastros/${nome}.js`;
+      const aviso = `Escreva o SQL de ${nomeFuncao} em ${caminhoArquivoAluno(pasta, nome)}`;
       mostrarCaixaSql(caixa, "", aviso, true);
       return null;
     }
