@@ -644,7 +644,9 @@ html:has(.tela-html),
   top: 0;
 }
 
-.itens input {
+/* Campos da tabela de itens (inputs e combobox de produto/fornecedor) com o mesmo visual */
+.itens input,
+.itens select {
   box-sizing: border-box;
   width: 100%;
   min-width: 60px;
@@ -654,6 +656,11 @@ html:has(.tela-html),
   background: var(--cor-fundo);
   border: 1px solid var(--cor-borda);
   border-radius: var(--raio);
+}
+
+.itens select {
+  min-width: 180px;
+  cursor: pointer;
 }
 
 .itens .botao,
