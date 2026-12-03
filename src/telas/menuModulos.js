@@ -20,7 +20,6 @@ export const MENU_MODULOS = {
     { titulo: "Nota Fiscal", pagina: "/faturamento/nota-fiscal.html" },
   ],
   compras: [
-    { titulo: "Fornecedor", cadastro: "fornecedor" },
     { titulo: "Pedido de Compra" },
     { titulo: "Entrada de Mercadoria" },
   ],
