@@ -75,8 +75,9 @@ h3 {
 
 /* Botões */
 .botao {
-  padding: 8px 14px;
+  padding: 3px 12px;
   font: inherit;
+  font-size: 0.85rem;
   color: var(--cor-texto);
   background: var(--cor-superficie);
   border: 1px solid var(--cor-borda);
@@ -205,7 +206,7 @@ h3 {
   align-items: center;
   justify-content: space-between;
   gap: var(--espaco);
-  padding: var(--espaco);
+  padding: 6px var(--espaco);
   color: var(--cor-sobre-primaria);
   background: var(--cor-primaria);
   border-bottom: 4px solid var(--cor-secundaria);
@@ -224,12 +225,12 @@ h3 {
 }
 
 .logo__icone {
-  width: 40px;
-  height: 40px;
+  width: 30px;
+  height: 30px;
 }
 
 .logo__texto {
-  font-size: 1.5rem;
+  font-size: 1.25rem;
   font-weight: 800;
   letter-spacing: -0.5px;
 }
@@ -283,9 +284,9 @@ h3 {
 .menu-principal__item {
   position: relative;
   z-index: 1;
-  padding: 6px 12px;
+  padding: 3px 12px;
   font: inherit;
-  font-size: 1.05rem;
+  font-size: 0.85rem;
   font-weight: 700;
   letter-spacing: 0.5px;
   color: var(--cor-sobre-primaria);
@@ -360,7 +361,7 @@ h3 {
 }
 
 .menu-principal__separador {
-  font-size: 1.05rem;
+  font-size: 0.85rem;
   font-weight: 700;
   opacity: 0.4;
 }
@@ -401,8 +402,8 @@ h3 {
   position: relative;
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  padding: var(--espaco);
+  gap: 6px;
+  padding: 8px var(--espaco);
   max-width: var(--largura-maxima);
   margin: 0 auto;
 }
@@ -410,8 +411,9 @@ h3 {
 .menu__item {
   position: relative;
   z-index: 1;
-  padding: 8px 18px;
+  padding: 3px 12px;
   font: inherit;
+  font-size: 0.85rem;
   color: var(--cor-texto);
   background: var(--cor-superficie);
   border: 1px solid var(--cor-borda);

@@ -81,8 +81,9 @@
 }
 
 .filtro__consultar {
-  padding: 4px 14px;
+  padding: 3px 12px;
   font: inherit;
+  font-size: 0.85rem;
   font-weight: 600;
   color: #fff;
   background: #2e9e48;
