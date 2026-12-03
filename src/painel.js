@@ -12,21 +12,78 @@ const CLASSE_ATIVO = "menu__item--ativo";
 const CLASSE_MODULO_ATIVO = "menu-principal__item--ativo";
 // Só os botões de módulo; o link NORA AI abre outro app numa aba nova.
 const SELETOR_ITENS_MODULO = "#menu-principal [data-modulo]";
+// Guarda no navegador o módulo e a tela abertos: { modulo, tela } (tela = título da tela).
+const CHAVE_MENU_SALVO = "sistemaComercial.menu";
 
 /**
- * Leva o indicador deslizante até o botão do módulo selecionado (posição e tamanho dele).
+ * Grava no localStorage o módulo e a tela abertos; ignora erro (armazenamento indisponível).
+ * @param {string} modulo Chave do módulo em MENU_MODULOS.
+ * @param {string} tituloTela Título da tela aberta.
  * @returns {void}
  */
-function moverIndicador() {
-  const indicador = document.getElementById("indicador-modulo");
-  const ativo = document.querySelector(`.${CLASSE_MODULO_ATIVO}`);
-  if (!indicador) return;
-  // Atividades fica fora do menu (no lugar do nome): sem módulo ativo, o indicador some.
-  indicador.classList.toggle("menu-principal__indicador--visivel", Boolean(ativo));
+function gravarMenuSalvo(modulo, tituloTela) {
+  try {
+    localStorage.setItem(CHAVE_MENU_SALVO, JSON.stringify({ modulo, tela: tituloTela }));
+  } catch {
+    // Sem localStorage: o painel segue sem lembrar a tela.
+  }
+}
+
+/**
+ * Lê o módulo e a tela salvos e confere se ainda existem em MENU_MODULOS.
+ * @returns {{modulo: string, tela: string}|null} Menu salvo válido, ou null para usar o padrão.
+ */
+function lerMenuSalvo() {
+  try {
+    const salvo = JSON.parse(localStorage.getItem(CHAVE_MENU_SALVO));
+    const telas = Object.hasOwn(MENU_MODULOS, salvo?.modulo) ? MENU_MODULOS[salvo.modulo] : [];
+    if (!telas.some((tela) => tela.titulo === salvo.tela)) return null;
+    return { modulo: salvo.modulo, tela: salvo.tela };
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Coloca um indicador deslizante sobre o botão ativo (posição e tamanho dele).
+ * @param {HTMLElement} indicador Elemento do indicador.
+ * @param {HTMLElement|null} ativo Botão ativo; sem ele o indicador some.
+ * @param {string} classeVisivel Classe que mostra o indicador.
+ * @returns {void}
+ */
+function posicionarIndicador(indicador, ativo, classeVisivel) {
+  indicador.classList.toggle(classeVisivel, Boolean(ativo));
   if (!ativo) return;
   indicador.style.width = `${ativo.offsetWidth}px`;
   indicador.style.height = `${ativo.offsetHeight}px`;
   indicador.style.transform = `translate(${ativo.offsetLeft}px, ${ativo.offsetTop}px)`;
+}
+
+/**
+ * Leva o indicador deslizante até o botão do módulo selecionado.
+ * Atividades fica fora do menu (no lugar do nome): sem módulo ativo, o indicador some.
+ * @returns {void}
+ */
+function moverIndicador() {
+  const indicador = document.getElementById("indicador-modulo");
+  if (!indicador) return;
+  const ativo = document.querySelector(`.${CLASSE_MODULO_ATIVO}`);
+  posicionarIndicador(indicador, ativo, "menu-principal__indicador--visivel");
+}
+
+// Indicador do submenu: um só elemento, reaproveitado ao trocar de módulo (assim ele corre
+// de um botão para o outro, como no menu principal).
+const indicadorSubmenu = document.createElement("span");
+indicadorSubmenu.className = "menu__indicador";
+indicadorSubmenu.setAttribute("aria-hidden", "true");
+
+/**
+ * Leva o indicador do submenu até o botão da tela selecionada.
+ * @returns {void}
+ */
+function moverIndicadorSubmenu() {
+  const ativo = document.querySelector(`#menu-cadastros .${CLASSE_ATIVO}`);
+  posicionarIndicador(indicadorSubmenu, ativo, "menu__indicador--visivel");
 }
 
 /**
@@ -65,21 +122,26 @@ function sincronizarSubmenuComPagina() {
   const telas = MENU_MODULOS.atividades;
   const indice = telas.findIndex((tela) => tela.pagina === caminho);
   if (indice < 0) return;
+  gravarMenuSalvo("atividades", telas[indice].titulo);
   document.querySelectorAll("#menu-cadastros .menu__item").forEach((botao) => {
     botao.classList.toggle(CLASSE_ATIVO, botao.textContent === telas[indice].titulo);
   });
+  moverIndicadorSubmenu();
 }
 
 /**
  * Abre uma tela do submenu: o cadastro, a página ou o aviso de tela em construção.
  * @param {HTMLButtonElement} botaoTela Botão da tela clicada.
  * @param {{titulo: string, cadastro?: string, pagina?: string}} tela Tela do módulo.
+ * @param {string} modulo Chave do módulo da tela, gravada no localStorage.
  * @returns {Promise<void>}
  */
-async function abrirTela(botaoTela, tela) {
+async function abrirTela(botaoTela, tela, modulo) {
+  gravarMenuSalvo(modulo, tela.titulo);
   document.querySelectorAll("#menu-cadastros .menu__item").forEach((botao) => {
     botao.classList.toggle(CLASSE_ATIVO, botao === botaoTela);
   });
+  moverIndicadorSubmenu();
   if (tela.pagina) return abrirPagina(tela);
   if (!tela.cadastro) {
     mostrarArea("modulo");
@@ -93,23 +155,26 @@ async function abrirTela(botaoTela, tela) {
 /**
  * Cria o botão de uma tela no submenu.
  * @param {{titulo: string, cadastro?: string}} tela Tela do módulo.
+ * @param {string} modulo Chave do módulo da tela.
  * @returns {HTMLButtonElement} Botão pronto.
  */
-function criarBotaoTela(tela) {
+function criarBotaoTela(tela, modulo) {
   const botao = document.createElement("button");
   botao.type = "button";
   botao.className = "menu__item";
   botao.textContent = tela.titulo;
-  botao.addEventListener("click", () => abrirTela(botao, tela));
+  botao.addEventListener("click", () => abrirTela(botao, tela, modulo));
   return botao;
 }
 
 /**
- * Marca o módulo no menu principal, monta o submenu com as telas dele e abre a primeira.
+ * Marca o módulo no menu principal, monta o submenu com as telas dele e abre a tela pedida
+ * (ou a primeira, se não for informada ou não existir).
  * @param {string} modulo Chave do módulo em MENU_MODULOS.
+ * @param {string} [tituloTela] Título da tela a abrir.
  * @returns {Promise<void>}
  */
-async function abrirModulo(modulo) {
+async function abrirModulo(modulo, tituloTela) {
   document.querySelectorAll(SELETOR_ITENS_MODULO).forEach((botao) => {
     const ativo = botao.dataset.modulo === modulo;
     botao.classList.toggle(CLASSE_MODULO_ATIVO, ativo);
@@ -119,10 +184,12 @@ async function abrirModulo(modulo) {
   botaoAtividades.classList.toggle("logo__botao--ativo", modulo === "atividades");
   botaoAtividades.toggleAttribute("aria-current", modulo === "atividades");
   moverIndicador();
-  const telas = MENU_MODULOS[modulo] ?? [];
-  const botoes = telas.map(criarBotaoTela);
-  document.getElementById("menu-cadastros").replaceChildren(...botoes);
-  if (botoes.length) await abrirTela(botoes[0], telas[0]);
+  const telas = Object.hasOwn(MENU_MODULOS, modulo) ? MENU_MODULOS[modulo] : [];
+  const botoes = telas.map((tela) => criarBotaoTela(tela, modulo));
+  document.getElementById("menu-cadastros").replaceChildren(indicadorSubmenu, ...botoes);
+  if (!botoes.length) return;
+  const indice = Math.max(0, telas.findIndex((tela) => tela.titulo === tituloTela));
+  await abrirTela(botoes[indice], telas[indice], modulo);
 }
 
 /**
@@ -137,7 +204,7 @@ function preencherCabecalho(usuario) {
 }
 
 /**
- * Inicia o painel: exige login, monta cabeçalho e menus.
+ * Inicia o painel: exige login, monta cabeçalho e menus e reabre o módulo e a tela salvos.
  * @returns {Promise<void>}
  */
 async function iniciar() {
@@ -153,7 +220,9 @@ async function iniciar() {
     .addEventListener("click", () => abrirModulo("atividades"));
   document.getElementById("quadro-pagina").addEventListener("load", sincronizarSubmenuComPagina);
   new ResizeObserver(moverIndicador).observe(document.getElementById("menu-principal"));
-  await abrirModulo(MODULO_INICIAL);
+  new ResizeObserver(moverIndicadorSubmenu).observe(document.getElementById("menu-cadastros"));
+  const salvo = lerMenuSalvo();
+  await abrirModulo(salvo?.modulo ?? MODULO_INICIAL, salvo?.tela);
 }
 
 iniciar();
