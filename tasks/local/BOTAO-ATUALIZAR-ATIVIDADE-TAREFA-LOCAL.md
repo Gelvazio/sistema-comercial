@@ -7,7 +7,7 @@
 - nivel: PESADO
 - modelo: Claude Code (Opus 5.5)
 - effort: xhigh
-- status: ✅
+- status: 🔄
 - descricao: nas páginas atividades*.html, ao lado do status, um botão "Atualizar" habilitado só
   quando o idatividade não está na tabela atividade; ao clicar, faz o INSERT (descrição = título,
   data de entrega = DDMM do ID) e vincula o status.
@@ -19,3 +19,9 @@
   estilo .status-atividade__atualizar em atividades.css.
 - verificacao: node --check e linhas ≤ 100 ok; npm run build ok, chunk com o botão (agente
   Haiku). Não testado no navegador.
+
+## BOTAO-ATUALIZAR-ATIVIDADE-TAREFA-LOCAL.2 — Cores do botão Atualizar
+- status: 🔄
+- em_uso_por: Claude Code (Opus 5.5)
+- descricao: fora do banco, fundo amarelo fraco piscando (habilitado); já no banco, fundo verde
+  claro e desabilitado.
