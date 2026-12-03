@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sistema Comercial — Atividades | Banco de Dados</title>
-  <link rel="stylesheet" href="atividades.css?v=3">
+  <link rel="stylesheet" href="atividades.css?v=5">
 </head>
 <body>
   <main class="pagina">
@@ -19,7 +19,112 @@
       <button type="button" class="botao-pdf" id="botao-exportar-pdf">📄 Exportar em PDF</button>
     </header>
 
-    <details class="cartao acordeao">
+    <details class="cartao acordeao" data-id-atividade="SC-0212-AC">
+      <summary class="acordeao__titulo"><h2>Atividade de controle — Criar a tabela <code>atividade</code></h2></summary>
+      <p><strong>Tempo sugerido:</strong> cerca de 20 minutos.</p>
+      <p><strong>Capacidade:</strong> aplicar comandos DDL com as restrições
+        <code>UNIQUE</code>, <code>CHECK</code> e <code>DEFAULT</code> e comandos DML para
+        registrar e atualizar dados.</p>
+
+      <h3>Contexto</h3>
+      <p>
+        Você, como aluno consultor, precisa mostrar ao professor em que ponto está cada
+        atividade do sistema comercial. Anotar no caderno não deixa rastro: o acompanhamento
+        tem que ficar no <strong>seu banco de dados</strong>. Ao lado do título de cada
+        atividade há um <strong>ID único</strong> (por exemplo, <code>SC-0212-A0</code>) e o
+        campo <strong>Status</strong>. Esse campo só funciona se a sua tabela
+        <code>atividade</code> existir e tiver uma linha com aquele ID.
+      </p>
+
+      <h3>Comando</h3>
+      <ol>
+        <li>Escreva o comando <code>CREATE TABLE atividade</code> com as colunas
+          <code>id</code>, <code>descricao</code>, <code>dataentrega</code>,
+          <code>status</code> e <code>idatividade</code>.</li>
+        <li>Faça do <code>id</code> a chave primária, gerada pelo banco.</li>
+        <li>Guarde a <code>descricao</code> (o título da atividade) como texto de até 200
+          letras, obrigatória.</li>
+        <li>Guarde a <code>dataentrega</code> como data, obrigatória.</li>
+        <li>Guarde o <code>status</code> como texto de até 12 letras, obrigatório, com valor
+          padrão <code>PENDENTE</code>, aceitando <strong>só</strong>
+          <code>PENDENTE</code>, <code>EM ANDAMENTO</code> e <code>CONCLUIDA</code> (escritos
+          assim, em maiúsculas e sem acento: são os valores que o campo Status grava).</li>
+        <li>Guarde o <code>idatividade</code> como texto de até 20 letras, obrigatório e sem
+          repetição: é o ID que aparece ao lado de cada atividade.</li>
+        <li>Escreva um comentário (<code>-- ...</code>) ao lado de cada coluna justificando o
+          tipo e as regras escolhidas.</li>
+        <li>Com <code>INSERT</code>, cadastre uma linha para cada atividade da tabela
+          <strong>IDs das atividades</strong> abaixo, sem informar o <code>status</code>.</li>
+        <li>Entre no sistema, abra <strong>Atividades</strong>, troque o Status de uma atividade
+          e confira a mudança com <code>SELECT * FROM atividade;</code>.</li>
+        <li>Tente cadastrar um ID repetido e um status fora da lista (por exemplo,
+          <code>FEITA</code>) e copie as mensagens de erro do banco como comentário no
+          script.</li>
+      </ol>
+
+      <h3>IDs das atividades</h3>
+      <table class="tabela">
+        <thead>
+          <tr><th><code>idatividade</code></th><th>Atividade</th><th><code>dataentrega</code></th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>SC-0212-AC</code></td><td>Atividade de controle — tabela atividade</td><td>02-12-2026</td></tr>
+          <tr><td><code>SC-0212-A0</code></td><td>Atividade 0 — tabela produto</td><td>02-12-2026</td></tr>
+          <tr><td><code>SC-0212-A1</code></td><td>Atividade 1 — tabela cliente</td><td>02-12-2026</td></tr>
+          <tr><td><code>SC-0212-A2</code></td><td>Atividade 2 — tabela usuario</td><td>02-12-2026</td></tr>
+          <tr><td><code>SC-0212-A3</code></td><td>Atividade 3 — CRUD do sistema comercial</td><td>02-12-2026</td></tr>
+          <tr><td><code>SC-0212-A4</code></td><td>Atividade 4 — tabela categoria</td><td>02-12-2026</td></tr>
+          <tr><td><code>SC-0212-A5</code></td><td>Atividade 5 — tabela fornecedor</td><td>02-12-2026</td></tr>
+          <tr><td><code>SC-0412-V1</code></td><td>Vendas 1 — alterar a tabela produto</td><td>04-12-2026</td></tr>
+          <tr><td><code>SC-0412-V2</code></td><td>Vendas 2 — tabela forma_pagamento</td><td>04-12-2026</td></tr>
+          <tr><td><code>SC-0412-V3</code></td><td>Vendas 3 — tabela venda</td><td>04-12-2026</td></tr>
+          <tr><td><code>SC-0412-V4</code></td><td>Vendas 4 — tabela item_venda</td><td>05-12-2026</td></tr>
+          <tr><td><code>SC-0412-V5</code></td><td>Vendas 5 — tabelas compra e item_compra</td><td>05-12-2026</td></tr>
+          <tr><td><code>SC-0412-V6</code></td><td>Vendas 6 — tabela movimentacao_estoque</td><td>05-12-2026</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Resultado esperado</h3>
+      <ul>
+        <li>A tabela <code>atividade</code> criada sem erro, com comentário em cada coluna.</li>
+        <li>As 13 atividades cadastradas com <code>INSERT</code>, todas com status
+          <code>PENDENTE</code> preenchido pelo valor padrão.</li>
+        <li>O status trocado pelo campo Status aparecendo no <code>SELECT</code>.</li>
+        <li>Os dois <code>INSERT</code> inválidos recusados, com os erros copiados como
+          comentário.</li>
+      </ul>
+
+      <h3>Critérios de avaliação</h3>
+      <table class="tabela">
+        <thead>
+          <tr><th>Critério</th><th>Atende / Não atende</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>A tabela <code>atividade</code> foi criada sem erro, com as 5 colunas</td><td></td></tr>
+          <tr><td><code>id</code> é chave primária gerada pelo banco (identity)</td><td></td></tr>
+          <tr><td><code>descricao</code> e <code>dataentrega</code> são obrigatórias, com os
+            tipos pedidos</td><td></td></tr>
+          <tr><td><code>status</code> tem padrão <code>PENDENTE</code> e <code>CHECK</code> com
+            os 3 valores</td><td></td></tr>
+          <tr><td><code>idatividade</code> é obrigatório e <code>UNIQUE</code></td><td></td></tr>
+          <tr><td>Cada coluna tem um comentário justificando a escolha</td><td></td></tr>
+          <tr><td>As 13 atividades foram cadastradas e o status trocado pelo sistema aparece no
+            <code>SELECT</code></td><td></td></tr>
+          <tr><td>Os <code>INSERT</code> inválidos foram recusados e os erros
+            registrados</td><td></td></tr>
+        </tbody>
+      </table>
+
+      <h3>Material de apoio: o que o campo Status faz no banco</h3>
+      <p>Ao abrir a página, o sistema lê os status:</p>
+      <pre class="codigo"><code>SELECT idatividade, status FROM atividade;</code></pre>
+      <p>Ao trocar o status de uma atividade, ele grava só a linha daquele ID:</p>
+      <pre class="codigo"><code>UPDATE atividade SET status = 'EM ANDAMENTO' WHERE idatividade = 'SC-0212-A0';</code></pre>
+      <p>Se nenhuma linha tiver o ID, o <code>UPDATE</code> não altera nada e o campo avisa
+        "ID não cadastrado na tabela atividade".</p>
+    </details>
+
+    <details class="cartao acordeao" data-id-atividade="SC-0212-A0">
       <summary class="acordeao__titulo"><h2>Atividade 0 — Criar a tabela <code>produto</code></h2></summary>
       <p><strong>Tempo sugerido:</strong> cerca de 15 minutos.</p>
       <p><strong>Capacidade:</strong> aplicar comandos DDL na criação de tabelas, definindo
@@ -77,7 +182,7 @@
       </table>
     </details>
 
-    <details class="cartao acordeao">
+    <details class="cartao acordeao" data-id-atividade="SC-0212-A1">
       <summary class="acordeao__titulo"><h2>Atividade 1 — Criar a tabela <code>cliente</code></h2></summary>
       <p><strong>Capacidade:</strong> aplicar comandos DDL na criação de tabelas, definindo
         tipos de dados e restrições coerentes com o dado guardado.</p>
@@ -221,7 +326,7 @@
       </table>
     </details>
 
-    <details class="cartao acordeao">
+    <details class="cartao acordeao" data-id-atividade="SC-0212-A2">
       <summary class="acordeao__titulo"><h2>Atividade 2 — Criar a tabela <code>usuario</code> do sistema</h2></summary>
       <p><strong>Capacidade:</strong> aplicar comandos DDL com identidade, restrições
         <code>UNIQUE</code> e <code>CHECK</code> e valores padrão na criação de uma tabela.</p>
@@ -329,7 +434,7 @@
       </table>
     </details>
 
-    <details class="cartao acordeao">
+    <details class="cartao acordeao" data-id-atividade="SC-0212-A3">
       <summary class="acordeao__titulo"><h2>Atividade 3 — CRUD do sistema comercial por SQL</h2></summary>
       <p><strong>Capacidade:</strong> aplicar comandos DML (<code>INSERT</code>,
         <code>SELECT</code>, <code>UPDATE</code> e <code>DELETE</code>) para manipular dados,
@@ -468,7 +573,7 @@
       </table>
     </details>
 
-    <details class="cartao acordeao">
+    <details class="cartao acordeao" data-id-atividade="SC-0212-A4">
       <summary class="acordeao__titulo"><h2>Atividade 4 — Criar a tabela <code>categoria</code></h2></summary>
       <p><strong>Tempo sugerido:</strong> cerca de 12 minutos.</p>
       <p><strong>Capacidade:</strong> aplicar comandos DDL na criação de tabelas, definindo
@@ -530,7 +635,7 @@
       </table>
     </details>
 
-    <details class="cartao acordeao">
+    <details class="cartao acordeao" data-id-atividade="SC-0212-A5">
       <summary class="acordeao__titulo"><h2>Atividade 5 — Criar a tabela <code>fornecedor</code></h2></summary>
       <p><strong>Tempo sugerido:</strong> cerca de 28 minutos.</p>
       <p><strong>Capacidade:</strong> aplicar comandos DDL na criação de tabelas, escolhendo

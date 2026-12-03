@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sistema Comercial — Vendas e Estoque | Banco de Dados</title>
-  <link rel="stylesheet" href="atividades.css?v=3">
+  <link rel="stylesheet" href="atividades.css?v=5">
 </head>
 <body>
   <main class="pagina">
@@ -20,8 +20,8 @@
       <button type="button" class="botao-pdf" id="botao-exportar-pdf">📄 Exportar em PDF</button>
     </header>
 
-    <article class="cartao cartao--alerta">
-      <h2>Antes de começar</h2>
+    <details class="cartao cartao--alerta acordeao" open>
+      <summary class="acordeao__titulo"><h2>Antes de começar</h2></summary>
       <p>
         Estas atividades continuam o sistema comercial da atividade anterior. As tabelas
         <code>produto</code>, <code>cliente</code>, <code>usuario</code>,
@@ -30,10 +30,15 @@
         chaves estrangeiras abaixo não funcionam.
       </p>
       <p>Execute todos os scripts no <strong>SQL Editor</strong> do Supabase.</p>
-    </article>
+      <p>
+        Ao lado de cada atividade há um <strong>ID</strong> e o campo <strong>Status</strong>.
+        Cadastre os IDs na tabela <code>atividade</code> (Atividade de controle, aula de
+        02-12-2026) e, ao trocar o status, ele é salvo no seu banco.
+      </p>
+    </details>
 
-    <article class="cartao">
-      <h2>Tempo sugerido</h2>
+    <details class="cartao acordeao">
+      <summary class="acordeao__titulo"><h2>Tempo sugerido</h2></summary>
       <table class="tabela">
         <thead>
           <tr><th>Atividade</th><th>Tempo</th></tr>
@@ -50,10 +55,10 @@
             <td><strong>cerca de 2 h</strong> (sem a 5: cerca de 1 h 35 min)</td></tr>
         </tbody>
       </table>
-    </article>
+    </details>
 
-    <article class="cartao">
-      <h2>Atividade 1 — Alterar a tabela <code>produto</code></h2>
+    <details class="cartao acordeao" data-id-atividade="SC-0412-V1">
+      <summary class="acordeao__titulo"><h2>Atividade 1 — Alterar a tabela <code>produto</code></h2></summary>
       <p><strong>Tempo sugerido:</strong> cerca de 20 minutos.</p>
       <p><strong>Capacidade:</strong> aplicar comandos DDL para alterar uma tabela existente,
         criando chaves estrangeiras e restrições <code>CHECK</code> e <code>DEFAULT</code>.</p>
@@ -110,10 +115,10 @@
             registrado</td><td></td></tr>
         </tbody>
       </table>
-    </article>
+    </details>
 
-    <article class="cartao">
-      <h2>Atividade 2 — Criar a tabela <code>forma_pagamento</code></h2>
+    <details class="cartao acordeao" data-id-atividade="SC-0412-V2">
+      <summary class="acordeao__titulo"><h2>Atividade 2 — Criar a tabela <code>forma_pagamento</code></h2></summary>
       <p><strong>Tempo sugerido:</strong> cerca de 5 minutos.</p>
       <p><strong>Capacidade:</strong> aplicar comandos DDL na criação de uma tabela de
         domínio, com chave primária, <code>NOT NULL</code> e <code>UNIQUE</code>.</p>
@@ -161,10 +166,10 @@
             <code>SELECT</code></td><td></td></tr>
         </tbody>
       </table>
-    </article>
+    </details>
 
-    <article class="cartao">
-      <h2>Atividade 3 — Criar a tabela <code>venda</code></h2>
+    <details class="cartao acordeao" data-id-atividade="SC-0412-V3">
+      <summary class="acordeao__titulo"><h2>Atividade 3 — Criar a tabela <code>venda</code></h2></summary>
       <p><strong>Tempo sugerido:</strong> cerca de 25 minutos.</p>
       <p><strong>Capacidade:</strong> aplicar comandos DDL na criação de uma tabela com
         várias chaves estrangeiras, valores padrão e <code>CHECK</code>.</p>
@@ -227,10 +232,10 @@
             registrados</td><td></td></tr>
         </tbody>
       </table>
-    </article>
+    </details>
 
-    <article class="cartao">
-      <h2>Atividade 4 — Criar a tabela <code>item_venda</code></h2>
+    <details class="cartao acordeao" data-id-atividade="SC-0412-V4">
+      <summary class="acordeao__titulo"><h2>Atividade 4 — Criar a tabela <code>item_venda</code></h2></summary>
       <p><strong>Tempo sugerido:</strong> cerca de 30 minutos.</p>
       <p><strong>Capacidade:</strong> aplicar comandos DDL para representar um
         relacionamento muitos-para-muitos com chave primária composta.</p>
@@ -299,10 +304,10 @@
             registrados</td><td></td></tr>
         </tbody>
       </table>
-    </article>
+    </details>
 
-    <article class="cartao">
-      <h2>Atividade 5 — Criar <code>compra</code> e <code>item_compra</code></h2>
+    <details class="cartao acordeao" data-id-atividade="SC-0412-V5">
+      <summary class="acordeao__titulo"><h2>Atividade 5 — Criar <code>compra</code> e <code>item_compra</code></h2></summary>
       <p><strong>Desafio para quem terminar antes.</strong></p>
       <p><strong>Tempo sugerido:</strong> cerca de 30 minutos.</p>
       <p><strong>Capacidade:</strong> aplicar, sem roteiro passo a passo, os comandos DDL de
@@ -357,10 +362,10 @@
             <td></td></tr>
         </tbody>
       </table>
-    </article>
+    </details>
 
-    <article class="cartao">
-      <h2>Atividade 6 — Criar a tabela <code>movimentacao_estoque</code></h2>
+    <details class="cartao acordeao" data-id-atividade="SC-0412-V6">
+      <summary class="acordeao__titulo"><h2>Atividade 6 — Criar a tabela <code>movimentacao_estoque</code></h2></summary>
       <p><strong>Tempo sugerido:</strong> cerca de 15 minutos.</p>
       <p><strong>Capacidade:</strong> aplicar comandos DDL com <code>CHECK</code> de lista de
         valores e chave estrangeira para criar um histórico de movimentos.</p>
@@ -427,10 +432,10 @@
             registrado</td><td></td></tr>
         </tbody>
       </table>
-    </article>
+    </details>
 
-    <article class="cartao">
-      <h2>Material de apoio</h2>
+    <details class="cartao acordeao">
+      <summary class="acordeao__titulo"><h2>Material de apoio</h2></summary>
 
       <h3>Chave estrangeira (<code>REFERENCES</code>)</h3>
       <p>
@@ -549,7 +554,7 @@ DETAIL: Key (turma_codigo)=(99) is not present in table "turma".</code></pre>
         primeiro ou usar um código que exista. O erro também aparece ao tentar apagar uma linha
         pai que ainda tem filhas ligadas a ela.
       </p>
-    </article>
+    </details>
   </main>
   <script type="module" src="atividades.js"></script>
 </body>

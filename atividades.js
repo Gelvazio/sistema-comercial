@@ -1,7 +1,9 @@
 /**
- * Página de atividades do sistema-comercial: botão que exporta a atividade em PDF.
+ * Página de atividades do sistema-comercial: botão que exporta a atividade em PDF e campo
+ * Status ao lado de cada atividade (salvo na tabela atividade do aluno).
  * Usa a impressão do navegador ("Salvar como PDF"); o CSS de impressão esconde o botão.
  */
+import { iniciarStatusAtividades } from "./src/statusAtividade.js";
 
 const ID_BOTAO_EXPORTAR_PDF = "botao-exportar-pdf";
 const SELETOR_PAGINA = "main.pagina";
@@ -235,7 +237,7 @@ function iniciarAcordeoesNaImpressao() {
 }
 
 /**
- * Inicia os recursos da página: cabeçalho SENAI e botão de PDF.
+ * Inicia os recursos da página: cabeçalho SENAI, botão de PDF e status das atividades.
  * @returns {void}
  */
 function iniciarPagina() {
@@ -245,6 +247,7 @@ function iniciarPagina() {
   montarLayoutImpressao();
   iniciarBotaoExportarPdf();
   iniciarAcordeoesNaImpressao();
+  iniciarStatusAtividades();
 }
 
 document.addEventListener("DOMContentLoaded", iniciarPagina);

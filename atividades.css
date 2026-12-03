@@ -175,6 +175,92 @@ body {
   transform: rotate(90deg);
 }
 
+/* Campo Status ao lado do título da atividade (salvo na tabela atividade) */
+.status-atividade {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.4rem;
+  margin-left: auto;
+  font-size: 0.85rem;
+  cursor: default;
+}
+
+.status-atividade__id {
+  padding: 0.15rem 0.5rem;
+  font-family: Consolas, "Courier New", monospace;
+  font-weight: 600;
+  color: var(--cor-destaque);
+  border: 1px dashed var(--cor-destaque);
+  border-radius: var(--raio);
+  user-select: all;
+  white-space: nowrap;
+}
+
+.status-atividade__copiar {
+  padding: 0.1rem 0.4rem;
+  font-size: 1rem;
+  line-height: 1;
+  color: var(--cor-destaque);
+  background: #ffffff;
+  border: 1px solid var(--cor-destaque);
+  border-radius: var(--raio);
+  cursor: pointer;
+}
+
+.status-atividade__copiar:hover {
+  color: #ffffff;
+  background: var(--cor-destaque);
+}
+
+/* Fundo do accordion: vermelho = ID fora da tabela atividade; azul = ID cadastrado;
+   verde = ID cadastrado e status CONCLUIDA */
+.cartao.acordeao--sem-vinculo {
+  background: #fdecec;
+  border-color: #f3b9b9;
+}
+
+.cartao.acordeao--vinculada {
+  background: #e8f1fc;
+  border-color: #b5cff0;
+}
+
+.cartao.acordeao--feita {
+  background: #e7f6ec;
+  border-color: #a9dbb9;
+}
+
+.status-atividade__campo {
+  padding: 0.25rem 0.5rem;
+  font: inherit;
+  color: var(--cor-texto);
+  background: #ffffff;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  cursor: pointer;
+}
+
+.status-atividade__campo:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.status-atividade__aviso {
+  flex-basis: 100%;
+  text-align: right;
+  font-size: 0.78rem;
+  color: #2f855a;
+}
+
+.status-atividade__aviso:empty {
+  display: none;
+}
+
+.status-atividade__aviso--erro {
+  color: #c53030;
+}
+
 .acordeao__titulo:hover h2 {
   text-decoration: underline;
 }
@@ -252,6 +338,12 @@ code {
 
 /* PDF: sem botão, sem fundo cinza, código legível e cartões sem quebra no meio */
 @media print {
+  .cartao.acordeao--sem-vinculo,
+  .cartao.acordeao--vinculada,
+  .cartao.acordeao--feita {
+    background: transparent;
+  }
+
   .cabecalho-senai {
     display: table;
     width: 100%;
@@ -406,6 +498,7 @@ code {
   }
 
   .botao-pdf,
+  .status-atividade,
   .acordeao__titulo::after {
     display: none;
   }
