@@ -7,6 +7,8 @@ dist
 src/professor/
 # Gabaritos SQL do professor: só no disco, nunca no Git (repositório público)
 db/*GABARITO*
+# Todo o banco num arquivo só: junta os gabaritos, então também fica fora do Git
+db/database.sql
 
 # Variáveis de ambiente com qualquer nome (.envDevelopment etc.); só o exemplo vai para o Git
 .env*
