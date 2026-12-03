@@ -140,11 +140,17 @@ h3 {
 .campo {
   display: grid;
   gap: 4px;
+  min-width: 0;
   font-weight: 600;
 }
 
+/* O campo ocupa só a sua coluna: sem isso o select cresce até a opção mais longa e sai
+   do cartão */
 .campo input,
 .campo select {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
   padding: 8px 10px;
   font: inherit;
   color: var(--cor-texto);
