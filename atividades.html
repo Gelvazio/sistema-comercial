@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sistema Comercial — Atividades | Banco de Dados</title>
-  <link rel="stylesheet" href="atividades.css?v=5">
+  <link rel="stylesheet" href="atividades.css?v=6">
 </head>
 <body>
   <main class="pagina">
@@ -63,7 +63,10 @@
       </ol>
 
       <h3>IDs das atividades</h3>
-      <table class="tabela">
+      <button type="button" class="botao-copiar-insert" id="botao-copiar-insert"
+        title="Copia o INSERT das atividades abaixo">⧉ <strong>INSERT</strong></button>
+      <span class="aviso-copia" id="aviso-copiar-insert" role="status"></span>
+      <table class="tabela" id="tabela-ids-atividades">
         <thead>
           <tr><th><code>idatividade</code></th><th>Atividade</th><th><code>dataentrega</code></th></tr>
         </thead>

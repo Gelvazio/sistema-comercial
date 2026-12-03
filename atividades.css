@@ -125,6 +125,27 @@ body {
   outline-offset: 2px;
 }
 
+/* Botão que copia o INSERT da tabela de IDs das atividades */
+.botao-copiar-insert {
+  padding: 0.35rem 0.9rem;
+  font-size: 0.95rem;
+  color: #ffffff;
+  background: var(--cor-destaque);
+  border: none;
+  border-radius: var(--raio);
+  cursor: pointer;
+}
+
+.botao-copiar-insert:hover {
+  filter: brightness(1.15);
+}
+
+.aviso-copia {
+  margin-left: 0.5rem;
+  font-size: 0.85rem;
+  color: #2f855a;
+}
+
 .cartao {
   background: var(--cor-cartao);
   border: 1px solid var(--cor-borda);
@@ -498,6 +519,8 @@ code {
   }
 
   .botao-pdf,
+  .botao-copiar-insert,
+  .aviso-copia,
   .status-atividade,
   .acordeao__titulo::after {
     display: none;
