@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="senai">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Estoque | Sistema Comercial</title>
+  </head>
+  <body class="tela-html">
+    <main class="area-cadastro">
+      <header>
+        <h2>Estoque</h2>
+        <p class="texto-apoio">Saldo de cada produto e o valor parado em estoque.</p>
+      </header>
+      <form id="formulario" class="formulario formulario--cadastro" novalidate>
+        <div class="campos-cabecalho">
+            <label class="campo"><span>Categoria</span><input type="text" name="categoria" placeholder="todas" /></label>
+            <label class="campo"><span>Fornecedor</span><input type="text" name="fornecedor" placeholder="todos" /></label>
+        </div>
+
+        <div class="rodape-tela">
+          <div class="formulario__botoes">
+            <button type="submit" class="botao botao--primario">Gerar relatório</button>
+            <button type="button" class="botao" id="botao-imprimir">Imprimir</button>
+            <button type="reset" class="botao">Limpar filtros</button>
+          </div>
+          <p id="aviso" class="mensagem mensagem--sucesso" role="status" hidden></p>
+        </div>
+
+        <fieldset class="itens">
+          <legend>Resultado</legend>
+          <div class="area-tabela">
+            <table class="tabela">
+              <thead><tr><th>Produto</th><th>Categoria</th><th>Estoque</th><th>Custo unitário</th><th>Valor em estoque</th></tr></thead>
+              <tbody></tbody>
+            </table>
+            <p class="texto-apoio">Escolha os filtros e clique em Gerar relatório.</p>
+          </div>
+        </fieldset>
+
+        <div class="rodape-tela">
+          <div class="totais">
+            <p class="totais__linha">Produtos: <strong>—</strong></p>
+            <p class="totais__linha totais__linha--total">Valor em estoque: <strong>—</strong></p>
+          </div>
+        </div>
+      </form>
+    </main>
+    <script type="module" src="/src/telas/relatorio.js"></script>
+  </body>
+</html>

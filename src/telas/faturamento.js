@@ -1,12 +1,14 @@
-// Telas de Faturamento em HTML (pedido de venda, orçamento e nota fiscal), abertas dentro do
+// Telas em HTML com itens (Faturamento e as de Compras com itens), abertas dentro do
 // painel. Aqui só a parte da tela: itens, subtotais e total. Ainda não grava no banco.
 import "../tema.js";
 import "../estilos/temas.css";
 import "../estilos/app.css";
 
 const SELETOR_CORPO_ITENS = "#itens tbody";
-const AVISO_SEM_BANCO =
-  "Tela em HTML: o salvamento no banco entra numa próxima atividade (tabelas venda e item_venda).";
+// O aviso pode vir da página (<body data-aviso="...">); senão, o padrão do faturamento.
+const AVISO_SEM_BANCO = document.body.dataset.aviso
+  ?? "Tela em HTML: o salvamento no banco entra numa próxima atividade "
+    + "(tabelas venda e item_venda).";
 
 /**
  * Converte o texto de um campo em número (vazio ou inválido vira 0; aceita vírgula).

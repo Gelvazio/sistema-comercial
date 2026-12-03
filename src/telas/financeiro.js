@@ -1,14 +1,16 @@
 // Telas do Financeiro em HTML (contas a pagar, contas a receber e caixa), abertas dentro do
 // painel. Os lançamentos ficam só na tela (memória da página): ainda não gravam no banco.
-// <body data-tipo="contas"> soma em aberto, pago e vencido; data-tipo="caixa" calcula o saldo.
+// <body data-tipo="contas"> soma em aberto, pago e vencido; data-tipo="caixa" calcula o saldo;
+// data-tipo="lista" conta os lançamentos e tira a média dos campos com data-nota.
+// Também serve às telas de Compras sem itens (tabela de preço e avaliação de fornecedor).
 import "../tema.js";
 import "../estilos/temas.css";
 import "../estilos/app.css";
 
 const SITUACOES_QUITADAS = ["Paga", "Recebida"];
 const SITUACAO_CANCELADA = "Cancelada";
-const AVISO_SEM_BANCO =
-  "Lançado só na tela: o salvamento no banco entra numa próxima atividade.";
+const AVISO_SEM_BANCO = document.body.dataset.aviso
+  ?? "Lançado só na tela: o salvamento no banco entra numa próxima atividade.";
 
 /**
  * Converte o texto de um valor em número (vazio ou inválido vira 0; aceita vírgula).
@@ -109,13 +111,48 @@ function resumirCaixa() {
 }
 
 /**
+ * Resumo da lista: quantidade de lançamentos e média das notas (data-media de cada linha).
+ * @returns {void}
+ */
+function resumirLista() {
+  const todas = linhas();
+  const quantidade = document.getElementById("resumo-quantidade");
+  if (quantidade) quantidade.textContent = String(todas.length);
+  const media = document.getElementById("resumo-media");
+  if (!media) return;
+  const soma = todas.reduce((total, linha) => total + numero(linha.dataset.media), 0);
+  media.textContent = todas.length ? (soma / todas.length).toFixed(1) : "—";
+}
+
+/**
  * Atualiza o resumo da página e a linha "nenhum lançamento".
  * @returns {void}
  */
 function atualizarResumo() {
   document.getElementById("sem-lancamentos").hidden = linhas().length > 0;
-  if (document.body.dataset.tipo === "caixa") resumirCaixa();
+  const tipo = document.body.dataset.tipo;
+  if (tipo === "caixa") resumirCaixa();
+  else if (tipo === "lista") resumirLista();
   else resumirContas();
+}
+
+/**
+ * Diz se a tela tem o campo "valor" (só então existe a coluna "Valor final").
+ * @param {HTMLFormElement} formulario Formulário da tela.
+ * @returns {boolean} true quando há o campo valor.
+ */
+function temValor(formulario) {
+  return Boolean(formulario.elements.valor);
+}
+
+/**
+ * Média dos campos marcados com data-nota (avaliações de 1 a 5).
+ * @param {HTMLFormElement} formulario Formulário da tela.
+ * @returns {number} Média, ou 0 sem notas.
+ */
+function mediaNotas(formulario) {
+  const notas = Array.from(formulario.querySelectorAll("[data-nota]"), (c) => numero(c.value));
+  return notas.length ? notas.reduce((a, b) => a + b, 0) / notas.length : 0;
 }
 
 /**
@@ -132,8 +169,11 @@ function criarLinha(formulario, dados) {
     celula.textContent = campo.type === "date" ? dataBr(valor) : valor;
     linha.append(celula);
   });
-  const total = document.createElement("td");
-  total.textContent = reais(valorFinal(dados));
+  if (temValor(formulario)) {
+    const total = document.createElement("td");
+    total.textContent = reais(valorFinal(dados));
+    linha.append(total);
+  }
   const remover = document.createElement("button");
   remover.type = "button";
   remover.className = "botao botao--perigo";
@@ -142,7 +182,7 @@ function criarLinha(formulario, dados) {
   remover.addEventListener("click", () => { linha.remove(); atualizarResumo(); });
   const acoes = document.createElement("td");
   acoes.append(remover);
-  linha.append(total, acoes);
+  linha.append(acoes);
   return linha;
 }
 
@@ -159,6 +199,7 @@ function lancar(formulario) {
   linha.dataset.situacao = dados.get("situacao") ?? "";
   linha.dataset.vencimento = dados.get("vencimento") ?? "";
   linha.dataset.tipo = dados.get("tipo") ?? "";
+  linha.dataset.media = String(mediaNotas(formulario));
   document.querySelector("#lancamentos tbody").append(linha);
   const aviso = document.getElementById("aviso");
   aviso.textContent = AVISO_SEM_BANCO;
@@ -179,7 +220,8 @@ function montarCabecalho(formulario) {
     titulo.textContent = campo.dataset.coluna;
     cabecalho.append(titulo);
   });
-  ["Valor final", ""].forEach((texto) => {
+  const extras = temValor(formulario) ? ["Valor final", ""] : [""];
+  extras.forEach((texto) => {
     const titulo = document.createElement("th");
     titulo.textContent = texto;
     cabecalho.append(titulo);

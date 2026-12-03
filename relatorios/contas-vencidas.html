@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="senai">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contas Vencidas | Sistema Comercial</title>
+  </head>
+  <body class="tela-html">
+    <main class="area-cadastro">
+      <header>
+        <h2>Contas Vencidas</h2>
+        <p class="texto-apoio">Contas a pagar e a receber vencidas, com os dias de atraso.</p>
+      </header>
+      <form id="formulario" class="formulario formulario--cadastro" novalidate>
+        <div class="campos-cabecalho">
+            <label class="campo"><span>Tipo</span><select name="tipo"><option>A pagar e a receber</option><option>A pagar</option><option>A receber</option></select></label>
+            <label class="campo"><span>Vencidas até</span><input type="date" name="data_fim" required /></label>
+        </div>
+
+        <div class="rodape-tela">
+          <div class="formulario__botoes">
+            <button type="submit" class="botao botao--primario">Gerar relatório</button>
+            <button type="button" class="botao" id="botao-imprimir">Imprimir</button>
+            <button type="reset" class="botao">Limpar filtros</button>
+          </div>
+          <p id="aviso" class="mensagem mensagem--sucesso" role="status" hidden></p>
+        </div>
+
+        <fieldset class="itens">
+          <legend>Resultado</legend>
+          <div class="area-tabela">
+            <table class="tabela">
+              <thead><tr><th>Tipo</th><th>Fornecedor / Cliente</th><th>Descrição</th><th>Vencimento</th><th>Dias de atraso</th><th>Valor</th></tr></thead>
+              <tbody></tbody>
+            </table>
+            <p class="texto-apoio">Escolha os filtros e clique em Gerar relatório.</p>
+          </div>
+        </fieldset>
+
+        <div class="rodape-tela">
+          <div class="totais">
+            <p class="totais__linha">A pagar vencido: <strong>—</strong></p>
+            <p class="totais__linha totais__linha--total">A receber vencido: <strong>—</strong></p>
+          </div>
+        </div>
+      </form>
+    </main>
+    <script type="module" src="/src/telas/relatorio.js"></script>
+  </body>
+</html>

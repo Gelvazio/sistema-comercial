@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="senai">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pedido de Compra | Sistema Comercial</title>
+  </head>
+  <body class="tela-html" data-aviso="Tela em HTML: o salvamento no banco entra numa próxima atividade (tabelas compra e item_compra).">
+    <main class="area-cadastro">
+      <header>
+        <h2>Pedido de Compra</h2>
+        <p class="texto-apoio">Compra de produtos de um fornecedor: cabeçalho, itens, frete, desconto e total.</p>
+      </header>
+      <form id="formulario" class="formulario formulario--cadastro" novalidate>
+        <div class="campos-cabecalho">
+            <label class="campo"><span>Número</span><input type="number" name="numero" readonly placeholder="gerado pelo banco" /></label>
+            <label class="campo"><span>Data</span><input type="date" name="data_compra" required /></label>
+            <label class="campo"><span>Fornecedor</span><input type="text" name="fornecedor" required /></label>
+            <label class="campo"><span>Comprador</span><input type="text" name="comprador" placeholder="usuário que comprou" /></label>
+            <label class="campo"><span>Forma de pagamento</span><select name="forma_pagamento" required><option value="">Selecione…</option><option>Pix</option><option>Cartão de crédito</option><option>Cartão de débito</option><option>Dinheiro</option><option>Boleto</option><option>Transferência</option></select></label>
+            <label class="campo"><span>Previsão de entrega</span><input type="date" name="previsao" /></label>
+            <label class="campo"><span>Situação</span><select name="situacao"><option>Aberto</option><option>Enviado</option><option>Recebido</option><option>Cancelado</option></select></label>
+            <label class="campo campo--largo"><span>Observação</span><input type="text" name="observacao" /></label>
+        </div>
+
+        <fieldset class="itens">
+          <legend>Itens</legend>
+          <div class="area-tabela">
+            <table class="tabela" id="itens">
+              <thead><tr><th>Produto</th><th>Quantidade</th><th>Preço unitário</th><th>Subtotal</th><th></th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <button type="button" class="botao" id="botao-adicionar">+ Adicionar item</button>
+        </fieldset>
+
+        <div class="rodape-tela">
+          <div class="formulario__botoes">
+            <button type="submit" class="botao botao--primario">Salvar pedido</button>
+            <button type="reset" class="botao">Novo</button>
+          </div>
+          <div class="totais">
+            <p class="totais__linha">Produtos: <strong id="total-produtos">R$ 0,00</strong></p>
+              <label class="campo"><span>Frete (R$)</span><input type="number" name="frete" step="0.01" min="0" value="0" data-soma /></label>
+              <label class="campo"><span>Desconto (R$)</span><input type="number" name="desconto" step="0.01" min="0" value="0" data-subtrai /></label>
+            <p class="totais__linha totais__linha--total">Total: <strong id="total">R$ 0,00</strong></p>
+          </div>
+        </div>
+        <p id="aviso" class="mensagem mensagem--sucesso" role="status" hidden></p>
+      </form>
+    </main>
+
+    <template id="modelo-item">
+      <tr><td><input type="text" name="produto" required placeholder="descrição do produto" /></td><td><input type="number" name="quantidade" min="1" step="1" value="1" required /></td><td><input type="number" name="preco" min="0" step="0.01" value="0" required /></td><td data-subtotal>R$ 0,00</td><td><button type="button" class="botao botao--perigo" data-remover aria-label="Remover item">✕</button></td></tr>
+    </template>
+    <script type="module" src="/src/telas/faturamento.js"></script>
+  </body>
+</html>
