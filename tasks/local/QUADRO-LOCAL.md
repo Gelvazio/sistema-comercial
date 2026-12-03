@@ -20,3 +20,9 @@ Projeto fora do quadro do banco (`criar_tarefa_mae` → `projeto_nao_encontrado`
 | BOTAO-ATUALIZAR-ATIVIDADE-TAREFA-LOCAL.2 | Atualizar amarelo piscando fora do banco; verde claro e desligado no banco | MEDIO | Claude Code (Opus 5.5) · medium | ✅ | — | .1 |
 | DATABASE-UNICO-TAREFA-LOCAL.1 | db/database.sql com todas as tabelas (arquivos por menu mantidos) | PESADO | Claude Code (Opus 5.5) · xhigh | ✅ | — | — |
 | PASTAS-MODULOS-TAREFA-LOCAL.5 | Relatórios lendo do banco | PESADO | Claude Code (Opus 5.5) · xhigh | ✅ | — | .2, .3 |
+| COMBOS-CADASTROS-TAREFA-LOCAL.1 | Solicitação de Compra: setor e solicitante em combobox | MEDIO | Claude Code (Sonnet) · medium | 🔄 | agente Sonnet | — |
+| COMBOS-CADASTROS-TAREFA-LOCAL.2 | Cadastros Comprador e Conferente; combobox no Pedido e Recebimento | PESADO | Claude Code (Sonnet) · xhigh | 🔄 | agente Sonnet | — |
+| COMBOS-CADASTROS-TAREFA-LOCAL.3 | Documentos de compras de origem em combobox | MEDIO | Claude Code (Sonnet) · medium | 🔄 | agente Sonnet | — |
+| COMBOS-CADASTROS-TAREFA-LOCAL.4 | Faturamento: vendedor e pedido de venda em combobox | PESADO | Claude Code (Sonnet) · xhigh | 🔄 | agente Sonnet | — |
+| COMBOS-CADASTROS-TAREFA-LOCAL.5 | Contas a Receber: pedido de venda em combobox | MEDIO | Claude Code (Sonnet) · medium | 🔄 | agente Sonnet | — |
+| COMBOS-CADASTROS-TAREFA-LOCAL.6 | Banco: tabelas, colunas e migração | PESADO | Claude Code (Opus 5.5) · xhigh | 🔄 | Claude Code (Opus 5.5) | — |
