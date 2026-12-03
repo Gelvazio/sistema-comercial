@@ -1,5 +1,7 @@
 // Totais das telas de lançamentos (Financeiro e Compras sem itens), calculados sobre os
 // registros VISÍVEIS da consulta (os que passaram pelos filtros).
+// Cada registro é uma linha do banco (colunas com o nome dos campos da tela) mais `valorFinal`
+// e `media`, calculados em lancamentosCampos.js.
 // data-tipo="contas": em aberto, pago e vencido; "caixa": entradas, saídas e saldo;
 // "lista": quantidade e média das notas.
 import { mediaTexto, numero, reais } from "./lancamentosFormato.js";
@@ -30,7 +32,7 @@ function resumirContas(registros) {
   let quitado = 0;
   let vencido = 0;
   registros.forEach((registro) => {
-    const { situacao, vencimento } = registro.valores;
+    const { situacao, vencimento } = registro;
     const valor = numero(registro.valorFinal);
     if (situacao === SITUACAO_CANCELADA) return;
     if (SITUACOES_QUITADAS.includes(situacao)) {
@@ -55,7 +57,7 @@ function resumirCaixa(registros) {
   let saidas = 0;
   registros.forEach((registro) => {
     const valor = numero(registro.valorFinal);
-    if (registro.valores.tipo === "Entrada") entradas += valor;
+    if (registro.tipo === "Entrada") entradas += valor;
     else saidas += valor;
   });
   const inicial = numero(document.getElementById("saldo-inicial")?.value);

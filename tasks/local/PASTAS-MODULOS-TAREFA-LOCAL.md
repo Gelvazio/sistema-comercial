@@ -14,11 +14,15 @@
   (id pk, dados jsonb) com N parâmetros. Usuário aceitou ~2 milhões de tokens.
 
 ## PASTAS-MODULOS-TAREFA-LOCAL.1 — Base: carregador src/aluno e src/professor
-- status: 🔄
+- status: ✅
+- entrega: base.js com carregarTela, caminhoArquivoAluno e telaDaPagina; cadastros em src/aluno/cadastros.
 ## PASTAS-MODULOS-TAREFA-LOCAL.2 — Documentos com itens (Faturamento + Compras)
 - status: 🔄
 ## PASTAS-MODULOS-TAREFA-LOCAL.3 — Lançamentos (Financeiro + Compras)
-- status: 🔄
+- status: ✅
+- entrega: financeiro.js e lancamentos*.js pelo banco; aluno/professor de contas-pagar, contas-receber,
+  caixa, avaliacao-fornecedor, tabela-preco-fornecedor; db/08-lancamentos-GABARITO.sql (fora do Git).
+- verificacao: node --check em todos; npm run build ok (agente). Tabelas ainda não rodadas no Supabase.
 ## PASTAS-MODULOS-TAREFA-LOCAL.4 — RH e Config como cadastros; Parâmetros em jsonb
 - status: 🔄
 ## PASTAS-MODULOS-TAREFA-LOCAL.5 — Relatórios lendo do banco
