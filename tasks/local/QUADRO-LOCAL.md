@@ -10,6 +10,7 @@ Projeto fora do quadro do banco (`criar_tarefa_mae` → `projeto_nao_encontrado`
 | PASTAS-MODULOS-TAREFA-LOCAL.2 | Documentos com itens (Faturamento + Compras) no banco | PESADO | Claude Code (Sonnet) · xhigh | ✅ | — | .1 |
 | PASTAS-MODULOS-TAREFA-LOCAL.3 | Lançamentos (Financeiro + Compras) no banco | PESADO | Claude Code (Sonnet) · xhigh | ✅ | — | .1 |
 | PASTAS-MODULOS-TAREFA-LOCAL.4 | RH e Config como cadastros; Parâmetros em jsonb | PESADO | Claude Code (Sonnet) · xhigh | ✅ | — | .1 |
+| FILTRO-STATUS-ATIVIDADES-TAREFA-LOCAL.1 | Filtro por status nas atividades, salvo no localStorage por data | MEDIO | Claude Code (Opus 5.5) · medium | 🔄 | Claude Code (Opus 5.5) | — |
 | BOTAO-ATUALIZAR-ATIVIDADE-TAREFA-LOCAL.1 | Botão Atualizar insere a atividade que falta no banco | PESADO | Claude Code (Opus 5.5) · xhigh | ✅ | — | — |
 | BOTAO-ATUALIZAR-ATIVIDADE-TAREFA-LOCAL.2 | Atualizar amarelo piscando fora do banco; verde claro e desligado no banco | MEDIO | Claude Code (Opus 5.5) · medium | ✅ | — | .1 |
 | DATABASE-UNICO-TAREFA-LOCAL.1 | db/database.sql com todas as tabelas (arquivos por menu mantidos) | PESADO | Claude Code (Opus 5.5) · xhigh | ✅ | — | — |
