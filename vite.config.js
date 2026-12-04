@@ -2,7 +2,7 @@
 // A pasta nora-ai/ (app com scripts comuns, sem módulos) vai copiada inteira para o dist,
 // e img/ também (a logo que o PDF das atividades carrega em tempo de execução).
 import { defineConfig } from "vite";
-import { cpSync } from "node:fs";
+import { cpSync, existsSync } from "node:fs";
 import { basename, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -26,6 +26,16 @@ function copiarNoraAi() {
   };
 }
 
+/**
+ * Página da atividade resolvida (gabarito): fica fora do Git, então só entra no build se
+ * existir no disco.
+ * @returns {Record<string, string>} Entrada do Rollup, ou objeto vazio.
+ */
+function paginaAtividadeResolvida() {
+  const caminho = resolve(PASTA_RAIZ, "atividadeprodutofeita.html");
+  return existsSync(caminho) ? { atividadeProdutoFeita: caminho } : {};
+}
+
 export default defineConfig({
   plugins: [copiarNoraAi()],
   build: {
@@ -35,6 +45,7 @@ export default defineConfig({
         painel: resolve(PASTA_RAIZ, "painel.html"),
         atividades: resolve(PASTA_RAIZ, "atividades.html"),
         atividadesVendas: resolve(PASTA_RAIZ, "atividades-vendas.html"),
+        ...paginaAtividadeResolvida(),
         pedidoVenda: resolve(PASTA_RAIZ, "faturamento/pedido-venda.html"),
         orcamento: resolve(PASTA_RAIZ, "faturamento/orcamento.html"),
         notaFiscal: resolve(PASTA_RAIZ, "faturamento/nota-fiscal.html"),

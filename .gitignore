@@ -21,3 +21,7 @@ graphify-out/
 .agents/skills/*
 !.agents/skills/msep/
 
+
+# Atividade resolvida (gabarito): só no disco
+atividadeprodutofeita.html
+atividadeProdutoFeita.js
