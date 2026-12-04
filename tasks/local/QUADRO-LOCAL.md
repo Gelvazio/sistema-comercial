@@ -37,6 +37,6 @@ Projeto fora do quadro do banco (`criar_tarefa_mae` → `projeto_nao_encontrado`
 | AGENTE-POR-PEDIDO-TAREFA-LOCAL.1 | AGENTS.md: 1 agente novo a cada pedido do usuário | LEVE | Claude Code (Haiku) · low | ✅ | — | — |
 | LIDER-ORCAMENTO-AGENTS-TAREFA-LOCAL.1 | AGENTS.md: exceção por orçamento do 1 agente novo por pedido | LEVE | Claude Code (Sonnet) · low | ✅ | — | — |
 | ACCORDIONS-TIPO-INICIO-TAREFA-LOCAL.1 | Accordions de tipo das colunas no início das atividades | LEVE | Claude Code (Haiku 5.5) · low | ✅ | — | — |
-| NOTAS-ALUNOS-TAREFA-LOCAL.1 | Combobox de aluno, status por critério, nota e tabela notas no banco | PESADO | Claude Code (Sonnet) · xhigh | 🔄 | Claude Code (Sonnet) · agente 1 | — |
-| NOTAS-ALUNOS-TAREFA-LOCAL.2 | Critérios de avaliação em todas as atividades de Cadastros e CRUD | PESADO | Claude Code (Sonnet) · xhigh | 🔄 | Claude Code (Sonnet) · agente 2 | — |
-| NOTAS-ALUNOS-TAREFA-LOCAL.3 | Critérios de avaliação em todas as atividades de Vendas e Estoque | PESADO | Claude Code (Sonnet) · xhigh | 🔄 | Claude Code (Sonnet) · agente 3 | — |
+| NOTAS-ALUNOS-TAREFA-LOCAL.1 | Combobox de aluno, status por critério, nota e tabela notas no banco | PESADO | Claude Code (Sonnet) · xhigh | ✅ | — | — |
+| NOTAS-ALUNOS-TAREFA-LOCAL.2 | Critérios de avaliação em todas as atividades de Cadastros e CRUD | PESADO | Claude Code (Sonnet) · xhigh | ✅ | — | — |
+| NOTAS-ALUNOS-TAREFA-LOCAL.3 | Critérios de avaliação em todas as atividades de Vendas e Estoque | PESADO | Claude Code (Sonnet) · xhigh | ✅ | — | — |
