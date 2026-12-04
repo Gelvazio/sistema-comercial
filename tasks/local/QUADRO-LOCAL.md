@@ -41,3 +41,4 @@ Projeto fora do quadro do banco (`criar_tarefa_mae` → `projeto_nao_encontrado`
 | NOTAS-ALUNOS-TAREFA-LOCAL.2 | Critérios de avaliação em todas as atividades de Cadastros e CRUD | PESADO | Claude Code (Sonnet) · xhigh | ✅ | — | — |
 | NOTAS-ALUNOS-TAREFA-LOCAL.3 | Critérios de avaliação em todas as atividades de Vendas e Estoque | PESADO | Claude Code (Sonnet) · xhigh | ✅ | — | — |
 | ATIVIDADE-PRODUTO-FEITA-TAREFA-LOCAL.1 | Página atividadeprodutofeita.html com o script de produto no padrão SENAI e PDF | MEDIO | Claude Code (Sonnet) · medium | ✅ | — | — |
+| UM-ACORDEAO-POR-ATIVIDADE-TAREFA-LOCAL.1 | Um accordion Avaliação Atividades por página, com todas as tabelas de critérios | LEVE | Claude Code (Haiku 5.5) · low | 🔄 | Claude Code (Haiku 5.5) · agente | — |
