@@ -185,9 +185,9 @@
       </ul>
 
       <h3>Critérios de avaliação</h3>
-      <table class="tabela">
+      <table class="tabela criterios" data-atividade="SC-0212-AC">
         <thead>
-          <tr><th>Critério</th><th>Atende / Não atende</th></tr>
+          <tr><th>Critério</th><th>Status</th></tr>
         </thead>
         <tbody>
           <tr><td>A tabela <code>atividade</code> foi criada sem erro, com as 5 colunas</td><td></td></tr>
@@ -256,9 +256,9 @@
       </ul>
 
       <h3>Critérios de avaliação</h3>
-      <table class="tabela">
+      <table class="tabela criterios" data-atividade="SC-0212-A0">
         <thead>
-          <tr><th>Critério</th><th>Atende / Não atende</th></tr>
+          <tr><th>Critério</th><th>Status</th></tr>
         </thead>
         <tbody>
           <tr><td>A tabela <code>produto</code> foi criada sem erro, com as 3 colunas</td><td></td></tr>
@@ -315,9 +315,9 @@
 
     <details class="cartao acordeao">
       <summary class="acordeao__titulo"><h2>Critérios de avaliação da Atividade 1</h2></summary>
-      <table class="tabela">
+      <table class="tabela criterios" data-atividade="SC-0212-A1">
         <thead>
-          <tr><th>Critério</th><th>Atende / Não atende</th></tr>
+          <tr><th>Critério</th><th>Status</th></tr>
         </thead>
         <tbody>
           <tr><td>A tabela <code>cliente</code> foi criada sem erro, com as 7 colunas</td><td></td></tr>
@@ -380,9 +380,9 @@
       </ul>
 
       <h3>Critérios de avaliação</h3>
-      <table class="tabela">
+      <table class="tabela criterios" data-atividade="SC-0212-A2">
         <thead>
-          <tr><th>Critério</th><th>Atende / Não atende</th></tr>
+          <tr><th>Critério</th><th>Status</th></tr>
         </thead>
         <tbody>
           <tr><td>A tabela <code>usuario</code> foi criada sem erro, com as 5 colunas</td><td></td></tr>
@@ -544,35 +544,43 @@
 
     <details class="cartao acordeao">
       <summary class="acordeao__titulo"><h2>Critérios de avaliação da Atividade 3</h2></summary>
-      <table class="tabela">
+      <table class="tabela criterios" data-atividade="SC-0212-A3">
         <thead>
-          <tr><th>Cadastro</th><th>Critério</th><th>Atende / Não atende</th></tr>
+          <tr><th>Critério</th><th>Status</th></tr>
         </thead>
         <tbody>
-          <tr><td rowspan="5">Produto</td>
-            <td>Inclui um produto e ele aparece na listagem</td><td></td></tr>
-          <tr><td>A listagem vem ordenada pelo <code>codigo</code></td><td></td></tr>
-          <tr><td>Altera descrição e preço de um produto existente, só o escolhido</td><td></td></tr>
-          <tr><td>Exclui só o produto escolhido (o <code>DELETE</code> tem
-            <code>WHERE</code>)</td><td></td></tr>
-          <tr><td>Os valores usam <code>textoSql</code> e <code>numeroSql</code></td><td></td></tr>
-          <tr><td rowspan="5">Cliente</td>
-            <td>Inclui um cliente com os 6 campos informados e ele aparece na listagem</td><td></td></tr>
-          <tr><td>A listagem vem ordenada pelo <code>codigo</code></td><td></td></tr>
-          <tr><td>Altera os campos de um cliente existente, só o escolhido</td><td></td></tr>
-          <tr><td>Exclui só o cliente escolhido (o <code>DELETE</code> tem
-            <code>WHERE</code>)</td><td></td></tr>
-          <tr><td>Os valores usam <code>textoSql</code> e <code>numeroSql</code></td><td></td></tr>
-          <tr><td rowspan="5">Usuário</td>
-            <td>Inclui um usuário (nome, e-mail e perfil) e ele aparece na listagem</td><td></td></tr>
-          <tr><td>A listagem vem ordenada pelo <code>codigo</code></td><td></td></tr>
-          <tr><td>Altera nome, e-mail e perfil de um usuário existente, só o escolhido</td><td></td></tr>
-          <tr><td>Exclui só o usuário escolhido (o <code>DELETE</code> tem
-            <code>WHERE</code>)</td><td></td></tr>
-          <tr><td>Os valores usam <code>textoSql</code> e <code>numeroSql</code></td><td></td></tr>
-          <tr><td>Geral</td>
-            <td>O <code>.env</code> não foi enviado ao Git e o sistema roda com
-              <code>npm run dev</code></td><td></td></tr>
+          <tr><td><strong>Produto:</strong> inclui um produto e ele aparece na
+            listagem</td><td></td></tr>
+          <tr><td><strong>Produto:</strong> a listagem vem ordenada pelo
+            <code>codigo</code></td><td></td></tr>
+          <tr><td><strong>Produto:</strong> altera descrição e preço de um produto existente,
+            só o escolhido</td><td></td></tr>
+          <tr><td><strong>Produto:</strong> exclui só o produto escolhido (o
+            <code>DELETE</code> tem <code>WHERE</code>)</td><td></td></tr>
+          <tr><td><strong>Produto:</strong> os valores usam <code>textoSql</code> e
+            <code>numeroSql</code></td><td></td></tr>
+          <tr><td><strong>Cliente:</strong> inclui um cliente com os 6 campos informados e ele
+            aparece na listagem</td><td></td></tr>
+          <tr><td><strong>Cliente:</strong> a listagem vem ordenada pelo
+            <code>codigo</code></td><td></td></tr>
+          <tr><td><strong>Cliente:</strong> altera os campos de um cliente existente, só o
+            escolhido</td><td></td></tr>
+          <tr><td><strong>Cliente:</strong> exclui só o cliente escolhido (o
+            <code>DELETE</code> tem <code>WHERE</code>)</td><td></td></tr>
+          <tr><td><strong>Cliente:</strong> os valores usam <code>textoSql</code> e
+            <code>numeroSql</code></td><td></td></tr>
+          <tr><td><strong>Usuário:</strong> inclui um usuário (nome, e-mail e perfil) e ele
+            aparece na listagem</td><td></td></tr>
+          <tr><td><strong>Usuário:</strong> a listagem vem ordenada pelo
+            <code>codigo</code></td><td></td></tr>
+          <tr><td><strong>Usuário:</strong> altera nome, e-mail e perfil de um usuário
+            existente, só o escolhido</td><td></td></tr>
+          <tr><td><strong>Usuário:</strong> exclui só o usuário escolhido (o
+            <code>DELETE</code> tem <code>WHERE</code>)</td><td></td></tr>
+          <tr><td><strong>Usuário:</strong> os valores usam <code>textoSql</code> e
+            <code>numeroSql</code></td><td></td></tr>
+          <tr><td><strong>Geral:</strong> o <code>.env</code> não foi enviado ao Git e o
+            sistema roda com <code>npm run dev</code></td><td></td></tr>
         </tbody>
       </table>
     </details>
@@ -620,9 +628,9 @@
       </ul>
 
       <h3>Critérios de avaliação</h3>
-      <table class="tabela">
+      <table class="tabela criterios" data-atividade="SC-0212-A4">
         <thead>
-          <tr><th>Critério</th><th>Atende / Não atende</th></tr>
+          <tr><th>Critério</th><th>Status</th></tr>
         </thead>
         <tbody>
           <tr><td>A tabela <code>categoria</code> foi criada sem erro, com as 2
@@ -686,9 +694,9 @@
       </ul>
 
       <h3>Critérios de avaliação</h3>
-      <table class="tabela">
+      <table class="tabela criterios" data-atividade="SC-0212-A5">
         <thead>
-          <tr><th>Critério</th><th>Atende / Não atende</th></tr>
+          <tr><th>Critério</th><th>Status</th></tr>
         </thead>
         <tbody>
           <tr><td>A tabela <code>fornecedor</code> foi criada sem erro, com as 7
