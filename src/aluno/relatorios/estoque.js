@@ -35,6 +35,7 @@ export function relatorioEstoque(filtros) {
   // - Custo unitário = custo médio das entradas: sum(quantidade * preco) / sum(quantidade).
   // - Um WITH (CTE) deixa o SELECT mais legível: with saldo_produto as (...) select ...
   // - Categoria e fornecedor são opcionais (numeroSql devolve null para campo vazio). O
-  //   fornecedor é o da última entrada do produto (distinct on (id_produto) ... order by data desc).
+  //   fornecedor é o da última entrada do produto
+  //   (distinct on (id_produto) ... order by id_produto, data desc).
   return "";
 }

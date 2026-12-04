@@ -30,7 +30,8 @@ export function relatorioFluxoCaixa(filtros) {
   //   filtros.agrupar numa lista fixa (nunca coloque o texto da tela direto no SQL).
   // - case when tipo = 'Entrada' then valor else 0 end separa a entrada da saída ('Saída' com
   //   acento, como exige a tabela).
-  // - Saldo do período = entradas - saídas; saldo acumulado = sum(saldo) over (order by período).
+  // - Saldo do período = entradas - saídas; saldo acumulado =
+  //   sum(saldo) over (order by período).
   // - Ordene pela data, não pelo texto: use to_char só para mostrar (01/02 viria antes de 15/01).
   // - Período com between e ::date.
   return "";

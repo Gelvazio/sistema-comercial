@@ -38,6 +38,7 @@ export function relatorioVendas(filtros) {
   //   numeroSql devolve null para "Todos"; importe numeroSql de base.js).
   // - ORDER BY pela data e pelo número do pedido.
   // - Modelo de template (tabela fictícia "exemplo"):
-  //   `select e.nome as cliente from exemplo e where e.data >= ${textoSql(filtros.data_inicio)}::date`
+  //   `select e.nome as cliente from exemplo e
+  //    where e.data >= ${textoSql(filtros.data_inicio)}::date`
   return "";
 }
