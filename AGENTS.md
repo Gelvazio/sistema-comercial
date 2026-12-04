@@ -21,3 +21,21 @@ Vale só quando existir `graphify-out/GRAPH_REPORT.md` na pasta do projeto.
 - Exceção por orçamento: acima de 60% do limite de tokens da sessão (3 milhões), pedidos pequenos
   sobre o mesmo arquivo ou área podem ir juntos num só agente, com aviso de 1 linha ao usuário.
 - Ao terminar cada tarefa, 1 agente Haiku novo roda `graphify update .` (seção acima).
+
+<!-- rules-local:inicio -->
+## Regras globais (rules-local)
+
+No início da sessão, antes do primeiro pedido, rode na raiz do projeto:
+
+```
+node rules-local/sessao.mjs
+```
+
+Leia as linhas que começam com `rules-local:`:
+
+- `versão igual`, `sem acesso`, `nuvem inconsistente` ou `outra sessão`: siga o pedido.
+- `DISPARAR A SINCRONIZAÇÃO DE TASKS`: faça a sincronização de tasks antes do pedido, como manda
+  `rules-local/regras/rules-local.md`.
+
+Não edite a pasta `rules-local/` à mão. Ela é gerada pelo script.
+<!-- rules-local:fim -->

@@ -2,7 +2,7 @@
 
 <!-- gerado por scripts/sincronizar.mjs; não editar -->
 
-- **Versão:** 2026-12-03-ffa479d5
+- **Versão:** 2026-12-03-0739d4eb
 - **Algoritmo:** sha256 do texto (sem BOM, fim de linha LF); 16 caracteres por arquivo, 8 na versão
 - **Fonte:** https://github.com/Gelvazio/rules-ai/tree/main/regras
 
@@ -10,26 +10,26 @@
 
 | # | Arquivo | Código |
 |---|---------|--------|
-| 0 | INDEX.md | 32c41d09cdc47c6d |
+| 0 | INDEX.md | 33993ed0718079a7 |
 | 1 | sincronizar-regras-banco.md | 258a8ba527281e74 |
-| 2 | regra-maior.md | 667657d5b41156d1 |
+| 2 | regra-maior.md | f0e8ffc60460237e |
 | 3 | opus-so-sob-pedido.md | 7bf821442250e40f |
-| 4 | commit-por-subtarefa.md | 15d2b2fcff474990 |
-| 5 | limite-de-tokens.md | 7ace436eb6cbd47a |
-| 6 | estimativa-de-tokens.md | 26ae38f5b0c78f35 |
+| 4 | commit-por-subtarefa.md | 54d08835dd83d92d |
+| 5 | limite-de-tokens.md | 7808c1d6e661c230 |
+| 6 | estimativa-de-tokens.md | f5fbbef417d00abb |
 | 7 | inicio-de-conversa.md | c77602e643cfaf55 |
 | 8 | propagacao-regras-globais.md | d48affb3da88cc81 |
 | 9 | ciclo-da-task.md | 2d65d642da6ab445 |
-| 10 | niveis-e-modelos.md | 2800092145c70a10 |
-| 11 | frentes-e-reserva.md | f527fa06b3a59338 |
+| 10 | niveis-e-modelos.md | fbd88df463167295 |
+| 11 | frentes-e-reserva.md | 53ded2ba88b4f1b1 |
 | 12 | subtarefa-sem-duplicidade.md | 830dd1cb3fe628cd |
 | 13 | comando-ponto.md | 58c4f34888ddfc3a |
 | 14 | comando-interrogacao.md | 518bacdb7810b51e |
 | 15 | quadro-de-tarefas.md | f07066a7e6cefa6e |
 | 16 | exibicao-de-status.md | c2d59a32c573e8eb |
-| 17 | git-geral.md | 776dbe33d9b8490b |
-| 18 | testes-validacao.md | eebac2ac3750680f |
-| 19 | codigo-limites-nomes.md | c7ea862619071fc4 |
+| 17 | git-geral.md | fdcd8d86bf14b565 |
+| 18 | testes-validacao.md | 85f4b2b264f7d5a7 |
+| 19 | codigo-limites-nomes.md | cd87bdfca99fe2d3 |
 | 20 | codigo-solid.md | 00c1da3c4fd95047 |
 | 21 | espec.md | 0707165963e84107 |
 | 22 | esforco.md | a452e07f3aaedd43 |
@@ -43,7 +43,7 @@
 | 30 | mcp-quadro.md | 752cf4500449658a |
 | 31 | vercel-sem-deploy-de-controle.md | cc5aa48d943daa36 |
 | 32 | mods-claude-code.md | e4596aa1528a8912 |
-| 33 | lider-coordenador.md | b51c9a134a553ebd |
+| 33 | lider-coordenador.md | 7f9bcfa0a865956b |
 | 34 | atividades-e-idioma.md | 803790606d43fc11 |
 | 35 | css-checkbox-on-off.md | 9fc83d23651519a6 |
 | 36 | sem-backup.md | 150bb566b562686b |
@@ -53,11 +53,12 @@
 | 40 | memoria-no-repositorio.md | d4f15be18ae78fdd |
 | 41 | progresso-no-em-uso-por.md | 86d1eb8b6c6be3f8 |
 | 42 | deepseek-sem-thinking.md | 9f03eb22d7a6cea3 |
-| 43 | estilo-resposta-curta.md | c4fb89cc28846c94 |
+| 43 | estilo-resposta-curta.md | c50e8774a629a139 |
 | 44 | habilidades-dr-eggbot.md | 96e32866c719c616 |
 | 45 | saida-curta-e-log.md | 0cc7acb0597fdea7 |
 | 46 | skill-msep-conteudo-de-aula.md | 03bca6ec8d246452 |
 | 47 | conversao-pdf-markdown.md | e241be4d5d6c1d56 |
+| 48 | quadro-nunca-pulado.md | de7f85c757cc362d |
 
 ## Pacote do rules-local (scripts e Jev)
 

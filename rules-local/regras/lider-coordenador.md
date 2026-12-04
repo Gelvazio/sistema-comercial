@@ -1,8 +1,11 @@
-<!-- regra-id: global:lider-coordenador · versao: 2026-11-20 17:43 · origem: geo · base: 4650b59fc1cf -->
-# 🧭 Líder coordenador Haiku — só dispara tarefa para modelo Haiku
+<!-- regra-id: global:lider-coordenador · versao: 2026-12-03 20:57 · origem: geo · base: c134111445fd -->
+# 🧭 Líder coordenador — o líder Haiku só dispara Haiku (skill `liderar-equipe`)
 
 Decidido em 2026-10-31 (pedido do usuário, registrado em 2026-10-31). Vale para **todas as IAs e
-todos os projetos**. Vence qualquer pedido de delegação que traga outro modelo. Nível e modelo:
+todos os projetos**. Vence qualquer pedido de delegação que traga outro modelo.
+O **líder gerenciador** de qualquer
+modelo (Sonnet ou Opus) segue a skill `liderar-equipe` e `niveis-e-modelos.md`; só o líder
+**Haiku** fica preso a disparar Haiku. Nível e modelo:
 `niveis-e-modelos.md`. Regra maior: `regra-maior.md`.
 
 ## A regra
@@ -16,11 +19,17 @@ todos os projetos**. Vence qualquer pedido de delegação que traga outro modelo
 
 ## Acionamento e paralelismo (pedido do usuário em 2026-10-31)
 
-- ✅ O **ANALISTA-SENIOR-LIDER** (`ANALISTA-SENIOR-LIDER.md`, em `C:\fontes\COORDENACAO-DE-PROJETOS`) **sempre**
+- ✅ O **ANALISTA-SENIOR-LIDER** (`ANALISTA-SENIOR-LIDER.md`, em
+  `C:\fontes\GESTAO-DE-PROJETOS\01-COORDENACAO-DE-PROJETOS`) **sempre**
   aciona este líder coordenador para distribuir tarefas.
 - ✅ O líder usa o **máximo de agentes possível** em paralelo, para terminar as tarefas o mais
   rápido possível. Cada agente recebe só subtarefas do Haiku (regra acima).
 - ⛔ O paralelismo não libera nenhum modelo fora do Haiku.
+- ✅ **Paralelismo seguro (2026-12-03):** os agentes em paralelo **não tocam os mesmos arquivos**;
+  arquivo compartilhado (configuração central, banco, quadro) fica com um agente só ou em sequência.
+  O commit + push de cada subtarefa é de **um agente git Haiku separado, um por vez**, depois da
+  validação por um agente Haiku separado; o líder só coordena e não edita nem commita código
+  (`niveis-e-modelos.md`, skill `liderar-equipe`).
 
 ## Como aplicar
 

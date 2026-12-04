@@ -1,4 +1,4 @@
-<!-- regra-id: global:niveis-e-modelos · versao: 2026-11-26 15:05 · origem: geo · base: e1949d58e217 -->
+<!-- regra-id: global:niveis-e-modelos · versao: 2026-12-03 20:57 · origem: geo · base: bea14eb4fa69 -->
 # 🎚️ Níveis de tarefa — quem pega o quê
 
 > **Projeto no banco (C58):** no `rules-ai` (e no `aulasenai`, depois do corte) não existe `tasks/STATUS.md`, `task_complete.md`, `RECADOS.md` nem etapa em `.md`: onde esta regra os cita, vale a tabela `quadro_*` equivalente do Supabase (`quadro-de-tarefas.md`, "Cada informação em um lugar só"), lida com a chave `anon` e gravada só pelas RPC. Mudança na tabela de níveis vai para `quadro_decisoes`; a entrega do Haiku é a RPC `entregar`. Nos projetos em `.md`, o texto abaixo vale como está.
@@ -153,18 +153,30 @@ deepseek se ele n tiver mais credito"):** emenda a C84 só no `MEDIO`.
 
 ## Equipe de agentes do Claude Code
 
-O líder (de qualquer modelo; o Opus também executa desde a C82) reserva **uma subtarefa
-por vez**, delega ao agente do nível (`executor-leve` = Haiku, `executor-medio` = Sonnet,
+O líder (de qualquer modelo; **mesmo Opus, o líder nunca executa**) reserva **cada subtarefa antes
+de delegar** (paralelismo: ver "Líder gerenciador" abaixo), delega ao agente do nível (`executor-leve` = Haiku, `executor-medio` = Sonnet,
 `executor-pesado` = **Sonnet `xhigh`**, C61) e valida a entrega. O líder reserva (commit + push da reserva) e edita o quadro; o `classificador-tarefas` só
 grava a linha `- **Nível:**` nas etapas.
 
-**Commit e push da entrega são do modelo que executa a subtarefa (C73, 2026-11-04; substitui a C41).** O texto abaixo, da C41, vale só para a conferência: Quando o executor entrega, o Haiku
+**Líder gerenciador, agentes paralelos e agente git (2026-12-03, pedido do usuário; ajusta a C73 e a skill `liderar-equipe`).** Quando há líder gerenciador, ele **só coordena** (não edita arquivo, não commita código nem roda validação), divide o pedido em **executores paralelos que não tocam os mesmos arquivos** (arquivo compartilhado: um agente só ou em sequência) e **o commit + push da entrega (C59) é de um agente git Haiku separado**, 1 por subtarefa, depois da validação do agente Haiku validador (C63); **nunca dois agentes no Git ao mesmo tempo** e os executores não usam Git. Ao fim da tarefa, 1 agente Haiku novo roda `graphify update .` na pasta do projeto. A C73 abaixo fica valendo só para **sessão sem líder gerenciador** (quem executa commita).
+
+**Commit e push da entrega são do modelo que executa a subtarefa (C73, 2026-11-04), só em sessão SEM líder gerenciador (com líder: agente git Haiku, parágrafo acima).** A C73 substitui da C41 **apenas** o commit e o push;
+a C41 continua valendo para a conferência, descrita abaixo: quando o executor entrega, o Haiku
 (`executor-leve`) confere (arquivos, sintaxe e o registro da Verificação), move a linha para o
 `task_complete.md` no mesmo commit e dá o push. Em entrega `PESADO` ele confere só arquivos,
 sintaxe e Verificação, sem consultar banco. Se achar problema, **não commita** e cria na mesma mãe
 a subtarefa `Verificação: <problema>` (C26), sem nível, modelo nem `effort` (o Jev classifica, C52; Jev fora: padrão C71). O Haiku executa `MEDIO` só com
 `effort xhigh` (C70) e nunca `PESADO` (C22). Sessão que trabalha sozinha, sem equipe, mantém o fluxo
 normal: quem executa commita.
+
+**Com líder gerenciador (2026-12-03, pedido do usuário; detalhe na skill `liderar-equipe`):**
+
+- **Haiku para tudo que não é código** (leitura, quadro, validação, git, graphify,
+  conferência); **Sonnet só para código e banco**.
+- **Quem commita:** o agente git Haiku; **quem valida:** o validador Haiku (C73 só sem líder).
+- **Classificação só pelo Jev** (C52); Jev fora = padrão C71. Nunca Laya nem sinais soltos.
+- **Banco/SQL** vai para o `executor-pesado` (Sonnet `xhigh`) e não volta ao líder.
+- **O líder nunca executa**, mesmo sendo Opus (a C82 vale para sessão sem líder).
 
 Quem **executa** é o agente do nível: na reserva vai o modelo dele, ex.:
 `Claude Code (Haiku 5.5 · executor-leve; líder Opus 5.5) (<frente>) (desde …)`.

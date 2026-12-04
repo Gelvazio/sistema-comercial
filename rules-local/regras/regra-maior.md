@@ -1,6 +1,7 @@
-<!-- regra-id: global:regra-maior · versao: 2026-11-20 13:07 · origem: geo · base: e96c7e5728f2 -->
+<!-- regra-id: global:regra-maior · versao: 2026-12-03 12:43 · origem: geo · base: 48e6003a8099 -->
 # 🥇 Regra maior — modelo mais forte NUNCA pega tarefa de modelo mais fraco (C50)
 
+> 🥇 **Acima desta regra (C87, 2026-12-03):** o quadro nunca é pulado — nenhuma tarefa sem estar no quadro e classificada; vale mais que a C50 — `quadro-nunca-pulado.md`.
 > ✅ **Opus (C82, 2026-11-20):** a C60 foi revogada; o Opus 5.5 pega `LEVE`, `MEDIO` e `PESADO`, sem pedido por tarefa. O Fable continua fora — `niveis-e-modelos.md`.
 > 🔒 **Também inviolável (C59):** 1 commit + 1 push na `main` por subtarefa entregue — `commit-por-subtarefa.md`.
 

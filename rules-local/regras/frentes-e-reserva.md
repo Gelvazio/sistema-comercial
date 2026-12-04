@@ -1,4 +1,4 @@
-<!-- regra-id: global:frentes-e-reserva · versao: 2026-11-16 20:55 · origem: geo · base: 31c9e7f90dbc -->
+<!-- regra-id: global:frentes-e-reserva · versao: 2026-12-03 20:56 · origem: geo · base: 5d2892a67a0a -->
 # 🧭 Frentes e reserva de subtarefas
 
 Para projetos em que várias sessões ou IAs (Claude, Gemini, Grok, Copilot, Codex…) trabalham no
@@ -19,6 +19,11 @@ mesmo repositório e só se falam pelos arquivos. Quadro: `quadro-de-tarefas.md`
   pendência → `⏹️ Encerrada`. No banco, a frente é a linha dela em `quadro_frentes`.
 - O nome da frente aparece na reserva ("Em uso por"), na linha da frente, na seção da subtarefa e na
   mensagem de commit (ex.: `feat(x): … por Claude Code (Sonnet 5.5) (local · main)`).
+
+- **Frente por agente (2026-12-03, "Autorizo frentes por agente", pedido do usuário):** com líder
+  gerenciador, cada agente paralelo tem frente própria `<ferramenta> (<modelo>) · agente N`
+  (ex.: `Claude Code (Sonnet 5.5) · agente 2`). A regra de 1 subtarefa por frente vale **por
+  frente**. A reserva usa o id com prefixo do projeto (ex.: `rules-ai:<ID>.<n>`).
 
 ## Pegar uma subtarefa
 

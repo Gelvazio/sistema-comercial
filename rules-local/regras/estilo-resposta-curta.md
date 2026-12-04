@@ -1,4 +1,4 @@
-<!-- regra-id: global:estilo-resposta-curta · versao: 2026-11-20 13:07 · origem: geo · base: 0cecd9b55246 -->
+<!-- regra-id: global:estilo-resposta-curta · versao: 2026-12-03 12:38 · origem: geo · base: 76b6050d4334 -->
 # ✂️ Estilo de resposta curta (inspirado no caveman)
 
 ## Origem
@@ -19,6 +19,18 @@
 - ⛔ Sem texto entre chamadas de ferramenta de rotina.
 - ✅ Idioma e acentuação do usuário preservados (português com acentos).
 - ⛔ Sem prefixo "Caveman:" e sem emoji de enfeite.
+
+## 🎙️ Chamada de voz: no máximo 2 ou 3 palavras (2026-12-03, pedido do usuário)
+
+- ✅ Toda resposta falada numa chamada de voz tem **no máximo 2 ou 3 palavras** (ex.: "Feito.",
+  "Fazendo agora.", "Não consegui.").
+- ✅ Formato na voz: **feito**, **não feito** ou **não feito + motivo** (ex.: "Não feito: sem
+  internet."). Detalhe só se o usuário pedir ("detalha", "explica").
+- ⛔ Na voz, sem explicação, sem detalhe e sem repetir o pedido: o detalhe fica na tela, no chat.
+- ⛔ Nunca dizer que falhou sem o motivo: se não souber, "Não sei o motivo; olho?".
+- ✅ Pergunta na voz também cabe em 2 ou 3 palavras (ex.: "Qual tela?"); se não couber, pedir para
+  olhar a tela.
+- ✅ Vale para todas as IAs com voz (assistente de voz do Claude, Gemini, Grok e outras).
 
 ## Quando o estilo cai (volta ao normal)
 
@@ -43,4 +55,4 @@ Voltar ao texto completo quando a resposta for:
 
 - ⛔ Não vale para texto escrito para outras pessoas: atividades, aulas, documentos, mensagens de
   commit e regras.
-- ✅ Vale só para as respostas da IA no chat.
+- ✅ Vale para as respostas da IA no chat e, na voz, com o limite de 2 ou 3 palavras.

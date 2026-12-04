@@ -1,4 +1,4 @@
-<!-- regra-id: global:commit-por-subtarefa · versao: 2026-11-04 09:57 · origem: geo · base: f3b10c43e64e -->
+<!-- regra-id: global:commit-por-subtarefa · versao: 2026-12-03 20:57 · origem: geo · base: c1c2aca8c6c7 -->
 # 🔒 Regra inviolável — 1 commit + 1 push na `main` por subtarefa entregue (C59)
 
 Decidida em 2026-11-01 (C59; pedido do usuário: "essa regra nunca pode ser quebrada"). Vale para
@@ -13,8 +13,10 @@ da subtarefa: `ciclo-da-task.md` e `frentes-e-reserva.md`.
 - ⛔ Não juntar duas subtarefas num commit, não deixar entrega para "commitar depois", não
   entregar em lote. Perguntar ao usuário se pode commitar também é infração: commit e push saem
   sem perguntar.
-- ✅ Vale também para o agente de equipe: o **modelo que executa a subtarefa** faz o commit e o push dela, sempre (C73); o **líder só
-  considera a subtarefa entregue** depois desse commit e desse push.
+- ✅ Vale também para o agente de equipe: sem líder gerenciador, o **modelo que executa a
+  subtarefa** faz o commit e o push dela (C73); com líder, é o **agente git Haiku**
+  (`niveis-e-modelos.md`).
+  O líder só considera a subtarefa entregue depois desse commit e desse push.
 
 ## Com o quadro no banco (C58)
 
@@ -30,7 +32,12 @@ A ordem é **sempre** esta:
 - **Subtarefa sem arquivo mudado** (ensaio, tag, conferência, chamada de API): faz-se um
   `git commit --allow-empty` com o código da subtarefa e o que foi feito, e o push, antes do
   `entregar`.
+- **Todos os arquivos mudados ignorados pelo Git:** também `git commit --allow-empty`, com
+  `(arquivos fora do Git: <lista>)` na mensagem.
 - A mensagem leva o código da subtarefa e a frente: `feat(<TAREFA>.<n>): <o que mudou> por <frente>`.
+- **Atribuição única (2026-12-03):** `por <frente>` e o `Co-Authored-By` são do modelo do
+  **EXECUTOR que escreveu** a subtarefa. Com líder, o agente git só **copia a mensagem pronta do
+  brief**; o brief vale mais que o trailer sugerido pelo sistema (`liderar-equipe`).
 
 ## Como conferir
 

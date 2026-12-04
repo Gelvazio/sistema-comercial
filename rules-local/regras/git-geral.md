@@ -1,4 +1,4 @@
-<!-- regra-id: global:git-geral · versao: 2026-11-30 09:41 · origem: geo · base: be76848bfaea -->
+<!-- regra-id: global:git-geral · versao: 2026-12-03 20:57 · origem: geo · base: 7dc285f00bb6 -->
 # 🔀 Git — regras comuns a todos os projetos
 
 > 🔒 **REGRA INVIOLÁVEL (C59):** cada subtarefa entregue = **1 commit + 1 push na `main`**, na hora, antes
@@ -34,6 +34,11 @@ Pontos de conflito entre projetos estão em `CONFLITOS.md`.
 - ⛔ `git push --force`.
 - ✅ Mensagem de commit feita por IA termina com a linha `Co-Authored-By: <modelo> <noreply@anthropic.com>`
   (ex.: `Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>`), quando a ferramenta não a põe sozinha.
+- ✅ **Atribuição única (2026-12-03):** `por <frente>` e `Co-Authored-By` são do modelo do
+  **executor que escreveu**; com líder, o agente git só copia a mensagem pronta do brief (vale o
+  brief, não o trailer sugerido pelo sistema).
+- ✅ Todos os arquivos mudados ignorados pelo Git → `git commit --allow-empty` com
+  `(arquivos fora do Git: <lista>)` na mensagem.
 - ✅ Usuário pede "faça commit agora" → na hora, mesmo no meio da tarefa; "só commit, sem push"
   → respeitar (vale só para aquele pedido).
 - ✅ Não versionar o que o projeto proíbe (`.env`, chaves, tokens, dados pessoais, gabaritos…).

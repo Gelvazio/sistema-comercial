@@ -1,4 +1,4 @@
-<!-- regra-id: global:estimativa-de-tokens · versao: 2026-11-04 09:57 · origem: geo · base: 633f643a41dd -->
+<!-- regra-id: global:estimativa-de-tokens · versao: 2026-12-03 20:56 · origem: geo · base: 7f3fb1afb503 -->
 # 🧮 Estimativa de tokens antes de começar a tarefa (C75)
 
 Decidida em 2026-11-04 (pedido do usuário: "quero sempre isso no início"). Vale para **todas as
@@ -32,6 +32,9 @@ teto da sessão inteira.
 ```
 🧮 Estimativa: ~<N> tokens (<faixa>) — base: <o que vai ler/fazer, passos, agentes>.
 ```
+
+Com agentes, a base mostra o orçamento por agente:
+`agentes × ~120 mil (Haiku ~60–100 mil, Sonnet ~120–170 mil) = N · acumulado: X de 3.000.000`.
 
 Acima de 1 milhão, acrescentar: `Preciso do seu "sim" explícito para começar.`
 

@@ -1,4 +1,4 @@
-<!-- regra-id: global:index · versao: 2026-12-03 07:04 · origem: geo · base: 87bbae59b562 -->
+<!-- regra-id: global:index · versao: 2026-12-03 21:00 · origem: geo · base: 7481ccc5a46e -->
 # 📚 Índice das regras globais — ordem de leitura
 
 Porta de entrada das regras globais, na ordem de leitura: das que mais mudam o comportamento da IA
@@ -69,7 +69,7 @@ vale sempre.
 30. [mcp-quadro.md](mcp-quadro.md) — Fila por MCP: o quadro é a fonte; o MCP só lê e escreve nele (C40)
 31. [vercel-sem-deploy-de-controle.md](vercel-sem-deploy-de-controle.md) — Vercel: push só de `tasks/` e `rules-local/` não gera deploy (C46)
 32. [mods-claude-code.md](mods-claude-code.md) — Mods do Claude Code: os 15 ativos em todos os projetos e a instalação nos outros repositórios
-33. [lider-coordenador.md](lider-coordenador.md) — Líder coordenador Haiku: só dispara tarefa para Haiku
+33. [lider-coordenador.md](lider-coordenador.md) — Haiku só dispara Haiku; Sonnet/Opus: liderar-equipe
 
 ## Assuntos específicos
 
@@ -88,3 +88,4 @@ vale sempre.
 45. [saida-curta-e-log.md](saida-curta-e-log.md) — Comandos de quadro (criar, reservar, entregar, progresso) pelo `scripts/quadro_acao.mjs`: na conversa só `ok` ou `erro: …`; detalhe só no `logs/quadro-acao.log`, aberto apenas em erro
 46. [skill-msep-conteudo-de-aula.md](skill-msep-conteudo-de-aula.md) — Todo agente chama a skill `msep` ao criar plano de aula, prova, ementa, questões, atividades, aulas ou qualquer conteúdo de sala de aula
 47. [conversao-pdf-markdown.md](conversao-pdf-markdown.md) — Toda conversão de PDF (e Office) para Markdown usa a skill `markitdown` (MarkItDown da Microsoft, grátis e offline); nada de API paga nem conversor próprio
+48. [quadro-nunca-pulado.md](quadro-nunca-pulado.md) — REGRA MÁXIMA (C87), acima de todas: nenhuma tarefa sem estar no quadro e classificada pelo Jev; vale para pedido rápido, por voz e de agentes; "ID-sem ID" proibido; sem quadro, parar e avisar

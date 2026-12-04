@@ -1,4 +1,4 @@
-<!-- regra-id: global:codigo-limites-nomes · versao: 2026-11-04 09:57 · origem: geo · base: ca88cca3360e -->
+<!-- regra-id: global:codigo-limites-nomes · versao: 2026-12-03 20:56 · origem: geo · base: ddf7ae853188 -->
 # 📏 Código — Limites, nomes e legibilidade
 
 Complementa `codigo-solid.md`. Vale para todas as linguagens.
@@ -15,6 +15,8 @@ Complementa `codigo-solid.md`. Vale para todas as linguagens.
 | Documentação | **Toda função** com JSDoc/docstring: objetivo, parâmetros, retorno, exceções |
 | Constantes | Valores fixos (URLs, tabelas, mensagens, limites, chaves, cores) viram **constantes nomeadas**: no bloco do topo do arquivo, ou no arquivo de constantes/configuração do módulo quando ele existir; cores e medidas em `:root` no CSS. Proibido número/string mágica no meio do código |
 | Formatação | Prettier + ESLint (JS/HTML/CSS) e Black + Ruff (Python) **onde houver configuração**; sem configuração (caso atual do projeto), seguir o estilo do próprio arquivo e o limite de 100 caracteres |
+
+- Todos os limites acima são medidos em **caracteres (UTF-8), nunca em bytes**.
 
 ## Legibilidade
 

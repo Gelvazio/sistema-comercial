@@ -1,4 +1,4 @@
-<!-- regra-id: global:testes-validacao · versao: 2026-11-08 08:39 · origem: geo · base: dc65523f775d -->
+<!-- regra-id: global:testes-validacao · versao: 2026-12-03 20:57 · origem: geo · base: 9dd458ed4478 -->
 # ✅ Testes e validação
 
 Vale para todas as IAs e para todos os projetos.
@@ -55,7 +55,20 @@ Decidida em 2026-11-02 (C63; pedido do usuário: "testes sempre com agente model
 - ✅ A C63 só diz **quem roda** os testes. Ela não libera escrever testes: continuam valendo "Nunca
   escrever testes (exceto para corrigir bug)" e a exceção C34.
 - ✅ Na equipe de agentes do Claude Code, é o líder quem dispara o agente Haiku de teste depois da
-  entrega do executor, **antes** do commit e do push (que são do executor, C73).
+  entrega do executor, **antes** do commit e do push (do agente git com líder; do executor, C73).
+
+## Checklist do agente de validação (2026-12-03)
+
+Com líder gerenciador, o validador Haiku usa o bloco de
+`.agents/skills/liderar-equipe/CHECKLIST-VALIDADOR.md` (colar no brief). Resumo:
+
+- ✅ Stubs de aluno (ex.: `src/aluno/**`, `TODO`, `return ""`) **não são defeito**; só precisam
+  de sintaxe válida.
+- ✅ Linha longa é contada em **caracteres** (não bytes), com o comando Python do checklist.
+- ✅ Achado em uma linha: `ARQUIVO:LINHA | REGRA | EVIDÊNCIA | BLOQUEIA ou AVISO`.
+- ✅ Só **BLOQUEIA** para o commit; AVISO segue e vai no relatório.
+- ✅ Correção por **executor novo** do mesmo nível, no máximo 2 voltas.
+- ⛔ Validador e agente git **nunca no mesmo agente**.
 
 ## Como conferir
 

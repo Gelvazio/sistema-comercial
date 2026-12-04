@@ -1,4 +1,4 @@
-<!-- regra-id: global:limite-de-tokens · versao: 2026-11-08 08:39 · origem: geo · base: 082a0c54a8eb -->
+<!-- regra-id: global:limite-de-tokens · versao: 2026-12-03 20:56 · origem: geo · base: 778dc22682c3 -->
 # 🪙 Limite de tokens — no máximo 3 milhões por sessão (C69)
 
 Decidida em 2026-11-03 (pedido do usuário, depois de uma sessão que gastou milhões de tokens com
@@ -16,6 +16,14 @@ IAs, todos os modelos e todos os projetos**.
   que mudar para gastar menos.
 - ✅ Só continua com um "sim" explícito do usuário para aquela continuação. O "sim" vale só para
   aquele pedido.
+
+## Líder com agentes (2026-12-03)
+
+- ✅ O líder soma o `subagent_tokens` de cada agente que termina e mostra
+  `acumulado: X de 3.000.000` na 🧮 (orçamento por agente: `estimativa-de-tokens.md`).
+- ✅ **A 80% (2,4 mi)** avisa o usuário **antes** de abrir agente novo; **a 3 mi para**.
+- ✅ Acima de **60%**, pedidos pequenos no mesmo arquivo ou área podem ir **juntos num agente**,
+  com aviso de 1 linha (exceção à regra de "1 agente novo por pedido").
 
 ## Antes de gastar
 
