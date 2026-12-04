@@ -46,6 +46,9 @@ function opcoesDaTabela(tabela, texto = "nome") {
  * - opcoesDe: "select" ligado a outra tabela: { sql, valor, texto } (o valor gravado é o
  *   código; a tela mostra o texto, inclusive na listagem)
  *
+ * Opcionais: consulta (nomes das colunas da grade, na ordem; sem ela a grade mostra todos os
+ * campos) e camposExtras (colunas só de exibição, vindas do listar, fora do formulário).
+ *
  * Cada cadastro também tem: modulo (pasta em src/aluno e src/professor; padrão "cadastros"),
  * chave (coluna da chave primária) e funcoes (nomes das quatro funções de SQL).
  */
@@ -59,6 +62,8 @@ export const CADASTROS = {
       atualizar: "atualizarProduto",
       excluir: "excluirProduto",
     },
+    consulta: ["codigo", "descricao", "estoque", "preco"],
+    camposExtras: [{ nome: "estoque", rotulo: "Estoque", tipo: "number" }],
     campos: [
       { nome: "codigo", rotulo: "Código", tipo: "number", automatico: true },
       { nome: "descricao", rotulo: "Descrição", tipo: "text", obrigatorio: true },

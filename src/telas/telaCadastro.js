@@ -374,11 +374,18 @@ async function carregarLinhas(contexto) {
 /**
  * Converte os campos do cadastro nas colunas da consulta (select vira texto; combobox ligado a
  * outra tabela mostra a descrição do código; "parametros" mostra um resumo da lista).
+ * Se o cadastro tem `consulta` (lista de nomes), só essas colunas aparecem, nessa ordem;
+ * os nomes podem vir de `campos` ou de `camposExtras` (colunas só de exibição).
  * @param {object} contexto Estado da tela.
  * @returns {object[]} Colunas { nome, rotulo, tipo, formatar }.
  */
 function montarColunas(contexto) {
-  return contexto.config.campos.map((campo) => {
+  const { campos, consulta, camposExtras = [] } = contexto.config;
+  const todos = [...campos, ...camposExtras];
+  const exibidos = consulta
+    ? consulta.map((nome) => todos.find((campo) => campo.nome === nome)).filter(Boolean)
+    : campos;
+  return exibidos.map((campo) => {
     const tipo = campo.tipo === "number" || campo.tipo === "date" ? campo.tipo : "text";
     const coluna = { nome: campo.nome, rotulo: campo.rotulo, tipo };
     if (campo.opcoesDe) coluna.formatar = (valor) => textoCelula(contexto, campo, valor);

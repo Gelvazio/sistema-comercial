@@ -59,7 +59,12 @@ export function inserirProduto(dados) {
 export function listarProduto() {
   // TODO: escreva o SELECT das colunas da tabela produto, na ordem da tabela, inclusive
   // cubagem_m3 (a coluna calculada pelo banco só aparece aqui, na consulta).
+  // A grade da tela também mostra a coluna "estoque", que NÃO existe na tabela produto: traga
+  // no SELECT uma coluna chamada estoque, calculada pelos movimentos do produto (entradas de
+  // mercadoria, saídas de venda e devoluções ao fornecedor). Produto sem movimento tem estoque 0.
   // Dicas:
+  // - Pense numa subconsulta por movimento, agrupada ou filtrada pelo produto (veja como os
+  //   relatórios de estoque somam cada movimento) e use coalesce para não devolver null.
   // - Use o comando de consulta (SELECT) e não há valores a inserir aqui.
   // - Coloque um ORDER BY pela chave (codigo) para a lista sair ordenada.
   return "";
