@@ -184,26 +184,6 @@
           comentário.</li>
       </ul>
 
-      <h3>Critérios de avaliação</h3>
-      <table class="tabela criterios" data-atividade="SC-0212-AC">
-        <thead>
-          <tr><th>Critério</th><th>Status</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>A tabela <code>atividade</code> foi criada sem erro, com as 5 colunas</td><td></td></tr>
-          <tr><td><code>id</code> é chave primária gerada pelo banco (identity)</td><td></td></tr>
-          <tr><td><code>descricao</code> e <code>dataentrega</code> são obrigatórias, com os
-            tipos pedidos</td><td></td></tr>
-          <tr><td><code>status</code> tem padrão <code>PENDENTE</code> e <code>CHECK</code> com
-            os 3 valores</td><td></td></tr>
-          <tr><td><code>idatividade</code> é obrigatório e <code>UNIQUE</code></td><td></td></tr>
-          <tr><td>Cada coluna tem um comentário justificando a escolha</td><td></td></tr>
-          <tr><td>As 13 atividades foram cadastradas e o status trocado pelo sistema aparece no
-            <code>SELECT</code></td><td></td></tr>
-          <tr><td>Os <code>INSERT</code> inválidos foram recusados e os erros
-            registrados</td><td></td></tr>
-        </tbody>
-      </table>
 
       <h3>Material de apoio: o que o campo Status faz no banco</h3>
       <p>Ao abrir a página, o sistema lê os status:</p>
@@ -255,21 +235,6 @@
           valor padrão.</li>
       </ul>
 
-      <h3>Critérios de avaliação</h3>
-      <table class="tabela criterios" data-atividade="SC-0212-A0">
-        <thead>
-          <tr><th>Critério</th><th>Status</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>A tabela <code>produto</code> foi criada sem erro, com as 3 colunas</td><td></td></tr>
-          <tr><td><code>codigo</code> é chave primária gerada pelo banco (identity)</td><td></td></tr>
-          <tr><td><code>descricao</code> é <code>varchar(200)</code> e obrigatória</td><td></td></tr>
-          <tr><td><code>preco</code> é <code>decimal(10,2)</code>, obrigatório, com padrão 0</td><td></td></tr>
-          <tr><td>Cada coluna tem um comentário justificando a escolha</td><td></td></tr>
-          <tr><td>Os produtos foram inseridos e listados com <code>SELECT</code>, inclusive o
-            sem preço</td><td></td></tr>
-        </tbody>
-      </table>
     </details>
 
     <details class="cartao acordeao" data-id-atividade="SC-0212-A1">
@@ -308,27 +273,9 @@
           escolheu aquele tipo.</li>
       </ul>
 
-      <p>Os critérios de avaliação da Atividade 1 estão no cartão
-        <strong>Critérios de avaliação da Atividade 1</strong>, depois do material de
-        apoio.</p>
+      <p>Veja os critérios no accordion <strong>Avaliação Atividades</strong>, no fim da página.</p>
     </details>
 
-    <details class="cartao acordeao">
-      <summary class="acordeao__titulo"><h2>Critérios de avaliação da Atividade 1</h2></summary>
-      <table class="tabela criterios" data-atividade="SC-0212-A1">
-        <thead>
-          <tr><th>Critério</th><th>Status</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>A tabela <code>cliente</code> foi criada sem erro, com as 7 colunas</td><td></td></tr>
-          <tr><td><code>codigo</code> é chave primária gerada pelo banco</td><td></td></tr>
-          <tr><td>Cada coluna tem um tipo coerente com o dado que guarda</td><td></td></tr>
-          <tr><td>Campos obrigatórios têm <code>NOT NULL</code> e valores impossíveis têm <code>CHECK</code></td><td></td></tr>
-          <tr><td>3 clientes inseridos e listados com <code>SELECT</code></td><td></td></tr>
-          <tr><td>Cada coluna tem um comentário justificando o tipo escolhido</td><td></td></tr>
-        </tbody>
-      </table>
-    </details>
 
     <details class="cartao acordeao" data-id-atividade="SC-0212-A2">
       <summary class="acordeao__titulo"><h2>Atividade 2 — Criar a tabela <code>usuario</code> do sistema</h2></summary>
@@ -379,22 +326,6 @@
           banco.</li>
       </ul>
 
-      <h3>Critérios de avaliação</h3>
-      <table class="tabela criterios" data-atividade="SC-0212-A2">
-        <thead>
-          <tr><th>Critério</th><th>Status</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>A tabela <code>usuario</code> foi criada sem erro, com as 5 colunas</td><td></td></tr>
-          <tr><td><code>codigo</code> é chave primária gerada pelo banco (identity)</td><td></td></tr>
-          <tr><td><code>nome</code> e <code>email</code> são obrigatórios, e <code>email</code>
-            é <code>UNIQUE</code></td><td></td></tr>
-          <tr><td><code>perfil</code> tem valor padrão e <code>CHECK</code> com os dois perfis</td><td></td></tr>
-          <tr><td><code>criado_em</code> é <code>timestamptz</code> com valor padrão</td><td></td></tr>
-          <tr><td>3 usuários inseridos e listados com <code>SELECT</code></td><td></td></tr>
-          <tr><td>Cada coluna tem um comentário justificando a escolha</td><td></td></tr>
-        </tbody>
-      </table>
 
       <h3>Material de apoio: tipos e regras novos</h3>
       <table class="tabela">
@@ -542,48 +473,6 @@
       </p>
     </details>
 
-    <details class="cartao acordeao">
-      <summary class="acordeao__titulo"><h2>Critérios de avaliação da Atividade 3</h2></summary>
-      <table class="tabela criterios" data-atividade="SC-0212-A3">
-        <thead>
-          <tr><th>Critério</th><th>Status</th></tr>
-        </thead>
-        <tbody>
-          <tr><td><strong>Produto:</strong> inclui um produto e ele aparece na
-            listagem</td><td></td></tr>
-          <tr><td><strong>Produto:</strong> a listagem vem ordenada pelo
-            <code>codigo</code></td><td></td></tr>
-          <tr><td><strong>Produto:</strong> altera descrição e preço de um produto existente,
-            só o escolhido</td><td></td></tr>
-          <tr><td><strong>Produto:</strong> exclui só o produto escolhido (o
-            <code>DELETE</code> tem <code>WHERE</code>)</td><td></td></tr>
-          <tr><td><strong>Produto:</strong> os valores usam <code>textoSql</code> e
-            <code>numeroSql</code></td><td></td></tr>
-          <tr><td><strong>Cliente:</strong> inclui um cliente com os 6 campos informados e ele
-            aparece na listagem</td><td></td></tr>
-          <tr><td><strong>Cliente:</strong> a listagem vem ordenada pelo
-            <code>codigo</code></td><td></td></tr>
-          <tr><td><strong>Cliente:</strong> altera os campos de um cliente existente, só o
-            escolhido</td><td></td></tr>
-          <tr><td><strong>Cliente:</strong> exclui só o cliente escolhido (o
-            <code>DELETE</code> tem <code>WHERE</code>)</td><td></td></tr>
-          <tr><td><strong>Cliente:</strong> os valores usam <code>textoSql</code> e
-            <code>numeroSql</code></td><td></td></tr>
-          <tr><td><strong>Usuário:</strong> inclui um usuário (nome, e-mail e perfil) e ele
-            aparece na listagem</td><td></td></tr>
-          <tr><td><strong>Usuário:</strong> a listagem vem ordenada pelo
-            <code>codigo</code></td><td></td></tr>
-          <tr><td><strong>Usuário:</strong> altera nome, e-mail e perfil de um usuário
-            existente, só o escolhido</td><td></td></tr>
-          <tr><td><strong>Usuário:</strong> exclui só o usuário escolhido (o
-            <code>DELETE</code> tem <code>WHERE</code>)</td><td></td></tr>
-          <tr><td><strong>Usuário:</strong> os valores usam <code>textoSql</code> e
-            <code>numeroSql</code></td><td></td></tr>
-          <tr><td><strong>Geral:</strong> o <code>.env</code> não foi enviado ao Git e o
-            sistema roda com <code>npm run dev</code></td><td></td></tr>
-        </tbody>
-      </table>
-    </details>
 
     <details class="cartao acordeao" data-id-atividade="SC-0212-A4">
       <summary class="acordeao__titulo"><h2>Atividade 4 — Criar a tabela <code>categoria</code></h2></summary>
@@ -627,24 +516,6 @@
           script.</li>
       </ul>
 
-      <h3>Critérios de avaliação</h3>
-      <table class="tabela criterios" data-atividade="SC-0212-A4">
-        <thead>
-          <tr><th>Critério</th><th>Status</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>A tabela <code>categoria</code> foi criada sem erro, com as 2
-            colunas</td><td></td></tr>
-          <tr><td><code>codigo</code> é chave primária gerada pelo banco
-            (identity)</td><td></td></tr>
-          <tr><td><code>descricao</code> é <code>varchar(60)</code>, obrigatória e
-            <code>UNIQUE</code></td><td></td></tr>
-          <tr><td>Cada coluna tem um comentário justificando a escolha</td><td></td></tr>
-          <tr><td>3 categorias inseridas e listadas com <code>SELECT</code></td><td></td></tr>
-          <tr><td>O <code>INSERT</code> repetido foi recusado e o erro foi
-            registrado</td><td></td></tr>
-        </tbody>
-      </table>
     </details>
 
     <details class="cartao acordeao" data-id-atividade="SC-0212-A5">
@@ -693,27 +564,6 @@
         <li>Um <code>INSERT</code> com CNPJ repetido ou com pontuação recusado pelo banco.</li>
       </ul>
 
-      <h3>Critérios de avaliação</h3>
-      <table class="tabela criterios" data-atividade="SC-0212-A5">
-        <thead>
-          <tr><th>Critério</th><th>Status</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>A tabela <code>fornecedor</code> foi criada sem erro, com as 7
-            colunas</td><td></td></tr>
-          <tr><td><code>codigo</code> é chave primária gerada pelo banco
-            (identity)</td><td></td></tr>
-          <tr><td>Os campos obrigatórios têm <code>NOT NULL</code></td><td></td></tr>
-          <tr><td><code>cnpj</code> tem tamanho fixo, é <code>UNIQUE</code> e tem
-            <code>CHECK</code> do formato</td><td></td></tr>
-          <tr><td><code>telefone</code> é texto e <code>estado</code> tem 2
-            letras</td><td></td></tr>
-          <tr><td>2 fornecedores inseridos e listados com <code>SELECT</code></td><td></td></tr>
-          <tr><td>Os <code>INSERT</code> inválidos foram recusados e os erros
-            registrados</td><td></td></tr>
-          <tr><td>Cada coluna tem um comentário justificando a escolha</td><td></td></tr>
-        </tbody>
-      </table>
 
       <h3>Material de apoio: validar o formato com <code>CHECK</code></h3>
       <table class="tabela">
@@ -736,6 +586,153 @@
             <td>Só aceita textos formados por números (expressão regular)</td>
             <td><code>CHECK (cep ~ '^[0-9]{8}$')</code>: exatamente 8 números</td>
           </tr>
+        </tbody>
+      </table>
+    </details>
+    <details class="cartao acordeao">
+      <summary class="acordeao__titulo"><h2>Avaliação Atividades</h2></summary>
+      <h3>Atividade de controle — Criar a tabela <code>atividade</code></h3>
+      <table class="tabela criterios" data-atividade="SC-0212-AC">
+        <thead>
+          <tr><th>Critério</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>A tabela <code>atividade</code> foi criada sem erro, com as 5 colunas</td><td></td></tr>
+          <tr><td><code>id</code> é chave primária gerada pelo banco (identity)</td><td></td></tr>
+          <tr><td><code>descricao</code> e <code>dataentrega</code> são obrigatórias, com os
+            tipos pedidos</td><td></td></tr>
+          <tr><td><code>status</code> tem padrão <code>PENDENTE</code> e <code>CHECK</code> com
+            os 3 valores</td><td></td></tr>
+          <tr><td><code>idatividade</code> é obrigatório e <code>UNIQUE</code></td><td></td></tr>
+          <tr><td>Cada coluna tem um comentário justificando a escolha</td><td></td></tr>
+          <tr><td>As 13 atividades foram cadastradas e o status trocado pelo sistema aparece no
+            <code>SELECT</code></td><td></td></tr>
+          <tr><td>Os <code>INSERT</code> inválidos foram recusados e os erros
+            registrados</td><td></td></tr>
+        </tbody>
+      </table>
+      <h3>Atividade 0 — Criar a tabela <code>produto</code></h3>
+      <table class="tabela criterios" data-atividade="SC-0212-A0">
+        <thead>
+          <tr><th>Critério</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>A tabela <code>produto</code> foi criada sem erro, com as 3 colunas</td><td></td></tr>
+          <tr><td><code>codigo</code> é chave primária gerada pelo banco (identity)</td><td></td></tr>
+          <tr><td><code>descricao</code> é <code>varchar(200)</code> e obrigatória</td><td></td></tr>
+          <tr><td><code>preco</code> é <code>decimal(10,2)</code>, obrigatório, com padrão 0</td><td></td></tr>
+          <tr><td>Cada coluna tem um comentário justificando a escolha</td><td></td></tr>
+          <tr><td>Os produtos foram inseridos e listados com <code>SELECT</code>, inclusive o
+            sem preço</td><td></td></tr>
+        </tbody>
+      </table>
+      <h3>Atividade 1 — Criar a tabela <code>cliente</code></h3>
+      <table class="tabela criterios" data-atividade="SC-0212-A1">
+        <thead>
+          <tr><th>Critério</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>A tabela <code>cliente</code> foi criada sem erro, com as 7 colunas</td><td></td></tr>
+          <tr><td><code>codigo</code> é chave primária gerada pelo banco</td><td></td></tr>
+          <tr><td>Cada coluna tem um tipo coerente com o dado que guarda</td><td></td></tr>
+          <tr><td>Campos obrigatórios têm <code>NOT NULL</code> e valores impossíveis têm <code>CHECK</code></td><td></td></tr>
+          <tr><td>3 clientes inseridos e listados com <code>SELECT</code></td><td></td></tr>
+          <tr><td>Cada coluna tem um comentário justificando o tipo escolhido</td><td></td></tr>
+        </tbody>
+      </table>
+      <h3>Atividade 2 — Criar a tabela <code>usuario</code> do sistema</h3>
+      <table class="tabela criterios" data-atividade="SC-0212-A2">
+        <thead>
+          <tr><th>Critério</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>A tabela <code>usuario</code> foi criada sem erro, com as 5 colunas</td><td></td></tr>
+          <tr><td><code>codigo</code> é chave primária gerada pelo banco (identity)</td><td></td></tr>
+          <tr><td><code>nome</code> e <code>email</code> são obrigatórios, e <code>email</code>
+            é <code>UNIQUE</code></td><td></td></tr>
+          <tr><td><code>perfil</code> tem valor padrão e <code>CHECK</code> com os dois perfis</td><td></td></tr>
+          <tr><td><code>criado_em</code> é <code>timestamptz</code> com valor padrão</td><td></td></tr>
+          <tr><td>3 usuários inseridos e listados com <code>SELECT</code></td><td></td></tr>
+          <tr><td>Cada coluna tem um comentário justificando a escolha</td><td></td></tr>
+        </tbody>
+      </table>
+      <h3>Atividade 3 — CRUD do sistema comercial por SQL</h3>
+      <table class="tabela criterios" data-atividade="SC-0212-A3">
+        <thead>
+          <tr><th>Critério</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Produto:</strong> inclui um produto e ele aparece na
+            listagem</td><td></td></tr>
+          <tr><td><strong>Produto:</strong> a listagem vem ordenada pelo
+            <code>codigo</code></td><td></td></tr>
+          <tr><td><strong>Produto:</strong> altera descrição e preço de um produto existente,
+            só o escolhido</td><td></td></tr>
+          <tr><td><strong>Produto:</strong> exclui só o produto escolhido (o
+            <code>DELETE</code> tem <code>WHERE</code>)</td><td></td></tr>
+          <tr><td><strong>Produto:</strong> os valores usam <code>textoSql</code> e
+            <code>numeroSql</code></td><td></td></tr>
+          <tr><td><strong>Cliente:</strong> inclui um cliente com os 6 campos informados e ele
+            aparece na listagem</td><td></td></tr>
+          <tr><td><strong>Cliente:</strong> a listagem vem ordenada pelo
+            <code>codigo</code></td><td></td></tr>
+          <tr><td><strong>Cliente:</strong> altera os campos de um cliente existente, só o
+            escolhido</td><td></td></tr>
+          <tr><td><strong>Cliente:</strong> exclui só o cliente escolhido (o
+            <code>DELETE</code> tem <code>WHERE</code>)</td><td></td></tr>
+          <tr><td><strong>Cliente:</strong> os valores usam <code>textoSql</code> e
+            <code>numeroSql</code></td><td></td></tr>
+          <tr><td><strong>Usuário:</strong> inclui um usuário (nome, e-mail e perfil) e ele
+            aparece na listagem</td><td></td></tr>
+          <tr><td><strong>Usuário:</strong> a listagem vem ordenada pelo
+            <code>codigo</code></td><td></td></tr>
+          <tr><td><strong>Usuário:</strong> altera nome, e-mail e perfil de um usuário
+            existente, só o escolhido</td><td></td></tr>
+          <tr><td><strong>Usuário:</strong> exclui só o usuário escolhido (o
+            <code>DELETE</code> tem <code>WHERE</code>)</td><td></td></tr>
+          <tr><td><strong>Usuário:</strong> os valores usam <code>textoSql</code> e
+            <code>numeroSql</code></td><td></td></tr>
+          <tr><td><strong>Geral:</strong> o <code>.env</code> não foi enviado ao Git e o
+            sistema roda com <code>npm run dev</code></td><td></td></tr>
+        </tbody>
+      </table>
+      <h3>Atividade 4 — Criar a tabela <code>categoria</code></h3>
+      <table class="tabela criterios" data-atividade="SC-0212-A4">
+        <thead>
+          <tr><th>Critério</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>A tabela <code>categoria</code> foi criada sem erro, com as 2
+            colunas</td><td></td></tr>
+          <tr><td><code>codigo</code> é chave primária gerada pelo banco
+            (identity)</td><td></td></tr>
+          <tr><td><code>descricao</code> é <code>varchar(60)</code>, obrigatória e
+            <code>UNIQUE</code></td><td></td></tr>
+          <tr><td>Cada coluna tem um comentário justificando a escolha</td><td></td></tr>
+          <tr><td>3 categorias inseridas e listadas com <code>SELECT</code></td><td></td></tr>
+          <tr><td>O <code>INSERT</code> repetido foi recusado e o erro foi
+            registrado</td><td></td></tr>
+        </tbody>
+      </table>
+      <h3>Atividade 5 — Criar a tabela <code>fornecedor</code></h3>
+      <table class="tabela criterios" data-atividade="SC-0212-A5">
+        <thead>
+          <tr><th>Critério</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>A tabela <code>fornecedor</code> foi criada sem erro, com as 7
+            colunas</td><td></td></tr>
+          <tr><td><code>codigo</code> é chave primária gerada pelo banco
+            (identity)</td><td></td></tr>
+          <tr><td>Os campos obrigatórios têm <code>NOT NULL</code></td><td></td></tr>
+          <tr><td><code>cnpj</code> tem tamanho fixo, é <code>UNIQUE</code> e tem
+            <code>CHECK</code> do formato</td><td></td></tr>
+          <tr><td><code>telefone</code> é texto e <code>estado</code> tem 2
+            letras</td><td></td></tr>
+          <tr><td>2 fornecedores inseridos e listados com <code>SELECT</code></td><td></td></tr>
+          <tr><td>Os <code>INSERT</code> inválidos foram recusados e os erros
+            registrados</td><td></td></tr>
+          <tr><td>Cada coluna tem um comentário justificando a escolha</td><td></td></tr>
         </tbody>
       </table>
     </details>

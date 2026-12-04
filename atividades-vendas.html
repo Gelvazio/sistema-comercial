@@ -98,24 +98,6 @@
         <li>A mensagem de erro da chave estrangeira inválida copiada como comentário.</li>
       </ul>
 
-      <h3>Critérios de avaliação</h3>
-      <table class="tabela criterios" data-atividade="SC-0412-V1">
-        <thead>
-          <tr><th>Critério</th><th>Status</th></tr>
-        </thead>
-        <tbody>
-          <tr><td><code>id_categoria</code> e <code>id_fornecedor</code> foram criadas
-            com <code>ADD COLUMN</code> e <code>REFERENCES</code> da tabela
-            certa</td><td></td></tr>
-          <tr><td><code>estoque</code> é inteiro, obrigatório, com padrão 0 e
-            <code>CHECK</code> de valor não negativo</td><td></td></tr>
-          <tr><td>Cada coluna nova tem um comentário justificando a escolha</td><td></td></tr>
-          <tr><td>Os produtos existentes foram atualizados com <code>UPDATE</code> e listados
-            com <code>SELECT</code></td><td></td></tr>
-          <tr><td>A chave estrangeira inválida foi recusada e o erro foi
-            registrado</td><td></td></tr>
-        </tbody>
-      </table>
     </details>
 
     <details class="cartao acordeao" data-id-atividade="SC-0412-V2">
@@ -152,21 +134,6 @@
         <li>As 5 formas de pagamento cadastradas e listadas com <code>SELECT</code>.</li>
       </ul>
 
-      <h3>Critérios de avaliação</h3>
-      <table class="tabela criterios" data-atividade="SC-0412-V2">
-        <thead>
-          <tr><th>Critério</th><th>Status</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>A tabela foi criada sem erro, com as 2 colunas</td><td></td></tr>
-          <tr><td><code>codigo</code> é chave primária gerada pelo banco e
-            <code>descricao</code> é <code>varchar(40)</code>, obrigatória e
-            <code>UNIQUE</code></td><td></td></tr>
-          <tr><td>Cada coluna tem um comentário justificando a escolha</td><td></td></tr>
-          <tr><td>As 5 formas de pagamento foram inseridas e listadas com
-            <code>SELECT</code></td><td></td></tr>
-        </tbody>
-      </table>
     </details>
 
     <details class="cartao acordeao" data-id-atividade="SC-0412-V3">
@@ -213,26 +180,6 @@
           como comentário.</li>
       </ul>
 
-      <h3>Critérios de avaliação</h3>
-      <table class="tabela criterios" data-atividade="SC-0412-V3">
-        <thead>
-          <tr><th>Critério</th><th>Status</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>A tabela foi criada sem erro, com as 6 colunas</td><td></td></tr>
-          <tr><td><code>codigo</code> é chave primária gerada pelo banco</td><td></td></tr>
-          <tr><td>As 3 chaves estrangeiras usam <code>REFERENCES</code> da tabela certa e são
-            <code>NOT NULL</code></td><td></td></tr>
-          <tr><td><code>data_venda</code> é <code>timestamptz</code>, obrigatória, com
-            padrão <code>now()</code></td><td></td></tr>
-          <tr><td><code>total</code> é <code>decimal(10,2)</code>, obrigatório, com padrão 0
-            e <code>CHECK</code> não negativo</td><td></td></tr>
-          <tr><td>Cada coluna tem um comentário justificando a escolha</td><td></td></tr>
-          <tr><td>2 vendas inseridas e listadas com <code>SELECT</code></td><td></td></tr>
-          <tr><td>Os <code>INSERT</code> inválidos foram recusados e os erros
-            registrados</td><td></td></tr>
-        </tbody>
-      </table>
     </details>
 
     <details class="cartao acordeao" data-id-atividade="SC-0412-V4">
@@ -282,29 +229,6 @@
           como comentário.</li>
       </ul>
 
-      <h3>Critérios de avaliação</h3>
-      <table class="tabela criterios" data-atividade="SC-0412-V4">
-        <thead>
-          <tr><th>Critério</th><th>Status</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>A tabela foi criada sem erro, com as 4 colunas</td><td></td></tr>
-          <tr><td><code>id_venda</code> e <code>id_produto</code> são chaves
-            estrangeiras obrigatórias para as tabelas certas</td><td></td></tr>
-          <tr><td><code>quantidade</code> é inteiro, obrigatório e maior que zero</td>
-            <td></td></tr>
-          <tr><td><code>preco_unitario</code> é <code>decimal(10,2)</code>, obrigatório e não
-            negativo</td><td></td></tr>
-          <tr><td>A chave primária é composta por <code>id_venda</code> e
-            <code>id_produto</code></td><td></td></tr>
-          <tr><td>Cada coluna tem um comentário e o muitos-para-muitos foi explicado</td>
-            <td></td></tr>
-          <tr><td>1 venda com 2 itens inserida e listada com <code>SELECT</code></td>
-            <td></td></tr>
-          <tr><td>Os <code>INSERT</code> inválidos foram recusados e os erros
-            registrados</td><td></td></tr>
-        </tbody>
-      </table>
     </details>
 
     <details class="cartao acordeao" data-id-atividade="SC-0412-V5">
@@ -346,23 +270,6 @@
         <li>O erro do fornecedor inexistente copiado como comentário.</li>
       </ul>
 
-      <h3>Critérios de avaliação</h3>
-      <table class="tabela criterios" data-atividade="SC-0412-V5">
-        <thead>
-          <tr><th>Critério</th><th>Status</th></tr>
-        </thead>
-        <tbody>
-          <tr><td><code>compra</code> foi criada espelhando <code>venda</code>, com
-            <code>id_fornecedor</code> e <code>data_compra</code></td><td></td></tr>
-          <tr><td><code>item_compra</code> foi criada com chave primária composta e as
-            mesmas regras de <code>item_venda</code></td><td></td></tr>
-          <tr><td>Cada coluna tem um comentário justificando a escolha</td><td></td></tr>
-          <tr><td>1 compra com 2 itens inserida e listada com <code>SELECT</code></td>
-            <td></td></tr>
-          <tr><td>O fornecedor inexistente foi recusado e o erro foi registrado</td>
-            <td></td></tr>
-        </tbody>
-      </table>
     </details>
 
     <details class="cartao acordeao" data-id-atividade="SC-0412-V6">
@@ -413,26 +320,6 @@
         registrará a movimentação e atualizará o estoque a cada venda ou compra.
       </p>
 
-      <h3>Critérios de avaliação</h3>
-      <table class="tabela criterios" data-atividade="SC-0412-V6">
-        <thead>
-          <tr><th>Critério</th><th>Status</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>A tabela foi criada sem erro, com as 5 colunas</td><td></td></tr>
-          <tr><td><code>codigo</code> é chave primária gerada pelo banco e
-            <code>id_produto</code> é chave estrangeira obrigatória</td><td></td></tr>
-          <tr><td><code>tipo</code> é <code>varchar(7)</code>, obrigatório, com
-            <code>CHECK</code> de <code>ENTRADA</code> e <code>SAIDA</code></td><td></td></tr>
-          <tr><td><code>quantidade</code> é inteiro, obrigatório e maior que zero;
-            <code>data_movimento</code> é <code>timestamptz</code> com padrão</td><td></td></tr>
-          <tr><td>Cada coluna tem um comentário justificando a escolha</td><td></td></tr>
-          <tr><td>1 entrada e 1 saída inseridas e listadas com <code>SELECT</code></td>
-            <td></td></tr>
-          <tr><td>O <code>INSERT</code> com tipo inválido foi recusado e o erro foi
-            registrado</td><td></td></tr>
-        </tbody>
-      </table>
     </details>
 
     <details class="cartao acordeao">
@@ -555,6 +442,122 @@ DETAIL: Key (id_turma)=(99) is not present in table "turma".</code></pre>
         primeiro ou usar um código que exista. O erro também aparece ao tentar apagar uma linha
         pai que ainda tem filhas ligadas a ela.
       </p>
+    </details>
+    <details class="cartao acordeao">
+      <summary class="acordeao__titulo"><h2>Avaliação Atividades</h2></summary>
+      <h3>Atividade 1 — Alterar a tabela <code>produto</code></h3>
+      <table class="tabela criterios" data-atividade="SC-0412-V1">
+        <thead>
+          <tr><th>Critério</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>id_categoria</code> e <code>id_fornecedor</code> foram criadas
+            com <code>ADD COLUMN</code> e <code>REFERENCES</code> da tabela
+            certa</td><td></td></tr>
+          <tr><td><code>estoque</code> é inteiro, obrigatório, com padrão 0 e
+            <code>CHECK</code> de valor não negativo</td><td></td></tr>
+          <tr><td>Cada coluna nova tem um comentário justificando a escolha</td><td></td></tr>
+          <tr><td>Os produtos existentes foram atualizados com <code>UPDATE</code> e listados
+            com <code>SELECT</code></td><td></td></tr>
+          <tr><td>A chave estrangeira inválida foi recusada e o erro foi
+            registrado</td><td></td></tr>
+        </tbody>
+      </table>
+      <h3>Atividade 2 — Criar a tabela <code>forma_pagamento</code></h3>
+      <table class="tabela criterios" data-atividade="SC-0412-V2">
+        <thead>
+          <tr><th>Critério</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>A tabela foi criada sem erro, com as 2 colunas</td><td></td></tr>
+          <tr><td><code>codigo</code> é chave primária gerada pelo banco e
+            <code>descricao</code> é <code>varchar(40)</code>, obrigatória e
+            <code>UNIQUE</code></td><td></td></tr>
+          <tr><td>Cada coluna tem um comentário justificando a escolha</td><td></td></tr>
+          <tr><td>As 5 formas de pagamento foram inseridas e listadas com
+            <code>SELECT</code></td><td></td></tr>
+        </tbody>
+      </table>
+      <h3>Atividade 3 — Criar a tabela <code>venda</code></h3>
+      <table class="tabela criterios" data-atividade="SC-0412-V3">
+        <thead>
+          <tr><th>Critério</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>A tabela foi criada sem erro, com as 6 colunas</td><td></td></tr>
+          <tr><td><code>codigo</code> é chave primária gerada pelo banco</td><td></td></tr>
+          <tr><td>As 3 chaves estrangeiras usam <code>REFERENCES</code> da tabela certa e são
+            <code>NOT NULL</code></td><td></td></tr>
+          <tr><td><code>data_venda</code> é <code>timestamptz</code>, obrigatória, com
+            padrão <code>now()</code></td><td></td></tr>
+          <tr><td><code>total</code> é <code>decimal(10,2)</code>, obrigatório, com padrão 0
+            e <code>CHECK</code> não negativo</td><td></td></tr>
+          <tr><td>Cada coluna tem um comentário justificando a escolha</td><td></td></tr>
+          <tr><td>2 vendas inseridas e listadas com <code>SELECT</code></td><td></td></tr>
+          <tr><td>Os <code>INSERT</code> inválidos foram recusados e os erros
+            registrados</td><td></td></tr>
+        </tbody>
+      </table>
+      <h3>Atividade 4 — Criar a tabela <code>item_venda</code></h3>
+      <table class="tabela criterios" data-atividade="SC-0412-V4">
+        <thead>
+          <tr><th>Critério</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>A tabela foi criada sem erro, com as 4 colunas</td><td></td></tr>
+          <tr><td><code>id_venda</code> e <code>id_produto</code> são chaves
+            estrangeiras obrigatórias para as tabelas certas</td><td></td></tr>
+          <tr><td><code>quantidade</code> é inteiro, obrigatório e maior que zero</td>
+            <td></td></tr>
+          <tr><td><code>preco_unitario</code> é <code>decimal(10,2)</code>, obrigatório e não
+            negativo</td><td></td></tr>
+          <tr><td>A chave primária é composta por <code>id_venda</code> e
+            <code>id_produto</code></td><td></td></tr>
+          <tr><td>Cada coluna tem um comentário e o muitos-para-muitos foi explicado</td>
+            <td></td></tr>
+          <tr><td>1 venda com 2 itens inserida e listada com <code>SELECT</code></td>
+            <td></td></tr>
+          <tr><td>Os <code>INSERT</code> inválidos foram recusados e os erros
+            registrados</td><td></td></tr>
+        </tbody>
+      </table>
+      <h3>Atividade 5 — Criar <code>compra</code> e <code>item_compra</code></h3>
+      <table class="tabela criterios" data-atividade="SC-0412-V5">
+        <thead>
+          <tr><th>Critério</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>compra</code> foi criada espelhando <code>venda</code>, com
+            <code>id_fornecedor</code> e <code>data_compra</code></td><td></td></tr>
+          <tr><td><code>item_compra</code> foi criada com chave primária composta e as
+            mesmas regras de <code>item_venda</code></td><td></td></tr>
+          <tr><td>Cada coluna tem um comentário justificando a escolha</td><td></td></tr>
+          <tr><td>1 compra com 2 itens inserida e listada com <code>SELECT</code></td>
+            <td></td></tr>
+          <tr><td>O fornecedor inexistente foi recusado e o erro foi registrado</td>
+            <td></td></tr>
+        </tbody>
+      </table>
+      <h3>Atividade 6 — Criar a tabela <code>movimentacao_estoque</code></h3>
+      <table class="tabela criterios" data-atividade="SC-0412-V6">
+        <thead>
+          <tr><th>Critério</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>A tabela foi criada sem erro, com as 5 colunas</td><td></td></tr>
+          <tr><td><code>codigo</code> é chave primária gerada pelo banco e
+            <code>id_produto</code> é chave estrangeira obrigatória</td><td></td></tr>
+          <tr><td><code>tipo</code> é <code>varchar(7)</code>, obrigatório, com
+            <code>CHECK</code> de <code>ENTRADA</code> e <code>SAIDA</code></td><td></td></tr>
+          <tr><td><code>quantidade</code> é inteiro, obrigatório e maior que zero;
+            <code>data_movimento</code> é <code>timestamptz</code> com padrão</td><td></td></tr>
+          <tr><td>Cada coluna tem um comentário justificando a escolha</td><td></td></tr>
+          <tr><td>1 entrada e 1 saída inseridas e listadas com <code>SELECT</code></td>
+            <td></td></tr>
+          <tr><td>O <code>INSERT</code> com tipo inválido foi recusado e o erro foi
+            registrado</td><td></td></tr>
+        </tbody>
+      </table>
     </details>
   </main>
   <script type="module" src="atividades.js"></script>
