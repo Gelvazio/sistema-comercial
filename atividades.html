@@ -20,6 +20,92 @@
       <button type="button" class="botao-pdf" id="botao-exportar-pdf">📄 Exportar em PDF</button>
     </header>
 
+    <details class="cartao acordeao">
+      <summary class="acordeao__titulo"><h2>Como colocar o tipo em cada coluna</h2></summary>
+      <p>Cada coluna segue sempre a mesma ordem:</p>
+      <pre class="codigo"><code>nome_da_coluna  TIPO  REGRAS</code></pre>
+      <p>Veja na tabela <code>produto</code>, que já existe no sistema:</p>
+      <pre class="codigo"><code>CREATE TABLE produto(
+--nome TIPO  PRIMARY KEY | NOT NULL  UNIQUE  DEFAULT  CHECK REFERENCES
+	codigo integer generated always as identity primary key,
+	descricao varchar(200) NOT NULL,
+	preco decimal(10,2) not null default 0
+);</code></pre>
+      <ul>
+        <li>As colunas ficam entre <code>( )</code> e são separadas por <strong>vírgula</strong>.</li>
+        <li>A <strong>última coluna não leva vírgula</strong>; o comando termina com
+          <code>);</code>.</li>
+      </ul>
+
+      <h3>Os tipos mais usados</h3>
+      <table class="tabela">
+        <thead>
+          <tr><th>Tipo</th><th>Guarda</th><th>Quando usar</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>INTEGER</code></td>
+            <td>Número inteiro (sem vírgula)</td>
+            <td>Códigos, quantidades, idades: tudo que se conta</td>
+          </tr>
+          <tr>
+            <td><code>varchar(n)</code></td>
+            <td>Texto de tamanho variável, até <em>n</em> letras</td>
+            <td>Nomes, cidades, e-mails. O <em>n</em> é o tamanho máximo</td>
+          </tr>
+          <tr>
+            <td><code>char(n)</code></td>
+            <td>Texto de tamanho fixo, sempre <em>n</em> letras</td>
+            <td>Dados que têm sempre o mesmo tamanho, como siglas</td>
+          </tr>
+          <tr>
+            <td><code>decimal(p,s)</code></td>
+            <td>Número com casas decimais exatas</td>
+            <td><strong>Dinheiro.</strong> <code>decimal(10,2)</code> = até 10 dígitos, 2
+              depois da vírgula</td>
+          </tr>
+          <tr>
+            <td><code>date</code></td>
+            <td>Data (<code>'2026-12-02'</code>)</td>
+            <td>Nascimento, cadastro, venda</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>As regras (restrições)</h3>
+      <table class="tabela">
+        <thead>
+          <tr><th>Regra</th><th>O que faz</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>PRIMARY KEY</code></td><td>Identifica cada linha; não repete e não fica vazia</td></tr>
+          <tr><td><code>generated always as identity</code></td><td>O banco gera o número sozinho: 1, 2, 3… (no SQLite: <code>AUTOINCREMENT</code>)</td></tr>
+          <tr><td><code>NOT NULL</code></td><td>Campo obrigatório: não aceita ficar vazio</td></tr>
+          <tr><td><code>UNIQUE</code></td><td>Não aceita valor repetido em duas linhas</td></tr>
+          <tr><td><code>DEFAULT valor</code></td><td>Valor usado quando o <code>INSERT</code> não informa a coluna</td></tr>
+          <tr><td><code>CHECK (condição)</code></td><td>Só aceita valores que passam na condição. Ex.: <code>CHECK (preco &gt;= 0)</code></td></tr>
+          <tr><td><code>REFERENCES tabela(coluna)</code></td><td>Liga a coluna a outra tabela (chave estrangeira)</td></tr>
+        </tbody>
+      </table>
+    </details>
+
+    <details class="cartao cartao--alerta acordeao">
+      <summary class="acordeao__titulo"><h2>Perguntas para decidir o tipo</h2></summary>
+      <ol>
+        <li><strong>Vou fazer conta com esse dado?</strong> Se não, provavelmente é texto,
+          mesmo que só tenha números (pense no telefone: tem <code>( )</code>, <code>-</code>,
+          <code>+55</code> e às vezes zero no começo).</li>
+        <li><strong>Tem casas decimais?</strong> Inteiro → <code>INTEGER</code>. Dinheiro →
+          <code>decimal</code>, nunca <code>float</code> (o <code>float</code> arredonda os
+          centavos).</li>
+        <li><strong>O tamanho é sempre igual?</strong> Sim → <code>char(n)</code>. Não →
+          <code>varchar(n)</code>.</li>
+        <li><strong>Pode ficar em branco?</strong> Não → <code>NOT NULL</code>.</li>
+        <li><strong>Existe valor impossível?</strong> (idade negativa, salário negativo) →
+          <code>CHECK</code>.</li>
+      </ol>
+    </details>
+
     <details class="cartao acordeao" data-id-atividade="SC-0212-AC">
       <summary class="acordeao__titulo"><h2>Atividade de controle — Criar a tabela <code>atividade</code></h2></summary>
       <p><strong>Tempo sugerido:</strong> cerca de 20 minutos.</p>
@@ -225,92 +311,6 @@
       <p>Os critérios de avaliação da Atividade 1 estão no cartão
         <strong>Critérios de avaliação da Atividade 1</strong>, depois do material de
         apoio.</p>
-    </details>
-
-    <details class="cartao acordeao">
-      <summary class="acordeao__titulo"><h2>Como colocar o tipo em cada coluna</h2></summary>
-      <p>Cada coluna segue sempre a mesma ordem:</p>
-      <pre class="codigo"><code>nome_da_coluna  TIPO  REGRAS</code></pre>
-      <p>Veja na tabela <code>produto</code>, que já existe no sistema:</p>
-      <pre class="codigo"><code>CREATE TABLE produto(
---nome TIPO  PRIMARY KEY | NOT NULL  UNIQUE  DEFAULT  CHECK REFERENCES
-	codigo integer generated always as identity primary key,
-	descricao varchar(200) NOT NULL,
-	preco decimal(10,2) not null default 0
-);</code></pre>
-      <ul>
-        <li>As colunas ficam entre <code>( )</code> e são separadas por <strong>vírgula</strong>.</li>
-        <li>A <strong>última coluna não leva vírgula</strong>; o comando termina com
-          <code>);</code>.</li>
-      </ul>
-
-      <h3>Os tipos mais usados</h3>
-      <table class="tabela">
-        <thead>
-          <tr><th>Tipo</th><th>Guarda</th><th>Quando usar</th></tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><code>INTEGER</code></td>
-            <td>Número inteiro (sem vírgula)</td>
-            <td>Códigos, quantidades, idades: tudo que se conta</td>
-          </tr>
-          <tr>
-            <td><code>varchar(n)</code></td>
-            <td>Texto de tamanho variável, até <em>n</em> letras</td>
-            <td>Nomes, cidades, e-mails. O <em>n</em> é o tamanho máximo</td>
-          </tr>
-          <tr>
-            <td><code>char(n)</code></td>
-            <td>Texto de tamanho fixo, sempre <em>n</em> letras</td>
-            <td>Dados que têm sempre o mesmo tamanho, como siglas</td>
-          </tr>
-          <tr>
-            <td><code>decimal(p,s)</code></td>
-            <td>Número com casas decimais exatas</td>
-            <td><strong>Dinheiro.</strong> <code>decimal(10,2)</code> = até 10 dígitos, 2
-              depois da vírgula</td>
-          </tr>
-          <tr>
-            <td><code>date</code></td>
-            <td>Data (<code>'2026-12-02'</code>)</td>
-            <td>Nascimento, cadastro, venda</td>
-          </tr>
-        </tbody>
-      </table>
-
-      <h3>As regras (restrições)</h3>
-      <table class="tabela">
-        <thead>
-          <tr><th>Regra</th><th>O que faz</th></tr>
-        </thead>
-        <tbody>
-          <tr><td><code>PRIMARY KEY</code></td><td>Identifica cada linha; não repete e não fica vazia</td></tr>
-          <tr><td><code>generated always as identity</code></td><td>O banco gera o número sozinho: 1, 2, 3… (no SQLite: <code>AUTOINCREMENT</code>)</td></tr>
-          <tr><td><code>NOT NULL</code></td><td>Campo obrigatório: não aceita ficar vazio</td></tr>
-          <tr><td><code>UNIQUE</code></td><td>Não aceita valor repetido em duas linhas</td></tr>
-          <tr><td><code>DEFAULT valor</code></td><td>Valor usado quando o <code>INSERT</code> não informa a coluna</td></tr>
-          <tr><td><code>CHECK (condição)</code></td><td>Só aceita valores que passam na condição. Ex.: <code>CHECK (preco &gt;= 0)</code></td></tr>
-          <tr><td><code>REFERENCES tabela(coluna)</code></td><td>Liga a coluna a outra tabela (chave estrangeira)</td></tr>
-        </tbody>
-      </table>
-    </details>
-
-    <details class="cartao cartao--alerta acordeao">
-      <summary class="acordeao__titulo"><h2>Perguntas para decidir o tipo</h2></summary>
-      <ol>
-        <li><strong>Vou fazer conta com esse dado?</strong> Se não, provavelmente é texto,
-          mesmo que só tenha números (pense no telefone: tem <code>( )</code>, <code>-</code>,
-          <code>+55</code> e às vezes zero no começo).</li>
-        <li><strong>Tem casas decimais?</strong> Inteiro → <code>INTEGER</code>. Dinheiro →
-          <code>decimal</code>, nunca <code>float</code> (o <code>float</code> arredonda os
-          centavos).</li>
-        <li><strong>O tamanho é sempre igual?</strong> Sim → <code>char(n)</code>. Não →
-          <code>varchar(n)</code>.</li>
-        <li><strong>Pode ficar em branco?</strong> Não → <code>NOT NULL</code>.</li>
-        <li><strong>Existe valor impossível?</strong> (idade negativa, salário negativo) →
-          <code>CHECK</code>.</li>
-      </ol>
     </details>
 
     <details class="cartao acordeao">
