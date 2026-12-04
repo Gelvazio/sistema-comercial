@@ -79,19 +79,23 @@ body {
   font-size: 0.9rem;
 }
 
-/* Filtro de status das atividades (o último valor fica salvo por data no localStorage) */
-.filtro-status {
+/* Filtro de status das atividades (o último valor fica salvo por data no localStorage) e
+   combobox de aluno das notas (ao lado do botão do PDF): mesmo visual, campos baixos */
+.filtro-status,
+.aluno-nota {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
   font-size: 0.9rem;
 }
 
-.filtro-status__rotulo {
+.filtro-status__rotulo,
+.aluno-nota__rotulo {
   opacity: 0.8;
 }
 
-.filtro-status__campo {
+.filtro-status__campo,
+.aluno-nota__campo {
   padding: 0.3rem 0.5rem;
   font: inherit;
   color: var(--cor-destaque);
@@ -102,9 +106,24 @@ body {
   cursor: pointer;
 }
 
-.filtro-status__campo:disabled {
+.filtro-status__campo:disabled,
+.aluno-nota__campo:disabled {
   cursor: not-allowed;
   opacity: 0.6;
+}
+
+/* Aviso curto (aluno carregando, nota salva, tabela sem script): verde, ou vermelho no erro */
+.nota-aviso {
+  font-size: 0.78rem;
+  color: #2f855a;
+}
+
+.nota-aviso:empty {
+  display: none;
+}
+
+.nota-aviso--erro {
+  color: #c53030;
 }
 
 /* Atividade escondida pelo filtro */
@@ -400,6 +419,61 @@ body {
   color: #ffffff;
 }
 
+/* Critérios de avaliação com status por aluno (table.criterios[data-atividade]) */
+.criterios th:nth-child(2),
+.criterios td:nth-child(2) {
+  width: 14rem;
+  white-space: nowrap;
+}
+
+.criterio-status__campo {
+  padding: 0.2rem 0.5rem;
+  font: inherit;
+  font-size: 0.85rem;
+  color: var(--cor-texto);
+  background: #ffffff;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  cursor: pointer;
+}
+
+.criterio-status__campo:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* Texto do status: é a única forma no modo aluno; no professor só aparece no PDF */
+.criterio-status__texto {
+  font-weight: 600;
+}
+
+.criterio-status__texto[data-pontos="1"] {
+  color: #276749;
+}
+
+.criterio-status__texto[data-pontos="0.5"] {
+  color: #8a6100;
+}
+
+.criterio-status__texto[data-pontos="0"] {
+  color: #c53030;
+}
+
+.criterios--editavel .criterio-status__texto {
+  display: none;
+}
+
+/* Linha "Nota: 4,5 de 6" no fim da tabela de critérios */
+.criterios__nota td {
+  text-align: right;
+  background: #e8f1fc;
+}
+
+.criterios__nota .nota-aviso {
+  margin-left: 0.75rem;
+  font-weight: 400;
+}
+
 code {
   font-family: Consolas, "Courier New", monospace;
 }
@@ -617,8 +691,19 @@ code {
   .botao-copiar-insert,
   .aviso-copia,
   .status-atividade,
+  .criterio-status__campo,
+  .criterios__nota .nota-aviso,
   .acordeao__titulo::after {
     display: none;
+  }
+
+  /* Status escolhidos saem como texto no PDF (a lista de status fica escondida) */
+  .criterios--editavel .criterio-status__texto {
+    display: inline;
+  }
+
+  .criterios__nota td {
+    background: transparent;
   }
 
   .pagina {
