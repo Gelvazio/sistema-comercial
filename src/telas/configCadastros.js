@@ -81,7 +81,7 @@ export const CADASTROS = {
     consulta: [
       "codigo", "descricao", "estoque", "preco", "id_categoria", "id_fornecedor",
       "id_unidade", "id_classe",
-      "peso", "altura", "largura", "comprimento",
+      "peso",
     ],
     camposExtras: [{ nome: "estoque", rotulo: "Estoque", tipo: "number", filtro: "numero" }],
     campos: [
