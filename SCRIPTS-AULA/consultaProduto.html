@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Consultas SQL - Tabela Produto</title>
+<style>
+  /* Cores do tema SENAI do projeto (src/estilos/temas.css) */
+  :root {
+    --cor-fundo: #f2f5f9;
+    --cor-superficie: #ffffff;
+    --cor-texto: #1b2733;
+    --cor-primaria: #004b8d;
+    --cor-secundaria: #f58220;
+    --cor-borda: #c9d3df;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--cor-fundo);
+    color: var(--cor-texto);
+    line-height: 1.45;
+  }
+  .pagina { max-width: 900px; margin: 0 auto; padding: 16px; }
+  .cabecalho {
+    background: var(--cor-primaria);
+    color: #ffffff;
+    padding: 18px 22px;
+    border-bottom: 6px solid var(--cor-secundaria);
+    border-radius: 6px 6px 0 0;
+  }
+  .cabecalho .marca { font-size: 13px; letter-spacing: 2px; font-weight: bold; }
+  .cabecalho h1 { margin: 4px 0 0; font-size: 22px; }
+  .identificacao {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    background: var(--cor-superficie);
+    border: 1px solid var(--cor-borda);
+    border-top: 0;
+    padding: 12px 22px;
+  }
+  .identificacao label { font-size: 13px; font-weight: bold; color: var(--cor-primaria); }
+  .identificacao .campo { display: flex; flex-direction: column; gap: 4px; }
+  .identificacao .nome { flex: 3 1 260px; }
+  .identificacao .turma { flex: 1 1 120px; }
+  .identificacao .data { flex: 1 1 120px; }
+  .identificacao input {
+    border: 0;
+    border-bottom: 1px solid var(--cor-texto);
+    padding: 4px 2px;
+    font-size: 14px;
+    background: transparent;
+    width: 100%;
+  }
+  .barra { display: flex; justify-content: flex-end; margin: 12px 0; }
+  .botao-pdf {
+    background: var(--cor-secundaria);
+    color: #ffffff;
+    border: 0;
+    border-radius: 4px;
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  .botao-pdf:hover { filter: brightness(0.92); }
+  .instrucao {
+    background: var(--cor-superficie);
+    border-left: 5px solid var(--cor-secundaria);
+    padding: 12px 16px;
+    margin-bottom: 14px;
+    font-size: 14px;
+  }
+  .instrucao p { margin: 0 0 6px; }
+  .instrucao p:last-child { margin: 0; }
+  .pergunta {
+    background: var(--cor-superficie);
+    border: 1px solid var(--cor-borda);
+    border-radius: 6px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .pergunta h2 {
+    margin: 0 0 8px;
+    font-size: 15px;
+    color: var(--cor-primaria);
+  }
+  .pergunta h2 .numero {
+    display: inline-block;
+    background: var(--cor-primaria);
+    color: #ffffff;
+    border-radius: 50%;
+    width: 26px;
+    height: 26px;
+    line-height: 26px;
+    text-align: center;
+    margin-right: 8px;
+    font-size: 14px;
+  }
+  .pergunta p { margin: 0 0 8px; font-size: 14px; }
+  .pergunta textarea {
+    width: 100%;
+    min-height: 110px;
+    border: 1px dashed var(--cor-primaria);
+    border-radius: 4px;
+    padding: 8px;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 13px;
+    resize: vertical;
+    background: #fbfcfe;
+  }
+  .rodape { text-align: center; font-size: 12px; color: #5b6b7b; margin: 18px 0; }
+
+  @media print {
+    @page { size: A4; margin: 15mm; }
+    body { background: #ffffff; font-size: 12px; }
+    .pagina { max-width: none; padding: 0; }
+    .barra { display: none; }
+    .cabecalho, .botao-pdf, .pergunta h2 .numero {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .pergunta { break-inside: avoid; page-break-inside: avoid; }
+    .pergunta textarea { border: 1px solid #000000; min-height: 100px; resize: none; }
+  }
+</style>
+</head>
+<body>
+<div class="pagina">
+  <header class="cabecalho">
+    <div class="marca">SENAI</div>
+    <h1>Consultas SQL - Tabela Produto</h1>
+  </header>
+
+  <section class="identificacao">
+    <div class="campo nome"><label for="nome">Nome</label><input id="nome" type="text"></div>
+    <div class="campo turma"><label for="turma">Turma</label><input id="turma" type="text"></div>
+    <div class="campo data"><label for="data">Data</label><input id="data" type="text"></div>
+  </section>
+
+  <div class="barra">
+    <button class="botao-pdf" type="button" onclick="window.print()">Exportar PDF</button>
+  </div>
+
+  <section class="instrucao">
+    <p><strong>Você como aluno consultor</strong>, responda cada pergunta escrevendo um
+       comando SELECT.</p>
+    <p>Liste dados da tabela <strong>produto</strong> usando INNER JOIN ou LEFT JOIN com
+       as tabelas categoria, fornecedor, unidade e classe. Exiba exatamente as colunas
+       pedidas, usando apelido (AS) quando o nome se repetir.</p>
+    <p>Colunas do banco: produto.codigo, produto.descricao, produto.preco,
+       produto.id_categoria, produto.id_fornecedor, produto.id_unidade, produto.id_classe,
+       categoria.descricao, fornecedor.nome, unidade.descricao, classe.descricao e
+       classe.taxa.</p>
+  </section>
+
+  <section class="pergunta">
+    <h2><span class="numero">1</span>Produtos com categoria</h2>
+    <p>Liste os produtos que possuem categoria. Exiba o código do produto, a descrição do
+       produto e a descrição da categoria (apelido categoria_descricao), em ordem
+       alfabética pela descrição do produto.</p>
+    <textarea aria-label="Resposta da pergunta 1" placeholder="Escreva o SQL aqui"></textarea>
+  </section>
+
+  <section class="pergunta">
+    <h2><span class="numero">2</span>Produtos de um fornecedor</h2>
+    <p>Liste os produtos do fornecedor chamado 'FORNECEDOR JAPONES'. Exiba o código do
+       produto, a descrição do produto e o nome do fornecedor.</p>
+    <textarea aria-label="Resposta da pergunta 2" placeholder="Escreva o SQL aqui"></textarea>
+  </section>
+
+  <section class="pergunta">
+    <h2><span class="numero">3</span>Carnes de preço alto</h2>
+    <p>Liste os produtos da categoria 'CARNES' com preço acima de 100. Exiba a descrição
+       do produto, o preço, a descrição da categoria e a descrição da unidade, ordenando
+       do maior para o menor preço.</p>
+    <textarea aria-label="Resposta da pergunta 3" placeholder="Escreva o SQL aqui"></textarea>
+  </section>
+
+  <section class="pergunta">
+    <h2><span class="numero">4</span>Todos os produtos, com ou sem categoria</h2>
+    <p>Liste todos os produtos, mesmo os que não têm categoria. Exiba o código, a
+       descrição do produto, o preço e a descrição da categoria (vazia quando não houver),
+       ordenando do maior para o menor preço.</p>
+    <textarea aria-label="Resposta da pergunta 4" placeholder="Escreva o SQL aqui"></textarea>
+  </section>
+
+  <section class="pergunta">
+    <h2><span class="numero">5</span>Produtos sem fornecedor</h2>
+    <p>Liste somente os produtos que não possuem fornecedor cadastrado. Exiba o código, a
+       descrição e o preço do produto, ordenando pela descrição.</p>
+    <textarea aria-label="Resposta da pergunta 5" placeholder="Escreva o SQL aqui"></textarea>
+  </section>
+
+  <section class="pergunta">
+    <h2><span class="numero">6</span>Produtos sem unidade</h2>
+    <p>Liste os produtos que não possuem unidade informada. Exiba o código, a descrição do
+       produto e a descrição da categoria (quando houver), ordenando pelo código.</p>
+    <textarea aria-label="Resposta da pergunta 6" placeholder="Escreva o SQL aqui"></textarea>
+  </section>
+
+  <section class="pergunta">
+    <h2><span class="numero">7</span>Produtos com cadastro completo</h2>
+    <p>Liste os produtos que têm categoria, fornecedor, unidade e classe preenchidos.
+       Exiba a descrição do produto, a descrição da categoria, o nome do fornecedor, a
+       descrição da unidade, a descrição da classe e a taxa da classe, ordenando pela taxa
+       do maior para o menor.</p>
+    <textarea aria-label="Resposta da pergunta 7" placeholder="Escreva o SQL aqui"></textarea>
+  </section>
+
+  <section class="pergunta">
+    <h2><span class="numero">8</span>Produtos sem categoria a partir de 10 reais</h2>
+    <p>Liste os produtos sem categoria que custem 10 ou mais. Exiba o código, a descrição,
+       o preço e o nome do fornecedor (vazio quando não houver), ordenando pela
+       descrição.</p>
+    <textarea aria-label="Resposta da pergunta 8" placeholder="Escreva o SQL aqui"></textarea>
+  </section>
+
+  <section class="pergunta">
+    <h2><span class="numero">9</span>Quantidade de produtos por categoria</h2>
+    <p>Mostre quantos produtos existem em cada categoria, incluindo as categorias que não
+       têm nenhum produto (quantidade 0). Exiba a descrição da categoria e a quantidade
+       de produtos (apelido quantidade), ordenando da maior quantidade para a menor.</p>
+    <textarea aria-label="Resposta da pergunta 9" placeholder="Escreva o SQL aqui"></textarea>
+  </section>
+
+  <section class="pergunta">
+    <h2><span class="numero">10</span>Produtos sem unidade ou sem classe</h2>
+    <p>Liste os produtos que estão sem unidade ou sem classe, com preço maior que 5. Exiba
+       o código, a descrição do produto, o preço, a descrição da categoria, a descrição da
+       unidade e a descrição da classe (vazias quando não houver), ordenando pelo preço do
+       maior para o menor.</p>
+    <textarea aria-label="Resposta da pergunta 10" placeholder="Escreva o SQL aqui"></textarea>
+  </section>
+
+  <footer class="rodape">Boa prova! Revise cada comando antes de entregar.</footer>
+</div>
+</body>
+</html>
