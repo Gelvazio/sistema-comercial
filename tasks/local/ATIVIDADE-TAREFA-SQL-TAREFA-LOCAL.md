@@ -36,4 +36,4 @@
 - arquivos: src/telas/menuModulos.js
 - entrega: Fileiras de Atividades: Cadastros mostra só as telas do menu Cadastros; Faturamento mostra as telas do menu Faturamento.
 - verificacao: node --check OK; validador Haiku APROVADO; não testado no navegador.
-- commit: —
+- commit: c8cc7ba
