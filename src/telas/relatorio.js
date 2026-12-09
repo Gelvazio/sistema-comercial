@@ -106,8 +106,9 @@ function explicarErro(erro) {
   if (mensagem.includes("executa_sql_autenticado")) {
     return "Rode db/02-executa-sql-autenticado.sql no SQL Editor do Supabase.";
   }
-  if (inexistente && mensagem.includes("estoque_minimo")) {
-    return "A coluna estoque_minimo não existe: rode db/10-relatorios-GABARITO.sql no SQL Editor.";
+  if (inexistente && mensagem.includes("estoqueminimo")) {
+    return "A coluna estoqueminimo não existe: rode SCRIPTS-AULA/database-POSTGRESQL.sql "
+      + "no SQL Editor.";
   }
   if (inexistente && tabela) {
     const script = SCRIPT_DA_TABELA[tabela] ?? "o script db/*GABARITO*.sql da tabela";
