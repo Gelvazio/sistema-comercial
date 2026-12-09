@@ -549,6 +549,33 @@ h3 {
   display: none;
 }
 
+.caixa-sql {
+  position: relative;
+}
+
+/* Botão-ícone de copiar o SQL, no canto superior direito do quadro */
+.caixa-sql__copiar {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: inline-flex;
+  padding: 6px;
+  color: var(--cor-primaria);
+  cursor: pointer;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--raio);
+}
+
+.caixa-sql__copiar:hover {
+  border-color: var(--cor-borda);
+}
+
+.caixa-sql__copiar:focus-visible {
+  outline: 2px solid var(--cor-primaria);
+  outline-offset: 2px;
+}
+
 .caixa-sql h3 {
   font-size: 1rem;
 }

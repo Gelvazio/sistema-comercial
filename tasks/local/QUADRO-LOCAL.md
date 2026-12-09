@@ -89,3 +89,5 @@ Projeto fora do quadro do banco (`criar_tarefa_mae` → `projeto_nao_encontrado`
 | LOGIN-OLHO-SENHA-TAREFA-LOCAL.1 | Botão mostrar/ocultar senha no login (index.html, src/estilos/app.css, src/login.js) (commit 94879e5) | MEDIO | Claude Code (Sonnet · executor-medio) · agente 1 | ✅ | — | validado: node --check ok, HTML conferido (botao-olho com aria-label e aria-pressed) |
 | PRODUTO-CONSULTA-COLUNAS-TAREFA-LOCAL | Remover Altura/Largura/Comprimento da consulta de produto | MEDIO | — | ✅ Concluída | — | — |
 | PRODUTO-CONSULTA-COLUNAS-TAREFA-LOCAL.1 | Remover Altura/Largura/Comprimento da consulta de produto (src/telas/configCadastros.js) | MEDIO | Claude Code (Sonnet · executor-medio) · agente 1 | ✅ | — | validado: node --check ok |
+| CONSULTA-COPIAR-SQL-TAREFA-LOCAL | Botão copiar SQL no quadro SQL executado | MEDIO | — | ✅ Concluída | — | — |
+| CONSULTA-COPIAR-SQL-TAREFA-LOCAL.1 | Botão copiar SQL no quadro SQL executado (src/telas/botaoCopiarSql.js, src/telas/telaCadastro.js, src/estilos/app.css) | MEDIO | Claude Code (Sonnet · executor-medio) · agente 1 | ✅ | — | validado: node --check ok |

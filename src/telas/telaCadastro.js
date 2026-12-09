@@ -8,6 +8,7 @@ import { executarSql } from "../supabase.js";
 import {
   TIPO_PARAMETROS, criarCampoParametros, definirParametros, lerParametros, resumoParametros,
 } from "./campoParametros.js";
+import { criarBotaoCopiarSql } from "./botaoCopiarSql.js";
 import { CADASTROS } from "./configCadastros.js";
 import { motivoSemOpcoes } from "./opcoesBanco.js";
 
@@ -180,8 +181,8 @@ function lerDados(formulario, config, inclusao) {
 function mostrarCaixaSql(caixa, sql, resultado, ehErro) {
   caixa.replaceChildren();
   caixa.hidden = false;
-  caixa.append(criar("h3", "", "SQL executado"));
-  caixa.append(criar("pre", "caixa-sql__codigo", sql));
+  const codigo = criar("pre", "caixa-sql__codigo", sql);
+  caixa.append(criar("h3", "", "SQL executado"), criarBotaoCopiarSql(codigo), codigo);
   const classe = ehErro ? "mensagem mensagem--erro" : "mensagem mensagem--sucesso";
   caixa.append(criar("p", classe, resultado));
 }
