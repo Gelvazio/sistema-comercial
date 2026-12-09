@@ -3,7 +3,7 @@
 - projeto: sistema-comercial
 - codigo: ATIVIDADE-TAREFA-SQL-TAREFA-LOCAL
 - nivel: PESADO
-- status: 🔄
+- status: ✅
 
 ## ATIVIDADE-TAREFA-SQL-TAREFA-LOCAL.1 — Coluna tarefa (jsonb) e persistência
 - status: ✅
@@ -57,13 +57,13 @@
 - commit: 4b81f17
 
 ## ATIVIDADE-TAREFA-SQL-TAREFA-LOCAL.7 — Aplicar a coluna tarefa (jsonb) da atividade no Supabase
-- status: 👀
+- status: ✅
 - nivel: PESADO
-- frente: —
+- frente: Claude Code (Sonnet) · agente 4
 - arquivos: —
 - entrega: Aplicar a coluna tarefa (jsonb) da atividade no Supabase.
 - em uso por: —
-- commit: —
+- commit: 2648647
 
 ## ATIVIDADE-TAREFA-SQL-TAREFA-LOCAL.8 — Conferir por leitura o fluxo lerTarefas/salvarTarefa (atividade de destino)
 - status: ✅
