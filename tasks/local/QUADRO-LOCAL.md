@@ -43,7 +43,7 @@ Projeto fora do quadro do banco (`criar_tarefa_mae` → `projeto_nao_encontrado`
 | ATIVIDADE-PRODUTO-FEITA-TAREFA-LOCAL.1 | Página atividadeprodutofeita.html com o script de produto no padrão SENAI e PDF | MEDIO | Claude Code (Sonnet) · medium | ✅ | — | — |
 | UM-ACORDEAO-POR-ATIVIDADE-TAREFA-LOCAL.1 | Um accordion Avaliação Atividades por página, com todas as tabelas de critérios | LEVE | Claude Code (Haiku 5.5) · low | ✅ | — | — |
 | CONSULTA-PRODUTO-COLUNAS-TAREFA-LOCAL.1 | Consulta de produto só com código, descrição, estoque e preço | LEVE | Claude Code (Haiku 5.5) · low | ✅ | Claude Code (Haiku 5.5) | — |
-| ATIVIDADE-TAREFA-SQL-TAREFA-LOCAL | Atividades: submenu de telas de cadastro com modal de 4 SQL salvo na coluna tarefa | PESADO | Claude Code (Sonnet) · xhigh | ✅ | — | — |
+| ATIVIDADE-TAREFA-SQL-TAREFA-LOCAL | Atividades: submenu de telas de cadastro com modal de 4 SQL salvo na coluna tarefa | PESADO | Claude Code (Sonnet) · xhigh | 🔄 | — | — |
 | ATIVIDADE-TAREFA-SQL-TAREFA-LOCAL.1 | Coluna tarefa (jsonb) e persistência | PESADO | Claude Code (Sonnet) · xhigh | ✅ | — | — |
 | ATIVIDADE-TAREFA-SQL-TAREFA-LOCAL.2 | Modal com 4 SQL editáveis e realce CSS | PESADO | Claude Code (Sonnet) · xhigh | ✅ | — | — |
 | ATIVIDADE-TAREFA-SQL-TAREFA-LOCAL.3 | Submenu de telas e ligação ao modal | PESADO | Claude Code (Sonnet) · xhigh | ✅ | — | — |
@@ -52,4 +52,5 @@ Projeto fora do quadro do banco (`criar_tarefa_mae` → `projeto_nao_encontrado`
 | ATIVIDADE-TAREFA-SQL-TAREFA-LOCAL.6 | Renumerar db/14-atividade-tarefa.sql para o próximo número livre em db/ e ajustar referências | LEVE | Claude Code (Sonnet · executor-leve) · low | ✅ | — | — |
 | ATIVIDADE-TAREFA-SQL-TAREFA-LOCAL.7 | Aplicar a coluna tarefa (jsonb) da atividade no Supabase | PESADO | Claude Code (Opus 5.5) · xhigh | ✅ | — | — |
 | ATIVIDADE-TAREFA-SQL-TAREFA-LOCAL.8 | Conferir por leitura o fluxo lerTarefas/salvarTarefa (atividade de destino) | LEVE | Claude Code (Haiku 5.5) · low | ✅ | — | — |
+| ATIVIDADE-TAREFA-SQL-TAREFA-LOCAL.9 | lerTarefas não engole erro: falha de leitura bloqueia o modal em vez de abrir vazio e sobrescrever os SQL salvos | LEVE | Claude Code (Sonnet · executor-leve) · low | 🔄 | Claude Code (Sonnet · executor-leve) · agente 1 (local · main) | — |
 
