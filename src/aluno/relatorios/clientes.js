@@ -8,8 +8,8 @@ import { textoSql } from "../../base.js";
  * e preenche a tabela com as linhas devolvidas. Escreva o SELECT no lugar do TODO e troque o
  * `return "";` pelo seu comando.
  *
- * Tabelas usadas: cliente (db/03-cliente-GABARITO.sql) e pedido_venda
- * (db/07-documentos-GABARITO.sql).
+ * Tabelas usadas: cliente (id_estado FK de estado), estado (codigo, sigla, nome) e
+ * pedido_venda. A tabela cliente NÃO tem coluna "estado": a sigla vem de estado.sigla.
  *
  * Cada coluna do SELECT precisa ter o MESMO NOME (alias com AS) da coluna da tela:
  *   codigo, nome, telefone, cidade, estado, total_comprado
@@ -27,9 +27,12 @@ export function relatorioClientes(filtros) {
   // Dicas:
   // - LEFT JOIN de cliente com pedido_venda (pedido_venda.id_cliente = cliente.codigo): o
   //   cliente que nunca comprou também precisa aparecer.
+  // - LEFT JOIN estado e (e.codigo = cliente.id_estado); a coluna "estado" da tela é
+  //   e.sigla AS estado (o GROUP BY também precisa de e.sigla).
   // - GROUP BY cliente; total comprado = coalesce(sum(total), 0) (sem compra, mostra 0).
   // - Estado e cidade são opcionais: só acrescente a condição quando o campo estiver
-  //   preenchido. Estado em maiúsculas: textoSql(String(filtros.estado ?? "").toUpperCase()).
+  //   preenchido. O filtro digita a sigla: compare com e.sigla (ou cliente.id_estado), em
+  //   maiúsculas: textoSql(String(filtros.estado ?? "").toUpperCase()).
   // - Cidade parecida: cidade ilike '%' || ${textoSql(filtros.cidade)} || '%'.
   // - ORDER BY nome.
   return "";
