@@ -6,7 +6,7 @@ import { executarSql } from "../supabase.js";
 
 /** Consulta de cada tabela: o código vira o valor e a descrição, o texto da opção. */
 const CONSULTAS = {
-  fornecedor: "select codigo, razao_social as texto from fornecedor order by razao_social",
+  fornecedor: "select codigo, nome as texto from fornecedor order by nome",
   produto: "select codigo, descricao as texto from produto order by descricao",
   categoria: "select codigo, descricao as texto from categoria order by descricao",
   cliente: "select codigo, nome as texto from cliente order by nome",
@@ -23,7 +23,7 @@ const CONSULTAS = {
     'Nº ' || id || ' — ' || to_char(data, 'DD/MM/YYYY') as texto
     from solicitacao_compra order by id desc`,
   pedido_compra: `select p.id as codigo,
-    'Nº ' || p.id || ' — ' || to_char(p.data_compra, 'DD/MM/YYYY') || ' — ' || f.razao_social
+    'Nº ' || p.id || ' — ' || to_char(p.data_compra, 'DD/MM/YYYY') || ' — ' || f.nome
       as texto
     from pedido_compra p join fornecedor f on f.codigo = p.id_fornecedor order by p.id desc`,
   entrada_mercadoria: `select id as codigo,

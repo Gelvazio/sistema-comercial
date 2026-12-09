@@ -7,8 +7,7 @@ import { textoSql, numeroSql } from "../../base.js";
  * ela envia o texto devolvido ao Supabase pela função executa_sql_autenticado.
  * Escreva o SQL de cada função no lugar do TODO e troque o `return "";` pelo seu comando.
  *
- * A tabela fornecedor é a da Atividade 5 (codigo, razao_social, cnpj, telefone, email,
- * cidade, estado). O cnpj guarda só os 14 números, sem pontos, barra e traço.
+ * A tabela fornecedor é a da Atividade 5 (codigo, nome, cnpj, telefone, email).
  *
  * Valores sempre pelos auxiliares de base.js (textoSql para texto, numeroSql para número):
  * eles escapam as aspas e evitam SQL injection. Nunca concatene o valor direto no SQL.
@@ -16,16 +15,16 @@ import { textoSql, numeroSql } from "../../base.js";
 
 /**
  * Monta o comando que insere um fornecedor novo.
- * @param {{codigo: number, razao_social: string, cnpj: string, telefone: string,
- *   email: string, cidade: string, estado: string}} dados Campos do fornecedor.
+ * @param {{codigo: number, nome: string, cnpj: string, telefone: string,
+ *   email: string}} dados Campos do fornecedor.
  * @returns {string} Texto do comando SQL de inserção.
  */
 export function inserirFornecedor(dados) {
-  // TODO: escreva o INSERT da tabela fornecedor com as colunas razao_social, cnpj,
-  // telefone, email, cidade e estado.
+  // TODO: escreva o INSERT da tabela fornecedor com as colunas nome, cnpj,
+  // telefone e email.
   // Dicas:
   // - NÃO coloque a coluna codigo: ela é gerada pelo banco (identity).
-  // - Todas as colunas são texto → textoSql(...). O cnpj também é texto (char(14)).
+  // - Todas as colunas são texto → textoSql(...). O cnpj também é texto.
   // - Modelo de template (tabela fictícia "exemplo"):
   //   `insert into exemplo (campo) values (${textoSql(dados.nome)})`
   return "";
@@ -43,8 +42,8 @@ export function listarFornecedor() {
 
 /**
  * Monta o comando que altera um fornecedor já cadastrado.
- * @param {{codigo: number, razao_social: string, cnpj: string, telefone: string,
- *   email: string, cidade: string, estado: string}} dados Campos do fornecedor.
+ * @param {{codigo: number, nome: string, cnpj: string, telefone: string,
+ *   email: string}} dados Campos do fornecedor.
  * @returns {string} Texto do comando SQL de alteração.
  */
 export function atualizarFornecedor(dados) {

@@ -187,15 +187,10 @@ export const CADASTROS = {
     },
     campos: [
       { nome: "codigo", rotulo: "Código", tipo: "number", automatico: true },
-      { nome: "razao_social", rotulo: "Razão social", tipo: "text", obrigatorio: true },
-      { nome: "cnpj", rotulo: "CNPJ (só os 14 números)", tipo: "text", obrigatorio: true },
+      { nome: "nome", rotulo: "Nome", tipo: "text", obrigatorio: true },
+      { nome: "cnpj", rotulo: "CNPJ", tipo: "text" },
       { nome: "telefone", rotulo: "Telefone", tipo: "text" },
       { nome: "email", rotulo: "E-mail", tipo: "email" },
-      { nome: "cidade", rotulo: "Cidade", tipo: "text", obrigatorio: true },
-      {
-        nome: "estado", rotulo: "Estado", tipo: "select",
-        opcoes: SIGLAS_ESTADOS, obrigatorio: true,
-      },
     ],
   },
   // ---------- Compras (módulo compras) ----------
