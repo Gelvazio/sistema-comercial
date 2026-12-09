@@ -12,6 +12,7 @@
 - entrega: coluna tarefa (jsonb) e persistência das 4 SQL da atividade.
 
 - verificacao: node --check OK; validador Haiku APROVADO; não testado no navegador.
+- commit: 06bb03b
 
 ## ATIVIDADE-TAREFA-SQL-TAREFA-LOCAL.2 — Modal com 4 SQL editáveis e realce CSS
 - status: ✅
@@ -19,6 +20,7 @@
 - arquivos: src/telas/modalTarefaAtividade.js, src/estilos/tarefa-atividade.css
 - entrega: modal com 4 campos SQL editáveis e realce de sintaxe por CSS.
 - verificacao: node --check OK; validador Haiku APROVADO; não testado no navegador.
+- commit: 15c1af9
 
 ## ATIVIDADE-TAREFA-SQL-TAREFA-LOCAL.3 — Submenu de telas e ligação ao modal
 - status: ✅
@@ -26,3 +28,4 @@
 - arquivos: src/telas/menuModulos.js, src/painel.js
 - entrega: submenu com as telas de cadastro e ligação de cada tela ao modal.
 - verificacao: node --check OK; validador Haiku APROVADO; não testado no navegador.
+- commit: 4e4c4e8
