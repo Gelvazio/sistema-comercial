@@ -3,7 +3,7 @@
 - projeto: sistema-comercial
 - codigo: ATIVIDADE-TAREFA-SQL-TAREFA-LOCAL
 - nivel: PESADO
-- status: 🔄
+- status: ✅
 
 ## ATIVIDADE-TAREFA-SQL-TAREFA-LOCAL.1 — Coluna tarefa (jsonb) e persistência
 - status: ✅
@@ -75,9 +75,10 @@
 - commit: 95f20e5
 
 ## ATIVIDADE-TAREFA-SQL-TAREFA-LOCAL.9 — lerTarefas não engole erro: falha de leitura bloqueia o modal em vez de abrir vazio e sobrescrever os SQL salvos
-- status: 🔄
+- status: ✅
 - nivel: LEVE
 - frente: Claude Code (Sonnet · executor-leve) · agente 1 (local · main)
 - arquivos: —
 - entrega: lerTarefas não engole erro: falha de leitura bloqueia o modal em vez de abrir vazio e sobrescrever os SQL salvos.
 - em uso por: —
+- commit: 047e0a6
