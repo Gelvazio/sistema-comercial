@@ -82,7 +82,7 @@ export const CADASTROS = {
     },
     consulta: [
       "codigo", "descricao", "estoque", "preco", "id_categoria", "id_fornecedor",
-      "estoqueminimo", "estoquemaximo", "pontopedido", "id_unidade", "id_classe",
+      "id_unidade", "id_classe",
       "peso", "altura", "largura", "comprimento",
     ],
     camposExtras: [{ nome: "estoque", rotulo: "Estoque", tipo: "number", filtro: "numero" }],
