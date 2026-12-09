@@ -60,3 +60,5 @@ Projeto fora do quadro do banco (`criar_tarefa_mae` → `projeto_nao_encontrado`
 | FILTROS-PRODUTO-TAREFA-LOCAL.2 | Operadores por tipo de campo e valor em combobox para FK (filtro.js, consulta.js) (commit 2664b1d) | PESADO | Claude Code (Sonnet) · xhigh | ✅ | — | — |
 | FILTROS-PRODUTO-TAREFA-LOCAL.3 | Tela passa o objeto de filtros para listarProduto (telaCadastro.js, produto.js só assinatura) (commit 6d1257a) | PESADO | Claude Code (Sonnet) · xhigh | ✅ | — | .2 |
 
+| DATABASE-POSTGRESQL-TAREFA-LOCAL | Ajustar SCRIPTS-AULA/database-POSTGRESQL.sql ao padrão PostgreSQL | PESADO | Claude Code (Sonnet) · xhigh | 🔄 | Claude Code (Opus 5.5 · líder) (local · main) (desde 09/12/2026 10:22) | — |
+| DATABASE-POSTGRESQL-TAREFA-LOCAL.1 | Converter o script (tipos, serial/identity, FKs, inserts, sintaxe) para PostgreSQL | PESADO | Claude Code (Sonnet) · xhigh | 🔄 | Claude Code (Sonnet · executor-pesado) · agente 1 (local · main) (desde 09/12/2026 10:22) 0% | — |
