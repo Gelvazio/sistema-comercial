@@ -6,7 +6,6 @@ const SIGLAS_ESTADOS = [
   "AC", "AL", "AP", "AM", "BA", "CE", "DF", "ES", "GO", "MA", "MT", "MS", "MG", "PA",
   "PB", "PR", "PE", "PI", "RJ", "RN", "RS", "RO", "RR", "SC", "SP", "SE", "TO",
 ];
-const PERFIS_USUARIO = ["admin", "vendedor"];
 const CAMPO_SITUACAO = {
   nome: "situacao", rotulo: "Situação", tipo: "select",
   opcoes: ["Ativo", "Inativo"], obrigatorio: true,
@@ -62,7 +61,10 @@ function opcoesPorCodigo(tabela, coluna = "descricao") {
  * - opcoesDe: "select" ligado a outra tabela: { sql, valor, texto } (o valor gravado é o
  *   código; a tela mostra o texto, inclusive na listagem)
  * - filtro: como o campo é filtrado na consulta: "texto", "numero" ou "fk" (chave estrangeira,
- *   escolhida num combobox). Por enquanto só o cadastro de produto usa.
+ *   escolhida num combobox). Só o cadastro de produto usa: o listarProduto aceita o filtro.
+ *   Cliente, usuário e transportadora têm chave estrangeira (id_estado, id_perfil) como
+ *   "select" com opcoesDe e SEM `filtro`, porque o listar deles não recebe filtro.
+ * - Os nomes das colunas são os do script SCRIPTS-AULA/database-POSTGRESQL.sql.
  *
  * Opcionais: consulta (nomes das colunas da grade, na ordem; sem ela a grade mostra todos os
  * campos) e camposExtras (colunas só de exibição, vindas do listar, fora do formulário).
@@ -138,7 +140,10 @@ export const CADASTROS = {
       { nome: "nome", rotulo: "Nome", tipo: "text", obrigatorio: true },
       { nome: "idade", rotulo: "Idade", tipo: "number", passo: "1" },
       { nome: "telefone", rotulo: "Telefone", tipo: "text" },
-      { nome: "estado", rotulo: "Estado", tipo: "select", opcoes: SIGLAS_ESTADOS },
+      {
+        nome: "id_estado", rotulo: "Estado", tipo: "select",
+        opcoesDe: opcoesPorCodigo("estado", "sigla"),
+      },
       { nome: "cidade", rotulo: "Cidade", tipo: "text" },
       { nome: "salario", rotulo: "Salário", tipo: "number", passo: "0.01" },
     ],
@@ -156,10 +161,7 @@ export const CADASTROS = {
       { nome: "codigo", rotulo: "Código", tipo: "number", automatico: true },
       { nome: "nome", rotulo: "Nome", tipo: "text", obrigatorio: true },
       { nome: "email", rotulo: "E-mail", tipo: "email", obrigatorio: true },
-      {
-        nome: "perfil", rotulo: "Perfil", tipo: "select",
-        opcoes: PERFIS_USUARIO, obrigatorio: true,
-      },
+      { nome: "id_perfil", rotulo: "Perfil", tipo: "select", opcoesDe: opcoesPorCodigo("perfil") },
     ],
   },
   categoria: {
@@ -463,7 +465,9 @@ export const CADASTROS = {
         nome: "id_usuario", rotulo: "Vendedor", tipo: "select",
         obrigatorio: true,
         opcoesDe: {
-          sql: "select codigo, nome from usuario where perfil = 'vendedor' order by nome",
+          sql: `select u.codigo, u.nome from usuario u
+            join perfil p on p.codigo = u.id_perfil
+            where p.descricao = 'VENDEDOR' order by u.nome`,
           valor: "codigo",
           texto: "nome",
         },
@@ -560,17 +564,19 @@ export const CADASTROS = {
   transportadora: {
     titulo: "Transportadora",
     modulo: "logistica",
-    chave: "id",
+    chave: "codigo",
     funcoes: funcoesDe("Transportadora"),
     campos: [
-      { nome: "id", rotulo: "Código", tipo: "number", automatico: true },
-      { nome: "razao_social", rotulo: "Razão social", tipo: "text", obrigatorio: true },
+      { nome: "codigo", rotulo: "Código", tipo: "number", automatico: true },
+      { nome: "nome", rotulo: "Nome", tipo: "text", obrigatorio: true },
       { nome: "cnpj", rotulo: "CNPJ", tipo: "text" },
       { nome: "telefone", rotulo: "Telefone", tipo: "text" },
       { nome: "email", rotulo: "E-mail", tipo: "email" },
       { nome: "cidade", rotulo: "Cidade", tipo: "text" },
-      { nome: "estado", rotulo: "Estado", tipo: "select", opcoes: SIGLAS_ESTADOS },
-      { ...CAMPO_SITUACAO },
+      {
+        nome: "id_estado", rotulo: "Estado", tipo: "select",
+        opcoesDe: opcoesPorCodigo("estado", "sigla"),
+      },
     ],
   },
   veiculo: {
@@ -595,7 +601,7 @@ export const CADASTROS = {
       },
       {
         nome: "id_transportadora", rotulo: "Transportadora (vazio = frota própria)",
-        tipo: "select", opcoesDe: opcoesDaTabela("transportadora", "razao_social"),
+        tipo: "select", opcoesDe: opcoesPorCodigo("transportadora", "nome"),
       },
       { ...CAMPO_SITUACAO },
     ],

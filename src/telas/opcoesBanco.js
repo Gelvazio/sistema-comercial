@@ -17,8 +17,9 @@ const CONSULTAS = {
     where situacao = 'Ativo' order by nome`,
   conferente: `select id as codigo, nome as texto from conferente
     where situacao = 'Ativo' order by nome`,
-  vendedor: `select codigo, nome as texto from usuario
-    where perfil = 'vendedor' order by nome`,
+  vendedor: `select u.codigo, u.nome as texto from usuario u
+    join perfil p on p.codigo = u.id_perfil
+    where p.descricao = 'VENDEDOR' order by u.nome`,
   solicitacao_compra: `select id as codigo,
     'Nº ' || id || ' — ' || to_char(data, 'DD/MM/YYYY') as texto
     from solicitacao_compra order by id desc`,
