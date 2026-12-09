@@ -3,7 +3,7 @@
 - projeto: sistema-comercial
 - codigo: ATIVIDADE-TAREFA-SQL-TAREFA-LOCAL
 - nivel: PESADO
-- status: ✅
+- status: 🔄
 
 ## ATIVIDADE-TAREFA-SQL-TAREFA-LOCAL.1 — Coluna tarefa (jsonb) e persistência
 - status: ✅
@@ -37,3 +37,12 @@
 - entrega: Fileiras de Atividades: Cadastros mostra só as telas do menu Cadastros; Faturamento mostra as telas do menu Faturamento.
 - verificacao: node --check OK; validador Haiku APROVADO; não testado no navegador.
 - commit: c8cc7ba
+
+## ATIVIDADE-TAREFA-SQL-TAREFA-LOCAL.5 — Atividades ganha abas Compras, Logística, RH, Financeiro, Relatórios e Config, cada uma com a fileira das telas do seu menu abrindo o modal de 4 SQL
+- status: 🔄
+- nivel: LEVE
+- frente: Claude Code (Sonnet · executor-leve) · agente 1
+- arquivos: src/telas/menuModulos.js
+- entrega: Atividades ganha abas Compras, Logística, RH, Financeiro, Relatórios e Config, cada uma com a fileira das telas do seu menu abrindo o modal de 4 SQL.
+- em uso por: Claude Code (Sonnet · executor-leve) · agente 1 (local · main) (desde 09/12/2026 07:34)
+- commit: —
