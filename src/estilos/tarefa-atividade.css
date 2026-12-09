@@ -1,0 +1,113 @@
+/* Modal "Tarefa" (src/telas/modalTarefaAtividade.js): 4 SQLs editáveis e visualização formatada */
+
+.modal--tarefa {
+  width: min(1200px, 96vw);
+}
+
+.tarefa-sql-lista {
+  display: grid;
+  gap: var(--espaco);
+}
+
+/* Cada SQL: rótulo em cima; textarea à esquerda e visualização formatada à direita
+   (empilha em tela estreita) */
+.tarefa-sql {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 8px;
+  align-items: stretch;
+}
+
+.tarefa-sql__rotulo {
+  grid-column: 1 / -1;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--cor-primaria);
+}
+
+.tarefa-sql__entrada {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 140px;
+  padding: 8px 10px;
+  font-family: var(--fonte-codigo, Consolas, "Courier New", monospace);
+  font-size: 0.85rem;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--cor-texto);
+  background: var(--cor-fundo);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  resize: vertical;
+  tab-size: 2;
+}
+
+.tarefa-sql__entrada:focus {
+  outline: 2px solid var(--cor-primaria);
+  outline-offset: -1px;
+}
+
+/* Visualização formatada: mesma fonte e altura mínima do textarea, só leitura */
+.sql-formatado {
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 140px;
+  max-height: 320px;
+  margin: 0;
+  padding: 8px 10px;
+  overflow: auto;
+  font-family: var(--fonte-codigo, Consolas, "Courier New", monospace);
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: var(--cor-texto);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: var(--cor-superficie);
+  border: 1px dashed var(--cor-borda);
+  border-radius: var(--raio);
+}
+
+.sql-formatado code {
+  font: inherit;
+}
+
+/* Realce de sintaxe: cores vindas das variáveis do tema ativo */
+.sql-palavra-chave {
+  font-weight: 700;
+  color: var(--cor-primaria);
+}
+
+.sql-texto {
+  color: var(--cor-sucesso);
+}
+
+.sql-numero {
+  color: var(--cor-secundaria);
+}
+
+.sql-parametro {
+  font-style: italic;
+  color: var(--cor-erro);
+}
+
+.sql-comentario {
+  font-style: italic;
+  opacity: 0.6;
+}
+
+.tarefa-sql__erro {
+  margin-top: var(--espaco);
+}
+
+.tarefa-sql__botoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: var(--espaco);
+}
+
+@media (max-width: 800px) {
+  .tarefa-sql {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

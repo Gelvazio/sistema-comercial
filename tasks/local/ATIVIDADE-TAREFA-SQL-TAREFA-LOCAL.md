@@ -14,10 +14,11 @@
 - verificacao: node --check OK; validador Haiku APROVADO; não testado no navegador.
 
 ## ATIVIDADE-TAREFA-SQL-TAREFA-LOCAL.2 — Modal com 4 SQL editáveis e realce CSS
-- status: 🔄
+- status: ✅
 - frente: Claude Code (Sonnet · executor-pesado) · agente 2
 - arquivos: src/telas/modalTarefaAtividade.js, src/estilos/tarefa-atividade.css
 - entrega: modal com 4 campos SQL editáveis e realce de sintaxe por CSS.
+- verificacao: node --check OK; validador Haiku APROVADO; não testado no navegador.
 
 ## ATIVIDADE-TAREFA-SQL-TAREFA-LOCAL.3 — Submenu de telas e ligação ao modal
 - status: 🔄
