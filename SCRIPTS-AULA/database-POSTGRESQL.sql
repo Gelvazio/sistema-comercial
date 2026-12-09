@@ -11,6 +11,7 @@ DROP TABLE IF EXISTS grupousuario CASCADE;
 DROP TABLE IF EXISTS permissaogrupo CASCADE;
 DROP TABLE IF EXISTS usuario CASCADE;
 DROP TABLE IF EXISTS cliente CASCADE;
+DROP TABLE IF EXISTS transportadora CASCADE;
 DROP TABLE IF EXISTS produto CASCADE;
 DROP TABLE IF EXISTS grupo CASCADE;
 DROP TABLE IF EXISTS tela CASCADE;
@@ -126,6 +127,18 @@ CREATE TABLE cliente(
 	CONSTRAINT fk_cliente_estado FOREIGN KEY (id_estado) REFERENCES estado(codigo)
 );
 
+-- TRANSPORTADORA: empresa que faz o frete. Fica depois de estado porque tem FK para ele.
+CREATE TABLE transportadora(
+	codigo SERIAL PRIMARY KEY, -- ADICIONA PROXIMO CODIGO SOZINHO (gerado pelo banco)
+	nome varchar(200) NOT NULL,
+	cnpj varchar(18) NULL,
+	telefone varchar(20) NULL,
+	email varchar(150) NULL,
+	cidade varchar(100) NULL,
+	id_estado integer NULL,       -- combobox - pega o codigo do estado
+	CONSTRAINT fk_transportadora_estado FOREIGN KEY (id_estado) REFERENCES estado(codigo)
+);
+
 CREATE TABLE usuario(
 	codigo SERIAL PRIMARY KEY, -- ADICIONA PROXIMO CODIGO SOZINHO (gerado pelo banco)
 	nome varchar(200) NOT NULL,
@@ -209,6 +222,12 @@ INSERT INTO estoque (id_produto, tipo, quantidade, custo, id_fornecedor, numero_
 INSERT INTO cliente (nome, idade, telefone, id_estado, cidade, salario)
 VALUES ('JOÃO DA SILVA', 30, '(48) 99999-0000',
         (SELECT codigo FROM estado WHERE sigla = 'SC'), 'FLORIANÓPOLIS', 3500.00);
+
+INSERT INTO transportadora (nome, cnpj, telefone, email, cidade, id_estado) VALUES
+('TRANSPORTADORA PADRÃO', '00.000.000/0001-00', '(48) 3333-0000', 'contato@transportadora.com',
+ 'FLORIANÓPOLIS', (SELECT codigo FROM estado WHERE sigla = 'SC')),
+('TRANSPORTADORA SUL', '11.111.111/0001-11', NULL, NULL,
+ 'PORTO ALEGRE', (SELECT codigo FROM estado WHERE sigla = 'RS'));
 
 INSERT INTO usuario (nome, email, id_perfil) VALUES
 ('ADMIN', 'admin@email.com', (SELECT codigo FROM perfil WHERE descricao = 'ADMINISTRADOR')),

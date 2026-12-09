@@ -13,7 +13,7 @@ import { textoSql, numeroSql } from "../../base.js";
  *   tipo               varchar(20) — obrigatório: Moto, Utilitário, VUC, Toco, Truck ou Carreta
  *   capacidade_kg      decimal(10,2) — obrigatória; maior que zero
  *   capacidade_m3      decimal(10,2) — obrigatória; maior que zero
- *   id_transportadora  bigint — chave estrangeira de transportadora(id); vazio = frota própria
+ *   id_transportadora  bigint — chave estrangeira de transportadora(codigo); vazio = frota própria
  *   situacao           varchar(10) — 'Ativo' ou 'Inativo'
  *
  * Valores sempre pelos auxiliares de base.js (textoSql para texto, numeroSql para número):
