@@ -6,6 +6,7 @@
 -- ---------------------------------------------------------------------
 -- 1. DROPs (filhas primeiro, depois as pais)
 -- ---------------------------------------------------------------------
+DROP TABLE IF EXISTS estoque CASCADE;
 DROP TABLE IF EXISTS grupousuario CASCADE;
 DROP TABLE IF EXISTS permissaogrupo CASCADE;
 DROP TABLE IF EXISTS usuario CASCADE;
@@ -96,6 +97,24 @@ CREATE TABLE produto(
 	CONSTRAINT fk_produto_classe     FOREIGN KEY (id_classe)     REFERENCES classe(codigo)
 );
 
+-- ESTOQUE: um registro por movimento (pedido de entrada ou de saída) de um produto.
+--   tipo 'E' = pedido de ENTRADA: a quantidade SOMA no estoque do produto (compra do fornecedor)
+--   tipo 'S' = pedido de SAÍDA:   a quantidade SUBTRAI do estoque do produto (venda)
+-- O estoque atual do produto é a soma das entradas menos a soma das saídas:
+--   sum(case when tipo = 'E' then quantidade else -quantidade end)
+CREATE TABLE estoque(
+	codigo SERIAL PRIMARY KEY,
+	id_produto integer NOT NULL,              -- produto movimentado
+	tipo char(1) NOT NULL CHECK (tipo IN ('E', 'S')),  -- E = entrada (soma), S = saída (subtrai)
+	quantidade numeric(10,2) NOT NULL CHECK (quantidade > 0),  -- sempre positiva; o tipo diz o sinal
+	custo numeric(10,2) NULL,                 -- preço de compra (só na entrada)
+	id_fornecedor integer NULL,               -- fornecedor da compra (só na entrada)
+	numero_pedido integer NULL,               -- número do pedido de entrada ou de saída
+	data timestamp NOT NULL DEFAULT now(),
+	CONSTRAINT fk_estoque_produto    FOREIGN KEY (id_produto)    REFERENCES produto(codigo),
+	CONSTRAINT fk_estoque_fornecedor FOREIGN KEY (id_fornecedor) REFERENCES fornecedor(codigo)
+);
+
 CREATE TABLE cliente(
 	codigo SERIAL PRIMARY KEY, -- ADICIONA PROXIMO CODIGO SOZINHO (gerado pelo banco)
 	nome varchar(200) NOT NULL,
@@ -180,6 +199,12 @@ INSERT INTO fornecedor (nome, cnpj) VALUES ('FORNECEDOR PADRÃO', '00.000.000/00
 INSERT INTO produto (descricao, preco, id_categoria, id_fornecedor, id_unidade, id_classe,
                      altura, largura, comprimento)
 VALUES ('REFRIGERANTE 2L', 9.90, 1, 1, 1, 1, 32.00, 10.00, 10.00);
+
+-- Movimentos de estoque do REFRIGERANTE 2L (produto 1): entra 50 e 20, sai 15 => estoque 55
+INSERT INTO estoque (id_produto, tipo, quantidade, custo, id_fornecedor, numero_pedido) VALUES
+(1, 'E', 50, 5.50, 1, 1001),   -- pedido de entrada 1001: compra de 50 unidades
+(1, 'E', 20, 5.80, 1, 1002),   -- pedido de entrada 1002: compra de 20 unidades
+(1, 'S', 15, NULL, NULL, 2001); -- pedido de saída 2001: venda de 15 unidades
 
 INSERT INTO cliente (nome, idade, telefone, id_estado, cidade, salario)
 VALUES ('JOÃO DA SILVA', 30, '(48) 99999-0000',
