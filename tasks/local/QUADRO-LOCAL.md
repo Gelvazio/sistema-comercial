@@ -48,5 +48,8 @@ Projeto fora do quadro do banco (`criar_tarefa_mae` → `projeto_nao_encontrado`
 | ATIVIDADE-TAREFA-SQL-TAREFA-LOCAL.2 | Modal com 4 SQL editáveis e realce CSS | PESADO | Claude Code (Sonnet) · xhigh | ✅ | — | — |
 | ATIVIDADE-TAREFA-SQL-TAREFA-LOCAL.3 | Submenu de telas e ligação ao modal | PESADO | Claude Code (Sonnet) · xhigh | ✅ | — | — |
 | ATIVIDADE-TAREFA-SQL-TAREFA-LOCAL.4 | Fileiras de Atividades: Cadastros mostra só as telas do menu Cadastros; Faturamento mostra as telas do menu Faturamento | LEVE | Claude Code (Sonnet · executor-leve) · low | ✅ | — | — |
-| ATIVIDADE-TAREFA-SQL-TAREFA-LOCAL.5 | Atividades ganha abas Compras, Logística, RH, Financeiro, Relatórios e Config, cada uma com a fileira das telas do seu menu abrindo o modal de 4 SQL | LEVE | Claude Code (Sonnet · executor-leve) · low | 🔄 | Claude Code (Sonnet · executor-leve) · agente 1 (local · main) (desde 09/12/2026 07:34) | — |
+| ATIVIDADE-TAREFA-SQL-TAREFA-LOCAL.5 | Atividades ganha abas Compras, Logística, RH, Financeiro, Relatórios e Config, cada uma com a fileira das telas do seu menu abrindo o modal de 4 SQL | LEVE | Claude Code (Sonnet · executor-leve) · low | 🔄 | Claude Code (Sonnet · executor-leve) · agente 1 (local · main) (desde 09/12/2026, retomada pelo líder Opus) | — |
+| ATIVIDADE-TAREFA-SQL-TAREFA-LOCAL.6 | Renumerar db/06-atividade-tarefa.sql para o próximo número livre em db/ e ajustar referências | LEVE | Claude Code (Sonnet · executor-leve) · low | 🔄 | Claude Code (Sonnet · executor-leve) · agente 2 (local · main) | — |
+| ATIVIDADE-TAREFA-SQL-TAREFA-LOCAL.7 | Aplicar a coluna tarefa (jsonb) da atividade no Supabase | PESADO | Claude Code (Opus 5.5) · xhigh | 👀 | — | — |
+| ATIVIDADE-TAREFA-SQL-TAREFA-LOCAL.8 | Conferir por leitura o fluxo lerTarefas/salvarTarefa (atividade de destino) | LEVE | Claude Code (Haiku 5.5) · low | 🔄 | Claude Code (Haiku 5.5) · agente 3 (local · main) | — |
 

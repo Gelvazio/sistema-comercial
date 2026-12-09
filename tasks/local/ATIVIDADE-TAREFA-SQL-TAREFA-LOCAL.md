@@ -44,5 +44,32 @@
 - frente: Claude Code (Sonnet · executor-leve) · agente 1
 - arquivos: src/telas/menuModulos.js
 - entrega: Atividades ganha abas Compras, Logística, RH, Financeiro, Relatórios e Config, cada uma com a fileira das telas do seu menu abrindo o modal de 4 SQL.
-- em uso por: Claude Code (Sonnet · executor-leve) · agente 1 (local · main) (desde 09/12/2026 07:34)
+- em uso por: Claude Code (Sonnet · executor-leve) · agente 1 (local · main) (desde 09/12/2026, retomada pelo líder Opus)
+- commit: —
+
+## ATIVIDADE-TAREFA-SQL-TAREFA-LOCAL.6 — Renumerar db/06-atividade-tarefa.sql para o próximo número livre em db/ e ajustar referências
+- status: 🔄
+- nivel: LEVE
+- frente: Claude Code (Sonnet · executor-leve) · agente 2
+- arquivos: db/06-atividade-tarefa.sql
+- entrega: Renumerar db/06-atividade-tarefa.sql para o próximo número livre em db/ e ajustar referências.
+- em uso por: Claude Code (Sonnet · executor-leve) · agente 2 (local · main)
+- commit: —
+
+## ATIVIDADE-TAREFA-SQL-TAREFA-LOCAL.7 — Aplicar a coluna tarefa (jsonb) da atividade no Supabase
+- status: 👀
+- nivel: PESADO
+- frente: —
+- arquivos: —
+- entrega: Aplicar a coluna tarefa (jsonb) da atividade no Supabase.
+- em uso por: —
+- commit: —
+
+## ATIVIDADE-TAREFA-SQL-TAREFA-LOCAL.8 — Conferir por leitura o fluxo lerTarefas/salvarTarefa (atividade de destino)
+- status: 🔄
+- nivel: LEVE
+- frente: Claude Code (Haiku 5.5) · agente 3
+- arquivos: —
+- entrega: Conferir por leitura o fluxo lerTarefas/salvarTarefa (atividade de destino).
+- em uso por: Claude Code (Haiku 5.5) · agente 3 (local · main)
 - commit: —
