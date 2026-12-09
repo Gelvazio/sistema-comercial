@@ -2,10 +2,6 @@
 // Para criar um cadastro novo, basta acrescentar uma entrada aqui e o arquivo em
 // src/aluno/<modulo> (e em src/professor/<modulo>); o nome do arquivo é a chave da entrada.
 
-const SIGLAS_ESTADOS = [
-  "AC", "AL", "AP", "AM", "BA", "CE", "DF", "ES", "GO", "MA", "MT", "MS", "MG", "PA",
-  "PB", "PR", "PE", "PI", "RJ", "RN", "RS", "RO", "RR", "SC", "SP", "SE", "TO",
-];
 const CAMPO_SITUACAO = {
   nome: "situacao", rotulo: "Situação", tipo: "select",
   opcoes: ["Ativo", "Inativo"], obrigatorio: true,
@@ -610,21 +606,19 @@ export const CADASTROS = {
   empresa: {
     titulo: "Empresa",
     modulo: "config",
-    chave: "id",
+    chave: "codigo",
     funcoes: funcoesDe("Empresa"),
     campos: [
-      { nome: "id", rotulo: "Código", tipo: "number", automatico: true },
+      { nome: "codigo", rotulo: "Código", tipo: "number", automatico: true },
       { nome: "razao_social", rotulo: "Razão social", tipo: "text", obrigatorio: true },
       { nome: "nome_fantasia", rotulo: "Nome fantasia", tipo: "text" },
-      { nome: "cnpj", rotulo: "CNPJ (só os 14 números)", tipo: "text", obrigatorio: true },
-      { nome: "inscricao_estadual", rotulo: "Inscrição estadual", tipo: "text" },
+      { nome: "cnpj", rotulo: "CNPJ", tipo: "text" },
       { nome: "telefone", rotulo: "Telefone", tipo: "text" },
       { nome: "email", rotulo: "E-mail", tipo: "email" },
-      { nome: "endereco", rotulo: "Endereço", tipo: "text" },
-      { nome: "cidade", rotulo: "Cidade", tipo: "text", obrigatorio: true },
+      { nome: "cidade", rotulo: "Cidade", tipo: "text" },
       {
-        nome: "estado", rotulo: "Estado", tipo: "select",
-        opcoes: SIGLAS_ESTADOS, obrigatorio: true,
+        nome: "id_estado", rotulo: "Estado", tipo: "select",
+        opcoesDe: opcoesPorCodigo("estado", "sigla"),
       },
     ],
   },
