@@ -56,7 +56,7 @@ Projeto fora do quadro do banco (`criar_tarefa_mae` → `projeto_nao_encontrado`
 | SCRIPT-DATABASE-AULA-TAREFA-LOCAL | Script SQLite único do sistema em SCRIPTS-AULA/database.sql | LEVE | Claude Code (Haiku 5.5) · low | ✅ | — | — |
 | SCRIPT-DATABASE-AULA-TAREFA-LOCAL.1 | Script SQLite único (produto, cliente, usuário, estado, perfil, grupo, tela, permissões) em SCRIPTS-AULA/database.sql | LEVE | Claude Code (Haiku 5.5) · low | ✅ | — | — |
 | FILTROS-PRODUTO-TAREFA-LOCAL | Filtro por campo na tela Cadastros > Produto (texto, número e combos FK) | PESADO | Claude Code (Sonnet) · xhigh | 🔄 | Claude Code (Opus 5.5 · líder) (local · main) (desde 09/12/2026 09:52) | — |
-| FILTROS-PRODUTO-TAREFA-LOCAL.1 | Config de Produto alinhada ao database.sql + combos FK (configCadastros.js) | PESADO | Claude Code (Sonnet) · xhigh | 🔄 | Claude Code (Sonnet · executor-pesado) · agente 1 (local · main) (desde 09/12/2026 09:52) 0% | — |
-| FILTROS-PRODUTO-TAREFA-LOCAL.2 | Operadores por tipo de campo e valor em combobox para FK (filtro.js, consulta.js) | PESADO | Claude Code (Sonnet) · xhigh | 🔄 | Claude Code (Sonnet · executor-pesado) · agente 2 (local · main) (desde 09/12/2026 09:52) 0% | — |
-| FILTROS-PRODUTO-TAREFA-LOCAL.3 | Tela passa o objeto de filtros para listarProduto (telaCadastro.js, produto.js só assinatura) | PESADO | Claude Code (Sonnet) · xhigh | ⬜ | — | .2 |
+| FILTROS-PRODUTO-TAREFA-LOCAL.1 | Config de Produto alinhada ao database.sql + combos FK (configCadastros.js) | PESADO | Claude Code (Sonnet) · xhigh | 🔄 | Claude Code (Sonnet · executor-pesado) · agente 1 (local · main) (desde 09/12/2026 09:52) 100% | — |
+| FILTROS-PRODUTO-TAREFA-LOCAL.2 | Operadores por tipo de campo e valor em combobox para FK (filtro.js, consulta.js) | PESADO | Claude Code (Sonnet) · xhigh | 🔄 | Claude Code (Sonnet · executor-pesado) · agente 2 (local · main) (desde 09/12/2026 09:52) 100% | — |
+| FILTROS-PRODUTO-TAREFA-LOCAL.3 | Tela passa o objeto de filtros para listarProduto (telaCadastro.js, produto.js só assinatura) | PESADO | Claude Code (Sonnet) · xhigh | 🔄 | Claude Code (Sonnet · executor-pesado) · agente 3 (local · main) (desde 09/12/2026 09:57) 0% | .2 |
 
