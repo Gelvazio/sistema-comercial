@@ -173,6 +173,46 @@ h3 {
   margin: 0;
 }
 
+/* Campo de senha com botão de mostrar/ocultar dentro do input */
+.campo-senha {
+  position: relative;
+}
+
+.campo .campo-senha input {
+  padding-right: 40px;
+}
+
+.botao-olho {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  color: var(--cor-primaria);
+  background: none;
+  border: 0;
+  border-radius: var(--raio);
+  cursor: pointer;
+}
+
+.botao-olho:hover {
+  opacity: 0.8;
+}
+
+.botao-olho:focus-visible {
+  outline: 2px solid var(--cor-primaria);
+  outline-offset: 1px;
+}
+
+.botao-olho [hidden] {
+  display: none;
+}
+
 .formulario--cadastro {
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   padding: var(--espaco);

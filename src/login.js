@@ -43,12 +43,29 @@ async function entrar(evento) {
 }
 
 /**
+ * Alterna a senha entre oculta e visível e atualiza botão e ícone.
+ * @param {HTMLButtonElement} botao Botão do olho.
+ * @returns {void}
+ */
+function alternarSenha(botao) {
+  const campo = document.getElementById("senha");
+  const visivel = campo.type === "password";
+  campo.type = visivel ? "text" : "password";
+  botao.setAttribute("aria-pressed", String(visivel));
+  botao.setAttribute("aria-label", visivel ? "Ocultar senha" : "Mostrar senha");
+  botao.querySelector(".olho-aberto").hidden = visivel;
+  botao.querySelector(".olho-riscado").hidden = !visivel;
+}
+
+/**
  * Inicia a página: tema, formulário e redirecionamento se já estiver logado.
  * @returns {Promise<void>}
  */
 async function iniciar() {
   iniciarSeletorTema(document.getElementById("seletor-tema"));
   document.getElementById("form-login").addEventListener("submit", entrar);
+  const botaoOlho = document.getElementById("botao-olho");
+  botaoOlho.addEventListener("click", () => alternarSenha(botaoOlho));
   if (await usuarioLogado()) window.location.href = PAGINA_PAINEL;
 }
 
