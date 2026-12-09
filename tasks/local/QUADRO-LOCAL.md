@@ -43,9 +43,9 @@ Projeto fora do quadro do banco (`criar_tarefa_mae` → `projeto_nao_encontrado`
 | ATIVIDADE-PRODUTO-FEITA-TAREFA-LOCAL.1 | Página atividadeprodutofeita.html com o script de produto no padrão SENAI e PDF | MEDIO | Claude Code (Sonnet) · medium | ✅ | — | — |
 | UM-ACORDEAO-POR-ATIVIDADE-TAREFA-LOCAL.1 | Um accordion Avaliação Atividades por página, com todas as tabelas de critérios | LEVE | Claude Code (Haiku 5.5) · low | ✅ | — | — |
 | CONSULTA-PRODUTO-COLUNAS-TAREFA-LOCAL.1 | Consulta de produto só com código, descrição, estoque e preço | LEVE | Claude Code (Haiku 5.5) · low | ✅ | Claude Code (Haiku 5.5) | — |
-| ATIVIDADE-TAREFA-SQL-TAREFA-LOCAL | Atividades: submenu de telas de cadastro com modal de 4 SQL salvo na coluna tarefa | PESADO | Claude Code (Sonnet) · xhigh | 🔄 | — | — |
+| ATIVIDADE-TAREFA-SQL-TAREFA-LOCAL | Atividades: submenu de telas de cadastro com modal de 4 SQL salvo na coluna tarefa | PESADO | Claude Code (Sonnet) · xhigh | ✅ | — | — |
 | ATIVIDADE-TAREFA-SQL-TAREFA-LOCAL.1 | Coluna tarefa (jsonb) e persistência | PESADO | Claude Code (Sonnet) · xhigh | ✅ | — | — |
 | ATIVIDADE-TAREFA-SQL-TAREFA-LOCAL.2 | Modal com 4 SQL editáveis e realce CSS | PESADO | Claude Code (Sonnet) · xhigh | ✅ | — | — |
 | ATIVIDADE-TAREFA-SQL-TAREFA-LOCAL.3 | Submenu de telas e ligação ao modal | PESADO | Claude Code (Sonnet) · xhigh | ✅ | — | — |
-| ATIVIDADE-TAREFA-SQL-TAREFA-LOCAL.4 | Fileira de Atividades > Cadastros mostra só as telas do menu Cadastros (Produto, Cliente, Usuários, Categoria, Fornecedor), não as 27 | LEVE | Claude Code (Sonnet · executor-leve) · low | 🔄 | Claude Code (Sonnet · executor-leve) · agente 1 (local · main) (desde 2026-12-09 07:31) | — |
+| ATIVIDADE-TAREFA-SQL-TAREFA-LOCAL.4 | Fileiras de Atividades: Cadastros mostra só as telas do menu Cadastros; Faturamento mostra as telas do menu Faturamento | LEVE | Claude Code (Sonnet · executor-leve) · low | ✅ | — | — |
 

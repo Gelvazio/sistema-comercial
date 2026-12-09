@@ -2,14 +2,7 @@
 // aberta por telaCadastro (cadastros, rh e config); `pagina` abre uma página do site dentro do
 // painel (as atividades); as telas sem nenhum dos dois ainda estão em construção.
 // `subtelas` (opcional) é uma segunda fileira de botões que o painel mostra abaixo do submenu
-// enquanto a tela está aberta; hoje só Atividades > Cadastros usa.
-import { CADASTROS } from "./configCadastros.js";
-
-/** Telas de cadastro (nome e chave em CADASTROS), na ordem de CADASTROS. */
-const SUBTELAS_CADASTROS = Object.entries(CADASTROS).map(([cadastro, configuracao]) => ({
-  titulo: configuracao.titulo,
-  cadastro,
-}));
+// enquanto a tela está aberta; hoje Atividades > Cadastros e Faturamento usam.
 
 /** Módulo aberto ao entrar no painel. */
 export const MODULO_INICIAL = "cadastros";
@@ -87,7 +80,12 @@ export const MENU_MODULOS = {
     { titulo: "Parâmetros", cadastro: "parametros" },
   ],
   atividades: [
-    { titulo: "Cadastros", pagina: "/atividades.html", subtelas: SUBTELAS_CADASTROS },
+    { titulo: "Cadastros", pagina: "/atividades.html" },
     { titulo: "Faturamento", pagina: "/atividades-vendas.html" },
   ],
 };
+
+// As subtelas de Atividades espelham as telas dos módulos de mesmo nome (mesma ordem).
+const [atividadesCadastros, atividadesFaturamento] = MENU_MODULOS.atividades;
+atividadesCadastros.subtelas = MENU_MODULOS.cadastros.map((tela) => ({ ...tela }));
+atividadesFaturamento.subtelas = MENU_MODULOS.faturamento.map((tela) => ({ ...tela }));
