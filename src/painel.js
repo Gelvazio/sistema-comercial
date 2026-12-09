@@ -7,6 +7,8 @@ import { isProfessor } from "./base.js";
 import { exigirLogin, sair } from "./sessao.js";
 import { telaCadastro } from "./telas/telaCadastro.js";
 import { MENU_MODULOS, MODULO_INICIAL } from "./telas/menuModulos.js";
+import { abrirModalTarefa } from "./telas/modalTarefaAtividade.js";
+import { lerTarefas, salvarTarefa } from "./tarefaAtividade.js";
 
 const CLASSE_ATIVO = "menu__item--ativo";
 const CLASSE_MODULO_ATIVO = "menu-principal__item--ativo";
@@ -14,6 +16,10 @@ const CLASSE_MODULO_ATIVO = "menu-principal__item--ativo";
 const SELETOR_ITENS_MODULO = "#menu-principal [data-modulo]";
 // Guarda no navegador o módulo e a tela abertos: { modulo, tela } (tela = título da tela).
 const CHAVE_MENU_SALVO = "sistemaComercial.menu";
+// Atividade usada nas tarefas das telas de cadastro: a primeira da página aberta no quadro; se
+// o quadro ainda não carregou, o ID da primeira atividade de atividades.html.
+const SELETOR_ATIVIDADE = "details.acordeao[data-id-atividade]";
+const ID_ATIVIDADE_PADRAO = "SC-0212-AC";
 
 /**
  * Grava no localStorage o módulo e a tela abertos; ignora erro (armazenamento indisponível).
@@ -86,6 +92,55 @@ function moverIndicadorSubmenu() {
   posicionarIndicador(indicadorSubmenu, ativo, "menu__indicador--visivel");
 }
 
+// Segunda fileira de botões (as `subtelas` da tela aberta). Só fica no DOM, logo abaixo do
+// submenu, enquanto a tela aberta tiver subtelas; nos outros módulos e telas não aparece.
+const submenuSubtelas = document.createElement("nav");
+submenuSubtelas.id = "menu-subtelas";
+submenuSubtelas.className = "menu";
+submenuSubtelas.setAttribute("aria-label", "Telas de cadastro da atividade");
+
+/**
+ * Descobre a atividade das tarefas: a primeira atividade da página aberta no quadro.
+ * @returns {string} idatividade (ex.: "SC-0212-AC").
+ */
+function idAtividadeAberta() {
+  const quadro = document.getElementById("quadro-pagina");
+  const primeira = quadro.contentDocument?.querySelector(SELETOR_ATIVIDADE);
+  return primeira?.dataset.idAtividade ?? ID_ATIVIDADE_PADRAO;
+}
+
+/**
+ * Abre o modal da tarefa de uma tela de cadastro; ao confirmar, grava a tarefa na atividade.
+ * @param {string} nomeTela Nome da tela de cadastro (ex.: "Produto").
+ * @returns {Promise<void>}
+ */
+async function abrirTarefaDaTela(nomeTela) {
+  const idatividade = idAtividadeAberta();
+  const tarefaAtual = (await lerTarefas(idatividade))?.[nomeTela] || {};
+  const aoConfirmar = (valores) => salvarTarefa(idatividade, nomeTela, valores);
+  abrirModalTarefa(nomeTela, tarefaAtual, aoConfirmar);
+}
+
+/**
+ * Mostra a segunda fileira com as subtelas da tela aberta, ou a tira quando ela não tem.
+ * @param {{titulo: string, subtelas?: Array<{titulo: string}>}} tela Tela do módulo.
+ * @returns {void}
+ */
+function mostrarSubtelas(tela) {
+  const subtelas = tela.subtelas ?? [];
+  if (!subtelas.length) {
+    submenuSubtelas.remove();
+    return;
+  }
+  if (submenuSubtelas.isConnected && submenuSubtelas.dataset.tela === tela.titulo) return;
+  submenuSubtelas.dataset.tela = tela.titulo;
+  const botoes = subtelas.map((subtela) => {
+    return criarBotaoMenu(subtela.titulo, () => abrirTarefaDaTela(subtela.titulo));
+  });
+  submenuSubtelas.replaceChildren(...botoes);
+  document.getElementById("menu-cadastros").after(submenuSubtelas);
+}
+
 /**
  * Mostra só a área da tela: cadastro, página (atividades) ou tela em construção.
  * @param {"cadastro"|"pagina"|"modulo"} area Área a mostrar.
@@ -142,6 +197,7 @@ function sincronizarSubmenuComPagina() {
   document.querySelectorAll("#menu-cadastros .menu__item").forEach((botao) => {
     botao.classList.toggle(CLASSE_ATIVO, botao.textContent === telas[indice].titulo);
   });
+  mostrarSubtelas(telas[indice]);
   moverIndicadorSubmenu();
 }
 
@@ -158,6 +214,7 @@ async function abrirTela(botaoTela, tela, modulo) {
     botao.classList.toggle(CLASSE_ATIVO, botao === botaoTela);
   });
   moverIndicadorSubmenu();
+  mostrarSubtelas(tela);
   if (tela.pagina) return abrirPagina(tela);
   if (!tela.cadastro) {
     mostrarArea("modulo");
@@ -169,17 +226,28 @@ async function abrirTela(botaoTela, tela, modulo) {
 }
 
 /**
+ * Cria um botão no padrão dos menus (classe menu__item).
+ * @param {string} titulo Texto do botão.
+ * @param {() => void} aoClicar Ação ao clicar.
+ * @returns {HTMLButtonElement} Botão pronto.
+ */
+function criarBotaoMenu(titulo, aoClicar) {
+  const botao = document.createElement("button");
+  botao.type = "button";
+  botao.className = "menu__item";
+  botao.textContent = titulo;
+  botao.addEventListener("click", aoClicar);
+  return botao;
+}
+
+/**
  * Cria o botão de uma tela no submenu.
  * @param {{titulo: string, cadastro?: string}} tela Tela do módulo.
  * @param {string} modulo Chave do módulo da tela.
  * @returns {HTMLButtonElement} Botão pronto.
  */
 function criarBotaoTela(tela, modulo) {
-  const botao = document.createElement("button");
-  botao.type = "button";
-  botao.className = "menu__item";
-  botao.textContent = tela.titulo;
-  botao.addEventListener("click", () => abrirTela(botao, tela, modulo));
+  const botao = criarBotaoMenu(tela.titulo, () => abrirTela(botao, tela, modulo));
   return botao;
 }
 
@@ -203,7 +271,10 @@ async function abrirModulo(modulo, tituloTela) {
   const telas = Object.hasOwn(MENU_MODULOS, modulo) ? MENU_MODULOS[modulo] : [];
   const botoes = telas.map((tela) => criarBotaoTela(tela, modulo));
   document.getElementById("menu-cadastros").replaceChildren(indicadorSubmenu, ...botoes);
-  if (!botoes.length) return;
+  if (!botoes.length) {
+    mostrarSubtelas({});
+    return;
+  }
   const indice = Math.max(0, telas.findIndex((tela) => tela.titulo === tituloTela));
   await abrirTela(botoes[indice], telas[indice], modulo);
 }
@@ -241,6 +312,7 @@ async function iniciar() {
   const observarAltura = new ResizeObserver(ajustarAlturaQuadro);
   observarAltura.observe(document.querySelector(".cabecalho"));
   observarAltura.observe(document.getElementById("menu-cadastros"));
+  observarAltura.observe(submenuSubtelas);
   window.addEventListener("resize", ajustarAlturaQuadro);
   const salvo = lerMenuSalvo();
   await abrirModulo(salvo?.modulo ?? MODULO_INICIAL, salvo?.tela);

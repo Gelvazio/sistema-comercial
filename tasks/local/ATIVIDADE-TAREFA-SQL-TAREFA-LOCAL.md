@@ -3,7 +3,7 @@
 - projeto: sistema-comercial
 - codigo: ATIVIDADE-TAREFA-SQL-TAREFA-LOCAL
 - nivel: PESADO
-- status: 🔄
+- status: ✅
 
 ## ATIVIDADE-TAREFA-SQL-TAREFA-LOCAL.1 — Coluna tarefa (jsonb) e persistência
 - status: ✅
@@ -21,7 +21,8 @@
 - verificacao: node --check OK; validador Haiku APROVADO; não testado no navegador.
 
 ## ATIVIDADE-TAREFA-SQL-TAREFA-LOCAL.3 — Submenu de telas e ligação ao modal
-- status: 🔄
+- status: ✅
 - frente: Claude Code (Sonnet · executor-pesado) · agente 3
 - arquivos: src/telas/menuModulos.js, src/painel.js
 - entrega: submenu com as telas de cadastro e ligação de cada tela ao modal.
+- verificacao: node --check OK; validador Haiku APROVADO; não testado no navegador.
