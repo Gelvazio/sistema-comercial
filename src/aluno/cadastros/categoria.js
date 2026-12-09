@@ -7,7 +7,8 @@ import { textoSql, numeroSql } from "../../base.js";
  * ela envia o texto devolvido ao Supabase pela função executa_sql_autenticado.
  * Escreva o SQL de cada função no lugar do TODO e troque o `return "";` pelo seu comando.
  *
- * A tabela categoria é a da Atividade 4 (codigo, descricao). A descricao não repete (UNIQUE).
+ * A tabela categoria é a do database-POSTGRESQL.sql: codigo (SERIAL, chave) e descricao
+ * (varchar(100), obrigatória).
  *
  * Valores sempre pelos auxiliares de base.js (textoSql para texto, numeroSql para número):
  * eles escapam as aspas e evitam SQL injection. Nunca concatene o valor direto no SQL.
@@ -21,7 +22,7 @@ import { textoSql, numeroSql } from "../../base.js";
 export function inserirCategoria(dados) {
   // TODO: escreva o INSERT da tabela categoria com a coluna descricao.
   // Dicas:
-  // - NÃO coloque a coluna codigo: ela é gerada pelo banco (identity).
+  // - NÃO coloque a coluna codigo: ela é gerada pelo banco (SERIAL).
   // - Texto → textoSql(...).
   // - Modelo de template (tabela fictícia "exemplo"):
   //   `insert into exemplo (campo) values (${textoSql(dados.nome)})`
