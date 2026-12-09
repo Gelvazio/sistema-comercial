@@ -8,7 +8,7 @@
 ## ATIVIDADE-TAREFA-SQL-TAREFA-LOCAL.1 — Coluna tarefa (jsonb) e persistência
 - status: ✅
 - frente: Claude Code (Sonnet · executor-pesado) · agente 1
-- arquivos: db/06-atividade-tarefa.sql, src/tarefaAtividade.js
+- arquivos: db/14-atividade-tarefa.sql, src/tarefaAtividade.js
 - entrega: coluna tarefa (jsonb) e persistência das 4 SQL da atividade.
 
 - verificacao: node --check OK; validador Haiku APROVADO; não testado no navegador.
@@ -39,22 +39,22 @@
 - commit: c8cc7ba
 
 ## ATIVIDADE-TAREFA-SQL-TAREFA-LOCAL.5 — Atividades ganha abas Compras, Logística, RH, Financeiro, Relatórios e Config, cada uma com a fileira das telas do seu menu abrindo o modal de 4 SQL
-- status: 🔄
+- status: ✅
 - nivel: LEVE
 - frente: Claude Code (Sonnet · executor-leve) · agente 1
 - arquivos: src/telas/menuModulos.js
 - entrega: Atividades ganha abas Compras, Logística, RH, Financeiro, Relatórios e Config, cada uma com a fileira das telas do seu menu abrindo o modal de 4 SQL.
-- em uso por: Claude Code (Sonnet · executor-leve) · agente 1 (local · main) (desde 09/12/2026, retomada pelo líder Opus)
-- commit: —
+- em uso por: —
+- commit: 3c49614
 
-## ATIVIDADE-TAREFA-SQL-TAREFA-LOCAL.6 — Renumerar db/06-atividade-tarefa.sql para o próximo número livre em db/ e ajustar referências
-- status: 🔄
+## ATIVIDADE-TAREFA-SQL-TAREFA-LOCAL.6 — Renumerar db/14-atividade-tarefa.sql para o próximo número livre em db/ e ajustar referências
+- status: ✅
 - nivel: LEVE
 - frente: Claude Code (Sonnet · executor-leve) · agente 2
-- arquivos: db/06-atividade-tarefa.sql
-- entrega: Renumerar db/06-atividade-tarefa.sql para o próximo número livre em db/ e ajustar referências.
-- em uso por: Claude Code (Sonnet · executor-leve) · agente 2 (local · main)
-- commit: —
+- arquivos: db/14-atividade-tarefa.sql
+- entrega: Renumerar db/14-atividade-tarefa.sql para o próximo número livre em db/ e ajustar referências.
+- em uso por: —
+- commit: 4b81f17
 
 ## ATIVIDADE-TAREFA-SQL-TAREFA-LOCAL.7 — Aplicar a coluna tarefa (jsonb) da atividade no Supabase
 - status: 👀
@@ -66,10 +66,10 @@
 - commit: —
 
 ## ATIVIDADE-TAREFA-SQL-TAREFA-LOCAL.8 — Conferir por leitura o fluxo lerTarefas/salvarTarefa (atividade de destino)
-- status: 🔄
+- status: ✅
 - nivel: LEVE
 - frente: Claude Code (Haiku 5.5) · agente 3
 - arquivos: —
 - entrega: Conferir por leitura o fluxo lerTarefas/salvarTarefa (atividade de destino).
-- em uso por: Claude Code (Haiku 5.5) · agente 3 (local · main)
-- commit: —
+- em uso por: —
+- commit: 95f20e5
