@@ -6,10 +6,12 @@
 - status: 🔄
 
 ## ATIVIDADE-TAREFA-SQL-TAREFA-LOCAL.1 — Coluna tarefa (jsonb) e persistência
-- status: 🔄
+- status: ✅
 - frente: Claude Code (Sonnet · executor-pesado) · agente 1
 - arquivos: db/06-atividade-tarefa.sql, src/tarefaAtividade.js
 - entrega: coluna tarefa (jsonb) e persistência das 4 SQL da atividade.
+
+- verificacao: node --check OK; validador Haiku APROVADO; não testado no navegador.
 
 ## ATIVIDADE-TAREFA-SQL-TAREFA-LOCAL.2 — Modal com 4 SQL editáveis e realce CSS
 - status: 🔄
