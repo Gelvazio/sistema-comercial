@@ -2,7 +2,7 @@
 // A tela só diz as colunas, como carregar as linhas e o que fazer em incluir/alterar/excluir;
 // a consulta cuida do filtro (no navegador), da seleção da linha e do desenho da tabela.
 import "../estilos/consulta.css";
-import { aplicarFiltro, criarBarraFiltro } from "./filtro.js";
+import { aplicarFiltro, criarBarraFiltro, filtroParaCarga } from "./filtro.js";
 
 const TEXTO_VAZIO = "Nenhum registro encontrado.";
 const TEXTO_CARREGANDO = "Carregando...";
@@ -42,6 +42,7 @@ function criarContexto(opcoes) {
       linhas: [],
       visiveis: [],
       filtro: null,
+      filtroCarga: null,
       fixos: {},
       selecionada: null,
       linhaDom: null,
@@ -82,8 +83,20 @@ function textoDaCelula(coluna, linha) {
 /* ---------- Filtro das linhas ---------- */
 
 /**
+ * Diz se a coluna filtra pelo texto mostrado: coluna de texto com `formatar`. Coluna com
+ * `tipoFiltro` "numero" ou "fk" filtra sempre pelo valor carregado (número ou código).
+ * @param {object|undefined} coluna Coluna do filtro ({ tipo, tipoFiltro, formatar }).
+ * @returns {boolean} true se o filtro compara o texto formatado.
+ */
+function filtraPeloTextoMostrado(coluna) {
+  if (!coluna?.formatar) return false;
+  if (coluna.tipoFiltro) return coluna.tipoFiltro === "texto";
+  return (coluna.tipo ?? "text") === "text";
+}
+
+/**
  * Aplica o filtro de campo. Coluna de texto com `formatar` filtra pelo texto mostrado (o que
- * o usuário vê); as demais filtram pelo valor carregado.
+ * o usuário vê); as demais filtram pelo valor carregado (número e "fk", pelo código).
  * @param {object[]} linhas Linhas já filtradas pelos filtros fixos.
  * @param {object|null} filtro Filtro digitado.
  * @param {object[]} colunas Colunas da consulta.
@@ -91,7 +104,7 @@ function textoDaCelula(coluna, linha) {
  */
 function filtrarPorCampo(linhas, filtro, colunas) {
   const coluna = colunas.find((item) => item.nome === filtro?.campo);
-  const porTextoMostrado = coluna?.formatar && (coluna.tipo ?? "text") === "text";
+  const porTextoMostrado = filtraPeloTextoMostrado(coluna);
   if (!porTextoMostrado) return aplicarFiltro(linhas, filtro);
   const origem = new Map();
   const vistas = linhas.map((linha) => {
@@ -280,8 +293,9 @@ function desenhar(ctx) {
 /* ---------- Carga e consulta ---------- */
 
 /**
- * Chama `carregar`, reaplica o filtro atual e redesenha. Se outra carga começar antes desta
- * terminar, só a mais nova é desenhada.
+ * Chama `carregar(filtro)` com o filtro do último Consultar (null se não houver), reaplica o
+ * filtro atual nas linhas e redesenha. Se outra carga começar antes desta terminar, só a mais
+ * nova é desenhada.
  * @param {object} ctx Contexto da consulta.
  * @returns {Promise<void>}
  */
@@ -290,7 +304,7 @@ async function recarregar(ctx) {
   estado.versao += 1;
   const versao = estado.versao;
   try {
-    const linhas = await ctx.opcoes.carregar();
+    const linhas = await ctx.opcoes.carregar(estado.filtroCarga);
     if (versao !== estado.versao) return;
     estado.linhas = linhas ?? [];
     estado.erro = null;
@@ -304,26 +318,47 @@ async function recarregar(ctx) {
 }
 
 /**
- * Guarda o filtro e os filtros fixos digitados e redesenha.
+ * Diz se alguma coluna tem `tipoFiltro`, ou seja, se o filtro de campo vai para `carregar`.
+ * @param {object[]} colunas Colunas da consulta.
+ * @returns {boolean} true se alguma coluna declarou `tipoFiltro`.
+ */
+function filtraNaCarga(colunas) {
+  return colunas.some((coluna) => Boolean(coluna.tipoFiltro));
+}
+
+/**
+ * Guarda o filtro e os filtros fixos digitados e redesenha. Se a consulta tem colunas com
+ * `tipoFiltro`, chama antes `carregar(filtro)` (null se o filtro não filtra) e depois aplica o
+ * filtro nas linhas carregadas; sem `tipoFiltro`, só filtra as linhas que já estão carregadas.
  * @param {object} ctx Contexto da consulta.
  * @param {{ filtro: object|null, fixos: object }} consulta Valores da barra de filtro.
- * @returns {void}
+ * @returns {Promise<void>}
  */
-function consultar(ctx, { filtro, fixos }) {
+async function consultar(ctx, { filtro, fixos }) {
   ctx.estado.filtro = filtro;
   ctx.estado.fixos = fixos;
   ctx.estado.selecionada = null;
-  desenhar(ctx);
+  if (!filtraNaCarga(ctx.opcoes.colunas)) {
+    desenhar(ctx);
+    return;
+  }
+  ctx.estado.filtroCarga = filtroParaCarga(filtro);
+  await recarregar(ctx);
 }
 
 /**
  * Cria a consulta: barra de filtro, botões de ação, tabela e rodapé com a contagem.
  * A primeira carga é feita sozinha (logo após a criação); depois, use `recarregar()`.
  * @param {object} opcoes Configuração da consulta:
- *   colunas = [{ nome, rotulo, tipo, formatar(valor, linha) }] (também são os campos do
- *     filtro; coluna "text" com formatar filtra pelo texto mostrado);
+ *   colunas = [{ nome, rotulo, tipo, formatar(valor, linha), tipoFiltro?, opcoes? }] (também
+ *     são os campos do filtro; coluna "text" com formatar filtra pelo texto mostrado).
+ *     `tipoFiltro` opcional: "texto" (igual, contém, inicia com), "numero" (igual, maior,
+ *     menor, entre) ou "fk" (igual, por um <select> com `opcoes` = [{ valor, texto }], valor =
+ *     código); sem `tipoFiltro` vale a lista geral de operadores e `carregar` não recebe filtro;
  *   filtrosFixos = [{ nome, rotulo, opcoes: [{ valor, texto }] }] (igualdade);
- *   carregar = async () => linhas;
+ *   carregar = async (filtro) => linhas; `filtro` = { campo, operador, valor, valor2 } do último
+ *     Consultar (null se sem filtro ou sem valor); só muda de null se houver `tipoFiltro`;
+ *     quem ignora o argumento continua valendo (o filtro também é aplicado nas linhas);
  *   acoes = { incluir(), alterar(linha), excluir(linha) } (todas opcionais);
  *   aoMostrar(linhasVisiveis) opcional, chamado a cada redesenho.
  * @returns {{ elemento: HTMLElement, recarregar: function(): Promise<void>,
@@ -332,10 +367,12 @@ function consultar(ctx, { filtro, fixos }) {
  */
 export function criarConsulta(opcoes) {
   const ctx = criarContexto(opcoes);
-  const campos = opcoes.colunas.map(({ nome, rotulo, tipo }) => ({
+  const campos = opcoes.colunas.map(({ nome, rotulo, tipo, tipoFiltro, opcoes: opcoesFk }) => ({
     nome,
     rotulo,
     tipo: tipo ?? "text",
+    tipoFiltro,
+    opcoes: opcoesFk,
   }));
   const barraFiltro = criarBarraFiltro({
     campos,
