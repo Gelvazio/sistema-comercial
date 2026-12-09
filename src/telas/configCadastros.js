@@ -37,6 +37,22 @@ function opcoesDaTabela(tabela, texto = "nome") {
 }
 
 /**
+ * Opções de um combobox ligado a uma tabela com chave "codigo" (categoria, fornecedor,
+ * unidade, classe...). A tela sempre recebe o texto na coluna "descricao".
+ * @param {string} tabela Nome da tabela de origem.
+ * @param {string} [coluna] Coluna da tabela que vira o texto do combobox.
+ * @returns {{sql: string, valor: string, texto: string}} Valor para o campo `opcoesDe`.
+ */
+function opcoesPorCodigo(tabela, coluna = "descricao") {
+  const selecionada = coluna === "descricao" ? coluna : `${coluna} as descricao`;
+  return {
+    sql: `select codigo, ${selecionada} from ${tabela} order by ${coluna}`,
+    valor: "codigo",
+    texto: "descricao",
+  };
+}
+
+/**
  * Campos do formulário:
  * - nome: coluna da tabela; rotulo: texto da tela; tipo: "text", "number", "email", "date",
  *   "time", "month", "select" ou "parametros" (lista editável de parâmetros, coluna jsonb)
@@ -45,6 +61,8 @@ function opcoesDaTabela(tabela, texto = "nome") {
  * - opcoes: lista fixa do "select"; passo: passo do input numérico
  * - opcoesDe: "select" ligado a outra tabela: { sql, valor, texto } (o valor gravado é o
  *   código; a tela mostra o texto, inclusive na listagem)
+ * - filtro: como o campo é filtrado na consulta: "texto", "numero" ou "fk" (chave estrangeira,
+ *   escolhida num combobox). Por enquanto só o cadastro de produto usa.
  *
  * Opcionais: consulta (nomes das colunas da grade, na ordem; sem ela a grade mostra todos os
  * campos) e camposExtras (colunas só de exibição, vindas do listar, fora do formulário).
@@ -62,35 +80,48 @@ export const CADASTROS = {
       atualizar: "atualizarProduto",
       excluir: "excluirProduto",
     },
-    consulta: ["codigo", "descricao", "estoque", "preco"],
-    camposExtras: [{ nome: "estoque", rotulo: "Estoque", tipo: "number" }],
+    consulta: [
+      "codigo", "descricao", "estoque", "preco", "id_categoria", "id_fornecedor",
+      "estoqueminimo", "estoquemaximo", "pontopedido", "id_unidade", "id_classe",
+      "peso", "altura", "largura", "comprimento",
+    ],
+    camposExtras: [{ nome: "estoque", rotulo: "Estoque", tipo: "number", filtro: "numero" }],
     campos: [
-      { nome: "codigo", rotulo: "Código", tipo: "number", automatico: true },
-      { nome: "descricao", rotulo: "Descrição", tipo: "text", obrigatorio: true },
-      { nome: "preco", rotulo: "Preço", tipo: "number", passo: "0.01", obrigatorio: true },
+      { nome: "codigo", rotulo: "Código", tipo: "number", automatico: true, filtro: "numero" },
       {
-        nome: "id_categoria", rotulo: "Categoria", tipo: "select",
-        opcoesDe: {
-          sql: "select codigo, descricao from categoria order by descricao",
-          valor: "codigo",
-          texto: "descricao",
-        },
-      },
-      { nome: "estoque_minimo", rotulo: "Estoque mínimo", tipo: "number" },
-      { nome: "estoque_maximo", rotulo: "Estoque máximo", tipo: "number" },
-      { nome: "ponto_pedido", rotulo: "Ponto de pedido", tipo: "number" },
-      {
-        nome: "id_unidade_medida", rotulo: "Unidade", tipo: "select",
-        opcoesDe: opcoesDaTabela("unidade_medida", "sigla"),
+        nome: "descricao", rotulo: "Descrição", tipo: "text",
+        obrigatorio: true, filtro: "texto",
       },
       {
-        nome: "classe", rotulo: "Classe", tipo: "select",
-        opcoes: ["Comum", "Frágil", "Perecível", "Perigoso"],
+        nome: "preco", rotulo: "Preço", tipo: "number", passo: "0.01",
+        obrigatorio: true, filtro: "numero",
       },
-      { nome: "peso_kg", rotulo: "Peso (kg)", tipo: "number", passo: "0.001" },
-      { nome: "altura_cm", rotulo: "Altura (cm)", tipo: "number", passo: "0.01" },
-      { nome: "largura_cm", rotulo: "Largura (cm)", tipo: "number", passo: "0.01" },
-      { nome: "comprimento_cm", rotulo: "Comprimento (cm)", tipo: "number", passo: "0.01" },
+      {
+        nome: "id_categoria", rotulo: "Categoria", tipo: "select", filtro: "fk",
+        opcoesDe: opcoesPorCodigo("categoria"),
+      },
+      {
+        nome: "id_fornecedor", rotulo: "Fornecedor", tipo: "select", filtro: "fk",
+        opcoesDe: opcoesPorCodigo("fornecedor", "nome"),
+      },
+      { nome: "estoqueminimo", rotulo: "Estoque mínimo", tipo: "number", filtro: "numero" },
+      { nome: "estoquemaximo", rotulo: "Estoque máximo", tipo: "number", filtro: "numero" },
+      { nome: "pontopedido", rotulo: "Ponto de pedido", tipo: "number", filtro: "numero" },
+      {
+        nome: "id_unidade", rotulo: "Unidade", tipo: "select", filtro: "fk",
+        opcoesDe: opcoesPorCodigo("unidade"),
+      },
+      {
+        nome: "id_classe", rotulo: "Classe", tipo: "select", filtro: "fk",
+        opcoesDe: opcoesPorCodigo("classe"),
+      },
+      { nome: "peso", rotulo: "Peso (kg)", tipo: "number", passo: "0.01", filtro: "numero" },
+      { nome: "altura", rotulo: "Altura (cm)", tipo: "number", passo: "0.01", filtro: "numero" },
+      { nome: "largura", rotulo: "Largura (cm)", tipo: "number", passo: "0.01", filtro: "numero" },
+      {
+        nome: "comprimento", rotulo: "Comprimento (cm)", tipo: "number",
+        passo: "0.01", filtro: "numero",
+      },
     ],
   },
   cliente: {
