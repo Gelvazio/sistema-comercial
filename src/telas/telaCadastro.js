@@ -15,6 +15,7 @@ const ACAO_INSERIR = "inserir";
 const ACAO_LISTAR = "listar";
 const ACAO_ATUALIZAR = "atualizar";
 const ACAO_EXCLUIR = "excluir";
+const FILTRO_FK = "fk";
 const TEXTO_SALVAR = "Salvar";
 const TEXTO_CANCELAR = "Cancelar";
 const PREFIXO_ERRO = /^Erro: /;
@@ -357,14 +358,18 @@ async function excluirRegistro(contexto, linha) {
 
 /**
  * Executa a listagem (mostrando o SQL na caixa) e devolve as linhas para a consulta. Logo
- * depois de incluir, alterar ou excluir, a caixa continua com o SQL dessa ação.
+ * depois de incluir, alterar ou excluir, a caixa continua com o SQL dessa ação. O filtro do
+ * último Consultar segue como argumento de listarX(filtro); as funções que não o usam (a maioria
+ * dos cadastros) simplesmente o ignoram.
  * @param {object} contexto Estado da tela.
+ * @param {{ campo: string, operador: string, valor: string, valor2: string }|null} [filtro]
+ *   Filtro da consulta, ou null quando não há filtro (ou a tela não tem colunas com filtro).
  * @returns {Promise<object[]>} Linhas devolvidas por listarX().
  */
-async function carregarLinhas(contexto) {
+async function carregarLinhas(contexto, filtro = null) {
   const mostrarSql = !contexto.manterSql;
   contexto.manterSql = false;
-  const resultado = await executarAcao(contexto, ACAO_LISTAR, undefined, mostrarSql);
+  const resultado = await executarAcao(contexto, ACAO_LISTAR, filtro, mostrarSql);
   if (!resultado) {
     throw new Error(textoErroDaCaixa(contexto.caixa).replace(PREFIXO_ERRO, ""));
   }
@@ -372,12 +377,44 @@ async function carregarLinhas(contexto) {
 }
 
 /**
+ * Opções do filtro "fk" de um campo: cada código e a descrição dele (as carregadas por
+ * carregarOpcoes; no "select" de lista fixa, o próprio texto). Sem a tabela de origem, vazio.
+ * @param {object} contexto Estado da tela.
+ * @param {object} campo Campo da configuração com `filtro: "fk"`.
+ * @returns {{ valor: string, texto: string }[]} Opções, com `valor` = código.
+ */
+function opcoesDoFiltro(contexto, campo) {
+  const rotulos = contexto.rotulos[campo.nome];
+  if (rotulos) return [...rotulos].map(([valor, texto]) => ({ valor, texto }));
+  return (campo.opcoes ?? []).map((opcao) => ({ valor: opcao, texto: opcao }));
+}
+
+/**
+ * Converte um campo do cadastro em coluna da consulta. Campo com `filtro` vira coluna com
+ * `tipoFiltro`; o "fk" ainda leva as `opcoes` (o filtro compara pelo código e a grade mostra a
+ * descrição, pelo `formatar`).
+ * @param {object} contexto Estado da tela.
+ * @param {object} campo Campo da configuração (de `campos` ou de `camposExtras`).
+ * @returns {object} Coluna { nome, rotulo, tipo, formatar?, tipoFiltro?, opcoes? }.
+ */
+function montarColuna(contexto, campo) {
+  const tipo = campo.tipo === "number" || campo.tipo === "date" ? campo.tipo : "text";
+  const coluna = { nome: campo.nome, rotulo: campo.rotulo, tipo };
+  if (campo.opcoesDe) coluna.formatar = (valor) => textoCelula(contexto, campo, valor);
+  if (campo.tipo === TIPO_PARAMETROS) coluna.formatar = resumoParametros;
+  if (campo.filtro) coluna.tipoFiltro = campo.filtro;
+  if (campo.filtro === FILTRO_FK) coluna.opcoes = opcoesDoFiltro(contexto, campo);
+  return coluna;
+}
+
+/**
  * Converte os campos do cadastro nas colunas da consulta (select vira texto; combobox ligado a
  * outra tabela mostra a descrição do código; "parametros" mostra um resumo da lista).
  * Se o cadastro tem `consulta` (lista de nomes), só essas colunas aparecem, nessa ordem;
- * os nomes podem vir de `campos` ou de `camposExtras` (colunas só de exibição).
+ * os nomes podem vir de `campos` ou de `camposExtras` (colunas só de exibição). Precisa rodar
+ * depois de carregarOpcoes, para as opções dos filtros "fk" já estarem no contexto.
  * @param {object} contexto Estado da tela.
- * @returns {object[]} Colunas { nome, rotulo, tipo, formatar }.
+ * @returns {object[]} Colunas { nome, rotulo, tipo, formatar, tipoFiltro, opcoes }.
  */
 function montarColunas(contexto) {
   const { campos, consulta, camposExtras = [] } = contexto.config;
@@ -385,23 +422,18 @@ function montarColunas(contexto) {
   const exibidos = consulta
     ? consulta.map((nome) => todos.find((campo) => campo.nome === nome)).filter(Boolean)
     : campos;
-  return exibidos.map((campo) => {
-    const tipo = campo.tipo === "number" || campo.tipo === "date" ? campo.tipo : "text";
-    const coluna = { nome: campo.nome, rotulo: campo.rotulo, tipo };
-    if (campo.opcoesDe) coluna.formatar = (valor) => textoCelula(contexto, campo, valor);
-    if (campo.tipo === TIPO_PARAMETROS) coluna.formatar = resumoParametros;
-    return coluna;
-  });
+  return exibidos.map((campo) => montarColuna(contexto, campo));
 }
 
 /**
  * Cria um filtro fixo para cada campo "select" com lista fixa de opções (estado, perfil...).
+ * Campo com `filtro: "fk"` fica de fora: ele já é filtrado na linha "Filtro" da consulta.
  * @param {object} config Configuração do cadastro.
  * @returns {object[]} Filtros fixos { nome, rotulo, opcoes: [{ valor, texto }] }.
  */
 function montarFiltrosFixos(config) {
   return config.campos
-    .filter((campo) => campo.tipo === "select" && campo.opcoes)
+    .filter((campo) => campo.tipo === "select" && campo.opcoes && campo.filtro !== FILTRO_FK)
     .map((campo) => ({
       nome: campo.nome,
       rotulo: campo.rotulo,
@@ -425,7 +457,7 @@ export async function telaCadastro(container, nome) {
   contexto.consulta = criarConsulta({
     colunas: montarColunas(contexto),
     filtrosFixos: montarFiltrosFixos(config),
-    carregar: () => carregarLinhas(contexto),
+    carregar: (filtro) => carregarLinhas(contexto, filtro),
     acoes: {
       incluir: () => abrirModal(contexto),
       alterar: (linha) => abrirModal(contexto, linha),

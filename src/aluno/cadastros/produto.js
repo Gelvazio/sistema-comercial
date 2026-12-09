@@ -53,10 +53,19 @@ export function inserirProduto(dados) {
 }
 
 /**
- * Monta o comando que lista todos os produtos.
+ * Monta o comando que lista os produtos.
+ * A tela chama esta função a cada clique em Consultar, passando o filtro digitado na linha
+ * "Filtro" da consulta: um objeto { campo, operador, valor, valor2 } (todos textos) ou null
+ * quando não há filtro. `campo` é o nome da coluna da grade; `operador` é "igual", "contem",
+ * "iniciaCom", "maior", "menor" ou "entre" ("entre" usa valor e valor2); nos campos de chave
+ * estrangeira (categoria, fornecedor, unidade, classe), `valor` é o código. Você pode usar o
+ * filtro no WHERE do SELECT (valores pelos auxiliares textoSql e numeroSql, nunca concatenados
+ * direto no SQL). Se ignorar o filtro, a tela ainda filtra as linhas que o SELECT devolver.
+ * @param {{campo: string, operador: string, valor: string, valor2: string}|null} filtro
+ *   Filtro da consulta, ou null para listar todos os produtos.
  * @returns {string} Texto do comando SQL de consulta.
  */
-export function listarProduto() {
+export function listarProduto(filtro) {
   // TODO: escreva o SELECT das colunas da tabela produto, na ordem da tabela, inclusive
   // cubagem_m3 (a coluna calculada pelo banco só aparece aqui, na consulta).
   // A grade da tela também mostra a coluna "estoque", que NÃO existe na tabela produto: traga
