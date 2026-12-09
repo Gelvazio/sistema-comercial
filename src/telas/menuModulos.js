@@ -2,7 +2,7 @@
 // aberta por telaCadastro (cadastros, rh e config); `pagina` abre uma página do site dentro do
 // painel (as atividades); as telas sem nenhum dos dois ainda estão em construção.
 // `subtelas` (opcional) é uma segunda fileira de botões que o painel mostra abaixo do submenu
-// enquanto a tela está aberta; hoje Atividades > Cadastros e Faturamento usam.
+// enquanto a tela está aberta; hoje todas as abas de Atividades usam.
 
 /** Módulo aberto ao entrar no painel. */
 export const MODULO_INICIAL = "cadastros";
@@ -85,7 +85,19 @@ export const MENU_MODULOS = {
   ],
 };
 
-// As subtelas de Atividades espelham as telas dos módulos de mesmo nome (mesma ordem).
-const [atividadesCadastros, atividadesFaturamento] = MENU_MODULOS.atividades;
-atividadesCadastros.subtelas = MENU_MODULOS.cadastros.map((tela) => ({ ...tela }));
-atividadesFaturamento.subtelas = MENU_MODULOS.faturamento.map((tela) => ({ ...tela }));
+// Cada aba de Atividades espelha o módulo de mesmo nome: as subtelas são as telas dele (mesma
+// ordem). As abas sem página própria ainda abrem em construção, mas já mostram a fileira.
+const ABAS_ATIVIDADES = [
+  ["Compras", "compras"],
+  ["Logística", "logistica"],
+  ["RH", "rh"],
+  ["Financeiro", "financeiro"],
+  ["Relatórios", "relatorios"],
+  ["Config", "config"],
+];
+for (const [titulo] of ABAS_ATIVIDADES) MENU_MODULOS.atividades.push({ titulo });
+const abasPorTitulo = new Map(ABAS_ATIVIDADES);
+abasPorTitulo.set("Cadastros", "cadastros").set("Faturamento", "faturamento");
+for (const aba of MENU_MODULOS.atividades) {
+  aba.subtelas = MENU_MODULOS[abasPorTitulo.get(aba.titulo)].map((tela) => ({ ...tela }));
+}
