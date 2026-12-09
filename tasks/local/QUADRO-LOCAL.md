@@ -53,4 +53,6 @@ Projeto fora do quadro do banco (`criar_tarefa_mae` → `projeto_nao_encontrado`
 | ATIVIDADE-TAREFA-SQL-TAREFA-LOCAL.7 | Aplicar a coluna tarefa (jsonb) da atividade no Supabase | PESADO | Claude Code (Opus 5.5) · xhigh | ✅ | — | — |
 | ATIVIDADE-TAREFA-SQL-TAREFA-LOCAL.8 | Conferir por leitura o fluxo lerTarefas/salvarTarefa (atividade de destino) | LEVE | Claude Code (Haiku 5.5) · low | ✅ | — | — |
 | ATIVIDADE-TAREFA-SQL-TAREFA-LOCAL.9 | lerTarefas não engole erro: falha de leitura bloqueia o modal em vez de abrir vazio e sobrescrever os SQL salvos | LEVE | Claude Code (Sonnet · executor-leve) · low | ✅ | — | — |
+| SCRIPT-DATABASE-AULA-TAREFA-LOCAL | Script SQLite único do sistema em SCRIPTS-AULA/database.sql | LEVE | Claude Code (Haiku 5.5) · low | ✅ | — | — |
+| SCRIPT-DATABASE-AULA-TAREFA-LOCAL.1 | Script SQLite único (produto, cliente, usuário, estado, perfil, grupo, tela, permissões) em SCRIPTS-AULA/database.sql | LEVE | Claude Code (Haiku 5.5) · low | ✅ | — | — |
 
