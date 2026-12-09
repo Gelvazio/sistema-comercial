@@ -62,3 +62,5 @@ Projeto fora do quadro do banco (`criar_tarefa_mae` → `projeto_nao_encontrado`
 
 | DATABASE-POSTGRESQL-TAREFA-LOCAL | Ajustar SCRIPTS-AULA/database-POSTGRESQL.sql ao padrão PostgreSQL | PESADO | Claude Code (Sonnet) · xhigh | 🔄 | Claude Code (Opus 5.5 · líder) (local · main) (desde 09/12/2026 10:22) | — |
 | DATABASE-POSTGRESQL-TAREFA-LOCAL.1 | Converter o script (tipos, serial/identity, FKs, inserts, sintaxe) para PostgreSQL | PESADO | Claude Code (Sonnet) · xhigh | 🔄 | Claude Code (Sonnet · executor-pesado) · agente 1 (local · main) (desde 09/12/2026 10:22) 0% | — |
+| PERGUNTAS-PRODUTO-TAREFA-LOCAL | 10 perguntas de consulta SQL (INNER/LEFT JOIN) sobre produto em SCRIPTS-AULA/PERGUNTAS-PRODUTO.txt | MEDIO | Claude Code (Sonnet) · medium | 🔄 | Claude Code (Opus 5.5 · líder) (local · main) (desde 09/12/2026 10:24) | — |
+| PERGUNTAS-PRODUTO-TAREFA-LOCAL.1 | Criar SCRIPTS-AULA/PERGUNTAS-PRODUTO.txt com 10 perguntas | MEDIO | Claude Code (Sonnet) · medium | 🔄 | Claude Code (Sonnet · executor-medio) · agente 2 (local · main) (desde 09/12/2026 10:24) 0% | — |
