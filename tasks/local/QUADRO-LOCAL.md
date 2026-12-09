@@ -66,3 +66,5 @@ Projeto fora do quadro do banco (`criar_tarefa_mae` → `projeto_nao_encontrado`
 | PERGUNTAS-PRODUTO-TAREFA-LOCAL.1 | Criar SCRIPTS-AULA/consultaProduto.html (padrão SENAI, botão Exportar PDF) com 10 perguntas (commit 079bec6) | MEDIO | Claude Code (Sonnet) · medium | ✅ | — | — |
 | ESTOQUE-MINIMO-COLUNA-TAREFA-LOCAL | Corrigir column "estoque_minimo" does not exist na consulta de produto (nomes de colunas do banco) | PESADO | Claude Code (Sonnet) · xhigh | ✅ | — | — |
 | ESTOQUE-MINIMO-COLUNA-TAREFA-LOCAL.1 | Trocar os nomes antigos de colunas de produto pelos do banco nos SQL da consulta (commit 8884d3b) | PESADO | Claude Code (Sonnet) · xhigh | ✅ | — | — |
+| ESCONDER-COLUNAS-ESTOQUE-TAREFA-LOCAL | Esconder Estoque mínimo, Estoque máximo e Ponto de pedido na consulta de produto | LEVE | Claude Code (Sonnet) | ✅ | — | — |
+| ESCONDER-COLUNAS-ESTOQUE-TAREFA-LOCAL.1 | Tirar estoqueminimo, estoquemaximo e pontopedido da lista consulta do produto em src/telas/configCadastros.js (commit efd784f) | LEVE | Claude Code (Sonnet) | ✅ | — | — |
