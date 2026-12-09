@@ -47,23 +47,21 @@ function lerJson(valor) {
 }
 
 /**
- * Lê as tarefas (telas e seus 4 SQL) de uma atividade. Nunca quebra: sem a atividade,
- * sem a coluna, vazio ou com erro do banco, devolve {}.
+ * Lê as tarefas (telas e seus 4 SQL) de uma atividade. Devolve {} só quando a atividade
+ * não tem tarefa (sem ID, sem linha, coluna nula ou vazia); erro do banco é propagado,
+ * para quem chama não confundir falha de leitura com "nada gravado".
  * @param {string} idatividade ID da atividade (ex.: "SC-0212-A0").
  * @returns {Promise<Object<string, {insert: string, update: string, consulta: string,
  *   delete: string}>>} Objeto com uma chave por tela, ou {}.
+ * @throws {Error} Erro do banco ao ler a coluna tarefa.
  */
 export async function lerTarefas(idatividade) {
   const idSql = textoSql(idatividade);
   if (!idSql) return {};
-  try {
-    const resultado = await executarSql(
-      `SELECT tarefa FROM atividade WHERE idatividade = ${idSql}`);
-    const tarefa = lerJson(resultado?.dados?.[0]?.tarefa);
-    return ehObjeto(tarefa) ? tarefa : {};
-  } catch {
-    return {};
-  }
+  const resultado = await executarSql(
+    `SELECT tarefa FROM atividade WHERE idatividade = ${idSql}`);
+  const tarefa = lerJson(resultado?.dados?.[0]?.tarefa);
+  return ehObjeto(tarefa) ? tarefa : {};
 }
 
 /**

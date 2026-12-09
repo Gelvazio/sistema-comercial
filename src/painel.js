@@ -106,7 +106,7 @@ submenuSubtelas.setAttribute("aria-label", "Telas de cadastro da atividade");
 function idAtividadeAberta() {
   const quadro = document.getElementById("quadro-pagina");
   const primeira = quadro.contentDocument?.querySelector(SELETOR_ATIVIDADE);
-  return primeira?.dataset.idAtividade ?? ID_ATIVIDADE_PADRAO;
+  return primeira?.dataset.idAtividade || ID_ATIVIDADE_PADRAO;
 }
 
 /**
@@ -116,9 +116,14 @@ function idAtividadeAberta() {
  */
 async function abrirTarefaDaTela(nomeTela) {
   const idatividade = idAtividadeAberta();
-  const tarefaAtual = (await lerTarefas(idatividade))?.[nomeTela] || {};
   const aoConfirmar = (valores) => salvarTarefa(idatividade, nomeTela, valores);
-  abrirModalTarefa(nomeTela, tarefaAtual, aoConfirmar);
+  try {
+    const tarefaAtual = (await lerTarefas(idatividade))?.[nomeTela] || {};
+    abrirModalTarefa(nomeTela, tarefaAtual, aoConfirmar);
+  } catch (erro) {
+    const aviso = `Não foi possível ler a tarefa: ${erro?.message || "erro desconhecido"}`;
+    abrirModalTarefa(nomeTela, {}, aoConfirmar, aviso);
+  }
 }
 
 /**

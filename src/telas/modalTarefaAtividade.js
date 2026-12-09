@@ -174,9 +174,11 @@ async function confirmarTarefa({ dialogo, mensagem, botao }, aoConfirmar, valore
  *   SQLs já gravados (pode vir vazio).
  * @param {(valores: { insert: string, update: string, consulta: string, delete: string })
  *   => (void | Promise<void>)} aoConfirmar Chamada ao Confirmar; se lançar erro, o modal fica.
+ * @param {string} [erroCarga] Falha ao ler a tarefa: mostra o aviso e desabilita Confirmar,
+ *   para não gravar vazio sobre o que já estava salvo.
  * @returns {Promise<void>} Resolve quando o modal fecha (Cancelar, Esc, ✕ ou Confirmar).
  */
-export function abrirModalTarefa(nomeTela, tarefaAtual, aoConfirmar) {
+export function abrirModalTarefa(nomeTela, tarefaAtual, aoConfirmar, erroCarga = "") {
   const { dialogo, corpo } = criarModal(`Tarefa — ${nomeTela}`, "modal--largo modal--tarefa");
   const entradas = {};
   const lista = document.createElement("div");
@@ -189,9 +191,11 @@ export function abrirModalTarefa(nomeTela, tarefaAtual, aoConfirmar) {
   const mensagem = document.createElement("p");
   mensagem.className = "mensagem mensagem--erro tarefa-sql__erro";
   mensagem.setAttribute("role", "alert");
-  mensagem.hidden = true;
+  mensagem.hidden = !erroCarga;
+  mensagem.textContent = erroCarga;
   const cancelar = criarBotao("Cancelar", "botao");
   const confirmar = criarBotao("Confirmar", "botao botao--primario");
+  confirmar.disabled = Boolean(erroCarga);
   const rodape = document.createElement("div");
   rodape.className = "tarefa-sql__botoes";
   rodape.append(cancelar, confirmar);
