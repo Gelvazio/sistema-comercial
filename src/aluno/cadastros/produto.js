@@ -7,23 +7,24 @@ import { textoSql, numeroSql } from "../../base.js";
  * ela envia o texto devolvido ao Supabase pela função executa_sql_autenticado.
  * Escreva o SQL de cada função no lugar do TODO e troque o `return "";` pelo seu comando.
  *
- * A coluna id_categoria liga o produto à tabela categoria (db/06-produto-categoria.sql); na
- * tela ela é o combobox "Categoria" e chega em dados.id_categoria como o código (ou vazio).
+ * As colunas id_categoria, id_fornecedor, id_unidade e id_classe ligam o produto às tabelas
+ * categoria, fornecedor, unidade e classe (SCRIPTS-AULA/database-POSTGRESQL.sql); na tela
+ * cada uma é um combobox e chega em dados.<coluna> como o código (ou vazio).
  *
- * Colunas da tabela produto usadas neste cadastro:
- *   codigo             bigint — gerado pelo banco (identity), chave primária
- *   descricao          varchar(200) — obrigatória (texto)
- *   preco              decimal(10,2) — obrigatório (número)
- *   id_categoria       bigint — chave estrangeira de categoria (número)
- *   estoque_minimo     integer — número
- *   estoque_maximo     integer — número
- *   ponto_pedido       integer — número
- *   id_unidade_medida  bigint — chave estrangeira de unidade_medida(id) (número)
- *   classe             varchar(10) — texto: Comum, Frágil, Perecível ou Perigoso
- *   peso_kg            decimal(10,3) — número
- *   altura_cm, largura_cm, comprimento_cm  decimal(10,2) — números
- *   cubagem_m3         CALCULADA pelo banco (altura x largura x comprimento / 1000000):
- *                      não entra no INSERT nem no UPDATE; só aparece no SELECT.
+ * Colunas da tabela produto usadas neste cadastro (nomes exatos do banco, sem underline nas
+ * de estoque):
+ *   codigo         integer (serial) — gerado pelo banco, chave primária
+ *   descricao      varchar(200) — obrigatória (texto)
+ *   preco          numeric(10,2) — obrigatório (número)
+ *   id_categoria   integer — chave estrangeira de categoria(codigo) (número)
+ *   id_fornecedor  integer — chave estrangeira de fornecedor(codigo) (número)
+ *   estoqueminimo  integer — número
+ *   estoquemaximo  integer — número
+ *   pontopedido    integer — número (quantidade para fazer pedido)
+ *   id_unidade     integer — chave estrangeira de unidade(codigo) (número)
+ *   id_classe      integer — chave estrangeira de classe(codigo), o imposto (número)
+ *   peso           numeric(10,2) — número
+ *   altura, largura, comprimento  numeric(10,2) — números, medidas em centímetros
  *
  * Valores sempre pelos auxiliares de base.js (textoSql para texto, numeroSql para número):
  * eles escapam as aspas e evitam SQL injection. Nunca concatene o valor direto no SQL.
@@ -32,21 +33,20 @@ import { textoSql, numeroSql } from "../../base.js";
 /**
  * Monta o comando que insere um produto novo.
  * @param {{codigo: number, descricao: string, preco: number, id_categoria: number,
- *   estoque_minimo: number, estoque_maximo: number, ponto_pedido: number,
- *   id_unidade_medida: number, classe: string, peso_kg: number, altura_cm: number,
- *   largura_cm: number, comprimento_cm: number}} dados Campos do produto.
+ *   id_fornecedor: number, estoqueminimo: number, estoquemaximo: number, pontopedido: number,
+ *   id_unidade: number, id_classe: number, peso: number, altura: number, largura: number,
+ *   comprimento: number}} dados Campos do produto.
  * @returns {string} Texto do comando SQL de inserção.
  */
 export function inserirProduto(dados) {
   // TODO: escreva o INSERT da tabela produto com as colunas descricao, preco, id_categoria,
-  // estoque_minimo, estoque_maximo, ponto_pedido, id_unidade_medida, classe, peso_kg,
-  // altura_cm, largura_cm e comprimento_cm.
+  // id_fornecedor, estoqueminimo, estoquemaximo, pontopedido, id_unidade, id_classe, peso,
+  // altura, largura e comprimento.
   // Dicas:
-  // - NÃO coloque a coluna codigo: ela é gerada pelo banco (identity) e o
-  //   PostgreSQL recusa valor nela.
-  // - cubagem_m3 é calculada pelo banco: não entra no INSERT nem no UPDATE.
-  // - Texto (descricao, classe) → textoSql(...); todo o resto é número → numeroSql(...).
-  //   Categoria ou unidade de medida vazia vira null.
+  // - NÃO coloque a coluna codigo: ela é gerada pelo banco (serial) e deve ficar de fora.
+  // - Os nomes são os do banco: estoqueminimo, estoquemaximo e pontopedido (sem underline).
+  // - Texto (descricao) → textoSql(...); todo o resto é número → numeroSql(...).
+  //   Categoria, fornecedor, unidade ou classe vazia vira null.
   // - Modelo de template (tabela fictícia "exemplo", só para mostrar a sintaxe):
   //   `insert into exemplo (campo) values (${textoSql(dados.nome)})`
   return "";
@@ -66,14 +66,13 @@ export function inserirProduto(dados) {
  * @returns {string} Texto do comando SQL de consulta.
  */
 export function listarProduto(filtro) {
-  // TODO: escreva o SELECT das colunas da tabela produto, na ordem da tabela, inclusive
-  // cubagem_m3 (a coluna calculada pelo banco só aparece aqui, na consulta).
+  // TODO: escreva o SELECT das colunas da tabela produto, na ordem da tabela: codigo,
+  // descricao, preco, id_categoria, id_fornecedor, estoqueminimo, estoquemaximo, pontopedido,
+  // id_unidade, id_classe, peso, altura, largura e comprimento.
   // A grade da tela também mostra a coluna "estoque", que NÃO existe na tabela produto: traga
-  // no SELECT uma coluna chamada estoque, calculada pelos movimentos do produto (entradas de
-  // mercadoria, saídas de venda e devoluções ao fornecedor). Produto sem movimento tem estoque 0.
+  // no SELECT uma coluna chamada estoque. O banco de aula ainda não tem tabelas de movimento
+  // (entrada, venda, devolução), então devolva o valor fixo 0 com o apelido: 0 as estoque.
   // Dicas:
-  // - Pense numa subconsulta por movimento, agrupada ou filtrada pelo produto (veja como os
-  //   relatórios de estoque somam cada movimento) e use coalesce para não devolver null.
   // - Use o comando de consulta (SELECT) e não há valores a inserir aqui.
   // - Coloque um ORDER BY pela chave (codigo) para a lista sair ordenada.
   return "";
@@ -82,19 +81,18 @@ export function listarProduto(filtro) {
 /**
  * Monta o comando que altera um produto já cadastrado.
  * @param {{codigo: number, descricao: string, preco: number, id_categoria: number,
- *   estoque_minimo: number, estoque_maximo: number, ponto_pedido: number,
- *   id_unidade_medida: number, classe: string, peso_kg: number, altura_cm: number,
- *   largura_cm: number, comprimento_cm: number}} dados Campos do produto.
+ *   id_fornecedor: number, estoqueminimo: number, estoquemaximo: number, pontopedido: number,
+ *   id_unidade: number, id_classe: number, peso: number, altura: number, largura: number,
+ *   comprimento: number}} dados Campos do produto.
  * @returns {string} Texto do comando SQL de alteração.
  */
 export function atualizarProduto(dados) {
   // TODO: escreva o UPDATE da tabela produto, alterando todas as colunas que não são a chave:
-  // descricao, preco, id_categoria, estoque_minimo, estoque_maximo, ponto_pedido,
-  // id_unidade_medida, classe, peso_kg, altura_cm, largura_cm e comprimento_cm.
+  // descricao, preco, id_categoria, id_fornecedor, estoqueminimo, estoquemaximo, pontopedido,
+  // id_unidade, id_classe, peso, altura, largura e comprimento.
   // Dicas:
   // - Não esqueça do WHERE pela chave codigo: sem ele, todos os produtos mudam.
-  // - cubagem_m3 é calculada pelo banco: não entra no INSERT nem no UPDATE.
-  // - Use textoSql para descricao e classe; numeroSql para todo o resto, inclusive o codigo.
+  // - Use textoSql para descricao; numeroSql para todo o resto, inclusive o codigo.
   // - Modelo de template (tabela fictícia "exemplo"):
   //   `update exemplo set campo = ${textoSql(dados.nome)} where id = ${numeroSql(dados.id)}`
   return "";
